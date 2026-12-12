@@ -1,4 +1,4 @@
-const CACHE_NAME = 'slate-shell-v7';
+const CACHE_NAME = 'slate-shell-v8';
 const USER_STATE_CACHE = 'slate-user-state-v1';
 const CORE_ASSETS = [
   './',

@@ -13,13 +13,16 @@ export class RecsView {
     this.profileId = 'me';
     this.visibleIds = []; // Ordered ids currently shown on screen (starts at 5)
     this.pageSize = 5;
+    this.lastTasteEpoch = -1;
   }
 
   setProfile(profileId) {
-    if (this.profileId !== profileId) {
+    if (
+      this.profileId !== profileId ||
+      this.visibleIds.length === 0 ||
+      this.lastTasteEpoch !== this.engine.tasteEpoch
+    ) {
       this.profileId = profileId;
-      this.resetFeed();
-    } else if (this.visibleIds.length === 0) {
       this.resetFeed();
     } else {
       this.render();
@@ -29,17 +32,26 @@ export class RecsView {
   resetFeed() {
     const picks = this.engine.getRecommendations(this.mediaType, this.profileId, this.pageSize);
     this.visibleIds = picks.map((p) => p.id);
+    this.lastTasteEpoch = this.engine.tasteEpoch;
     this.render();
   }
 
   /**
-   * Called if user rated or saved an item from the Detail Sheet, Quiz, or My List.
+   * Called when switching back to Movies/TV or after external changes (Quiz, My List, Detail Sheet).
+   * If tasteEpoch changed while away (user rated or saved items in Quiz/another tab), re-ranks
+   * the feed immediately so recommendations visibly get smarter after every selection!
    */
   syncAfterExternalChange() {
+    if (this.lastTasteEpoch !== this.engine.tasteEpoch) {
+      this.resetFeed();
+      return;
+    }
+
+    const ni = this.engine.state.notInterested || {};
     const stillValid = [];
     for (const id of this.visibleIds) {
       const r = this.engine.state.ratings[id];
-      const passed = this.engine.state.notInterested[this.profileId]?.[id];
+      const passed = ni.me?.[id] || ni.jess?.[id] || ni.parents?.[id];
       const inList = this.engine.isInMyList(id);
       if ((!r || !RATING_META[r.rating]?.seen) && !passed && !inList) {
         stillValid.push(id);
@@ -76,7 +88,8 @@ export class RecsView {
         </section>
       `;
       this.container.querySelector('#recs-show-skipped-btn')?.addEventListener('click', () => {
-        this.engine.state.notInterested[this.profileId] = {};
+        this.engine.state.notInterested = { me: {}, jess: {}, parents: {} };
+        this.engine.tasteEpoch++;
         this.engine.saveState();
         this.resetFeed();
       });
@@ -169,6 +182,7 @@ export class RecsView {
       } else {
         this.visibleIds.splice(slotIdx, 1);
       }
+      this.lastTasteEpoch = this.engine.tasteEpoch;
     };
     this._pendingCommit = commitSwap;
 
@@ -181,6 +195,7 @@ export class RecsView {
         this._pendingCommit = null;
         this.engine.undoLast(snapshot);
         this.visibleIds = prevVisible;
+        this.lastTasteEpoch = this.engine.tasteEpoch;
         if (this.onStateChange) this.onStateChange('rerender');
       });
     }
@@ -201,9 +216,11 @@ export class RecsView {
 
     if (alreadySaved) {
       const snapshot = this.engine.removeFromMyList(item.id);
+      this.lastTasteEpoch = this.engine.tasteEpoch;
       if (this.onShowUndo && snapshot) {
         this.onShowUndo(item, 'Removed from My List', () => {
           this.engine.undoLast(snapshot);
+          this.lastTasteEpoch = this.engine.tasteEpoch;
           if (this.onStateChange) this.onStateChange('rerender');
         });
       }
@@ -228,6 +245,7 @@ export class RecsView {
         if (replacement) this.visibleIds.splice(slotIdx, 1, replacement.id);
         else this.visibleIds.splice(slotIdx, 1);
       }
+      this.lastTasteEpoch = this.engine.tasteEpoch;
     };
     this._pendingCommit = commitSwap;
 
@@ -240,6 +258,7 @@ export class RecsView {
         this._pendingCommit = null;
         this.engine.undoLast(snapshot);
         this.visibleIds = prevVisible;
+        this.lastTasteEpoch = this.engine.tasteEpoch;
         if (this.onStateChange) this.onStateChange('rerender');
       });
     }

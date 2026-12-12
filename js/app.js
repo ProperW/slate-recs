@@ -251,7 +251,7 @@ class SlateApp {
     const backdrop = this.els.settingsBackdrop;
     const sheet = backdrop.querySelector('.settings-sheet');
 
-    this.els.settingsBtn.addEventListener('click', () => {
+    const renderSettingsMain = () => {
       if (!this.engine) return;
       const stats = this.engine.getStats();
       sheet.innerHTML = `
@@ -279,6 +279,10 @@ class SlateApp {
           </div>
         </div>
         <div class="settings-actions">
+          <button type="button" class="settings-row-btn" id="view-rated-history-btn">
+            <span>Rated Titles (${stats.ratedCount})</span>
+            <span>›</span>
+          </button>
           <button type="button" class="settings-row-btn" id="copy-sync-link-btn">
             <span>Copy Sync Link (Safari ↔ Home Screen)</span>
             <span>↗</span>
@@ -301,6 +305,10 @@ class SlateApp {
 
       sheet.querySelector('#close-settings-btn').addEventListener('click', () => {
         backdrop.classList.remove('is-open');
+      });
+
+      sheet.querySelector('#view-rated-history-btn').addEventListener('click', () => {
+        renderRatedHistory();
       });
 
       sheet.querySelector('#copy-sync-link-btn').addEventListener('click', async () => {
@@ -353,7 +361,62 @@ class SlateApp {
           this.updateChrome();
         }
       });
+    };
 
+    const renderRatedHistory = () => {
+      const history = this.engine.getRatedHistory();
+      const rowsHtml = history.length
+        ? history
+            .map(
+              ({ item, rating, label }) => `
+              <div class="rated-row">
+                <img class="rated-thumb" src="${escapeHtml(item.poster)}" alt="" loading="lazy" />
+                <div class="rated-info">
+                  <div class="rated-title">${escapeHtml(item.title)}</div>
+                  <div class="rated-meta">${escapeHtml(item.year)} · ${item.type === 'tv' ? 'TV Show' : 'Movie'}</div>
+                </div>
+                <span class="rated-badge rated-badge--${escapeHtml(rating)}">${escapeHtml(label)}</span>
+                <button type="button" class="rated-del-btn" data-unrate-id="${escapeHtml(item.id)}" aria-label="Remove rating for ${escapeHtml(item.title)}">×</button>
+              </div>
+            `
+            )
+            .join('')
+        : `<p class="rated-empty">No rated titles yet. Rate movies or shows in Quiz, Movies, or TV Shows to sharpen your picks.</p>`;
+
+      sheet.innerHTML = `
+        <div class="settings-head">
+          <button type="button" class="icon-btn" id="back-settings-btn" aria-label="Back">‹</button>
+          <h2>Rated Titles (${history.length})</h2>
+          <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="rated-list">${rowsHtml}</div>
+      `;
+
+      sheet.querySelector('#back-settings-btn').addEventListener('click', renderSettingsMain);
+      sheet.querySelector('#close-settings-btn').addEventListener('click', () => {
+        backdrop.classList.remove('is-open');
+      });
+
+      sheet.querySelectorAll('[data-unrate-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.unrateId;
+          if (id && this.engine.removeRating(id)) {
+            renderRatedHistory();
+            this.renderActiveTab(false);
+            this.updateChrome();
+          }
+        });
+      });
+    };
+
+    this.els.settingsBtn.addEventListener('click', () => {
+      if (!this.engine) return;
+      renderSettingsMain();
       backdrop.classList.add('is-open');
     });
 

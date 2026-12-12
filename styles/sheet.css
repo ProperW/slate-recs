@@ -539,3 +539,86 @@
 .settings-row-btn.is-danger {
   color: var(--rate-hate);
 }
+
+.rated-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 58dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rated-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+}
+
+.rated-thumb {
+  width: 34px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rated-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rated-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rated-meta {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.rated-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-secondary);
+}
+
+.rated-badge--love { color: var(--accent); background: var(--accent-soft); }
+.rated-badge--good { color: var(--free-green); background: var(--free-green-bg); }
+.rated-badge--meh { color: #F5B971; background: rgba(245, 185, 113, 0.14); }
+.rated-badge--hate { color: var(--rate-hate); background: rgba(226, 92, 92, 0.14); }
+
+.rated-del-btn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-muted);
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rated-empty {
+  margin: 12px 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  text-align: center;
+}
