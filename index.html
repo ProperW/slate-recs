@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Slate — Movie &amp; TV Recommendations</title>
+  <meta name="description" content="Personal adaptive movie and TV show recommendations for iOS." />
+  <meta name="theme-color" content="#0B0C0F" />
+
+  <!-- iOS Home Screen Web App Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Slate" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Clean Geometric Cinema Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Vanilla CSS Design System -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/sheet.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Sticky Header -->
+    <header class="app-header">
+      <div class="header-row">
+        <div class="brand-lockup">
+          <img class="brand-mark" src="./assets/icon-192.png" alt="Slate logo" />
+          <h1 class="page-title" id="header-page-title">Slate</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-undo-btn" aria-label="Undo last rating" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7v6h6" />
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="header-settings-btn" aria-label="Taste profile settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="21" x2="4" y2="14" />
+              <line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" />
+              <line x1="20" y1="12" x2="20" y2="3" />
+              <line x1="1" y1="14" x2="7" y2="14" />
+              <line x1="9" y1="8" x2="15" y2="8" />
+              <line x1="17" y1="16" x2="23" y2="16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Profile Filter (Shown on Movies & TV Shows tabs) -->
+      <div class="profile-segment-wrap" id="profile-segment-wrap" hidden>
+        <div class="profile-segment" id="profile-segment" data-active="0" role="group" aria-label="Audience profile">
+          <div class="profile-segment-thumb" aria-hidden="true"></div>
+          <button type="button" class="profile-seg-btn is-active" data-profile="me" aria-pressed="true">Just Me</button>
+          <button type="button" class="profile-seg-btn" data-profile="jess" aria-pressed="false">Me &amp; Jess</button>
+          <button type="button" class="profile-seg-btn" data-profile="parents" aria-pressed="false">With Parents</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Content Area -->
+    <main class="app-main is-quiz" id="app-main" aria-live="polite"></main>
+
+    <!-- Floating Temporary Undo Toast -->
+    <div class="undo-toast" id="undo-toast" role="status" aria-live="polite">
+      <div class="undo-toast-text" id="undo-toast-text"></div>
+      <button type="button" class="undo-toast-btn" id="undo-toast-btn">Undo</button>
+    </div>
+
+    <!-- Bottom 3-Tab iOS Navigation -->
+    <nav class="tab-bar" role="tablist" aria-label="Main navigation">
+      <button type="button" class="tab-btn is-active" data-tab="quiz" role="tab" aria-selected="true" id="tab-quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="M9.5 9.5 12 12l4.5-4.5" />
+          <path d="M9 15h6" />
+        </svg>
+        <span>Quiz</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="movies" role="tab" aria-selected="false" id="tab-movies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2.5" />
+          <path d="M7 4v16" />
+          <path d="M17 4v16" />
+          <path d="M2 9h5" />
+          <path d="M2 15h5" />
+          <path d="M17 9h5" />
+          <path d="M17 15h5" />
+        </svg>
+        <span>Movies</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tv" role="tab" aria-selected="false" id="tab-tv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="14" rx="2.5" />
+          <polyline points="17 2 12 6 7 2" />
+        </svg>
+        <span>TV Shows</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-Up Detail & Where-to-Watch Sheet -->
+  <div class="sheet-backdrop" id="detail-sheet-backdrop" aria-modal="true" role="dialog" aria-label="Title details and streaming options">
+    <div class="detail-sheet"></div>
+  </div>
+
+  <!-- Compact Taste Profile / Backup Sheet -->
+  <div class="sheet-backdrop" id="settings-sheet-backdrop" aria-modal="true" role="dialog" aria-label="Taste profile settings">
+    <div class="detail-sheet settings-sheet"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

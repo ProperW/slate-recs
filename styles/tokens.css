@@ -1,0 +1,63 @@
+:root {
+  /* Palette — Editorial Obsidian Cinema */
+  --bg-canvas: #0B0C0F;
+  --bg-elevated: #14161B;
+  --bg-surface: #1B1E25;
+  --bg-surface-hover: #242831;
+  --bg-glass: rgba(16, 18, 23, 0.84);
+  --bg-sheet: #13151A;
+
+  /* Ink & Contrast */
+  --ink-primary: #F5F3EE;
+  --ink-secondary: #B4B8C2;
+  --ink-muted: #7C8290;
+  --ink-inverse: #0C0D10;
+
+  /* Borders & Hairlines */
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --specular: rgba(255, 255, 255, 0.12);
+
+  /* Accent — Warm Champagne Gold & Semantic Rating Tones */
+  --accent: #E2B96F;
+  --accent-soft: rgba(226, 185, 111, 0.16);
+  --accent-strong: #F0CA82;
+
+  --rate-love: #E5B96B;
+  --rate-love-bg: rgba(229, 185, 107, 0.15);
+  --rate-good: #6EC498;
+  --rate-good-bg: rgba(110, 196, 152, 0.14);
+  --rate-meh: #D6975B;
+  --rate-meh-bg: rgba(214, 151, 91, 0.14);
+  --rate-hate: #DF6666;
+  --rate-hate-bg: rgba(223, 102, 102, 0.14);
+  --rate-unseen: #949BA8;
+  --rate-unseen-bg: rgba(148, 155, 168, 0.12);
+
+  --free-green: #63C794;
+  --free-green-bg: rgba(99, 199, 148, 0.14);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Layout & iOS Safe Areas */
+  --app-max-width: 460px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar-height: 68px;
+
+  /* Elevation */
+  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-toast: 0 14px 36px rgba(0, 0, 0, 0.65);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
