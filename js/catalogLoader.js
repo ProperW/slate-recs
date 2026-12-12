@@ -55,12 +55,13 @@ export function expandCompactItem(r) {
   };
 
   if (r.sn) item.seasons = r.sn;
+  if (r.ne) item.nonEnglish = true;
   return item;
 }
 
 export async function loadExtendedCatalog() {
   try {
-    const res = await fetch('./data/catalog-extended.json?v=9', { cache: 'no-cache' });
+    const res = await fetch('./data/catalog-extended.json?v=10', { cache: 'no-cache' });
     if (!res.ok) return [];
     const data = await res.json();
     const out = [];

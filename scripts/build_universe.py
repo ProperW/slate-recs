@@ -172,13 +172,32 @@ BLOCKED_PEOPLE = {
     "eran riklis",
     "samuel maoz",
     "boaz yakin",
-    "m. night shyamalan",  # not pro-Israel, remove below!
+    "helen mirren",
+    "chaim topol",
+    "topol",
+    "rachel brosnahan",
+    "uzo aduba",
 }
 # Clean out entries that shouldn't be blocked (user likes OG Arnold Terminator; Shyamalan unrelated)
 BLOCKED_PEOPLE.discard("arnold schwarzenegger")
 BLOCKED_PEOPLE.discard("m. night shyamalan")
 BLOCKED_PEOPLE.discard("anita lipnicka")
 BLOCKED_PEOPLE.discard("daniel sharman")
+
+# No Indian / Hindi / Hindu movies or TV shows across all profiles
+INDIC_SCRIPT_RE = re.compile(r"[\u0900-\u0DFF]")
+INDIAN_HINDU_RE = re.compile(
+    r"\b(hindu(?:ism)?|hindi|bollywood|ramayana|mahabharata|krishna|ganesh|diwali|"
+    r"mumbai|bombay|new delhi|delhi police|kolkata|chennai|hyderabad|madras|kargil|ganges|"
+    r"indian army|indian air force|british india|maharaja|dacoit|chambal|brahmin|caste|"
+    r"slumdog|life of pi|gandhi|ramanujan|kashmir|bengal|punjab|marathi|telugu|tamil|malayalam|kannada)\b",
+    re.I,
+)
+ENGLISH_COUNTRIES = {"US", "GB", "CA", "AU", "NZ", "IE"}
+HOLLYWOOD_IN_COFINANCE_ALLOW = {
+    "tt0443272", "tt1343727", "tt1568911", "tt6294822", "tt2652092",
+    "tt1615160", "tt2547584", "tt3420504", "tt1454029", "tt0433035", "tt3682448",
+}
 
 # Explicit title blocklist: pro-Israel promotion, anti-Muslim propaganda / War-on-Terror tropes,
 # or endless sitcom/procedural treadmills
@@ -241,6 +260,11 @@ BLOCKED_TITLES = {
     "entebbe",
     "7 days in entebbe",
     "exodus",
+    "september 5",
+    "the brutalist",
+    "fiddler on the roof",
+    "la ard ukhrá",
+    "no other land",
     "you don't mess with the zohan",
     "the boys",  # Tomer Capone (Israeli lead) + extreme gore
     "gen v",
@@ -648,17 +672,22 @@ def infer_vibes_and_profiles(media_type, title, year, genres_raw, synopsis, cert
         if jess_s >= 0.60:
             profiles["jess"] = round(min(0.97, max(0.50, jess_s)), 2)
 
-    # 3. WITH PARENTS (strict content guardrails: no high gore/violence/sexual content)
+    # 3. WITH PARENTS (strict guardrails: English-only, zero romance, no gore/violence/sexual content/war)
     safe_certs = {"G", "PG", "PG-13", "TV-G", "TV-PG", "TV-Y7", "TV-Y", "U", "APPROVED", "PASSED"}
     cert_ok = (cert in safe_certs) or (not cert and ("doc" in gset or "fml" in gset or "ani" in gset))
-    not_dark = (
-        "hrr" not in gset
+    is_english_country = bool(countries) and any(cc in ENGLISH_COUNTRIES for cc in countries)
+    not_dark_or_rom = (
+        is_english_country
+        and "rma" not in gset
+        and "rom-com-sharp" not in vibes
+        and "hrr" not in gset
+        and "war" not in gset
+        and "crm" not in gset
         and "rly" not in gset
         and not PARENTS_BLOCKED_SYNOPSIS_RE.search(synopsis)
-        and not (cert == "PG-13" and "war" in gset and imdb < 8.0)
-        and not (cert == "PG-13" and "crm" in gset and "cmy" not in gset and imdb < 7.9)
+        and not re.search(r"\b(romance|rom-?com|romantic|love story|falls? in love|soulmate|dating|affair|holocaust|auschwitz|nazi)\b", synopsis, re.I)
     )
-    if cert_ok and not_dark:
+    if cert_ok and not_dark_or_rom:
         par_s = q
         is_top_ani = "ani" in gset and (imdb >= 7.3 and (not rt or rt >= 80))
         is_uplifting = bool({"true-story", "inspiring", "feel-good"} & set(vibes)) or bool({"fml", "doc", "spt", "hst"} & gset)
@@ -712,9 +741,12 @@ def passes_filters(node, existing_imdbs, existing_titles):
     if norm_key in existing_titles:
         return None
 
-    # 1. Strict Values Filter (Israel / prominent pro-Israel / anti-Muslim framing)
+    # 1. Strict Values & General Filter (Israel / pro-Israel / anti-Muslim / Indian-Hindu)
     if "IL" in countries:
         return None
+    if imdb_id not in HOLLYWOOD_IN_COFINANCE_ALLOW:
+        if "IN" in countries or INDIAN_HINDU_RE.search(f"{title} {synopsis}"):
+            return None
     title_l = title.lower().strip()
     if title_l in BLOCKED_TITLES:
         return None

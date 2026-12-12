@@ -1,12 +1,12 @@
-import { RecommendationEngine, RATING_META } from './engine.js?v=9';
-import { loadExtendedCatalog } from './catalogLoader.js?v=9';
-import { QuizView } from './ui/quizView.js?v=9';
-import { RecsView } from './ui/recsView.js?v=9';
-import { MyListView } from './ui/myListView.js?v=9';
-import { DetailSheet } from './ui/detailSheet.js?v=9';
-import { escapeHtml } from './ui/card.js?v=9';
+import { RecommendationEngine, RATING_META } from './engine.js?v=10';
+import { loadExtendedCatalog } from './catalogLoader.js?v=10';
+import { QuizView } from './ui/quizView.js?v=10';
+import { RecsView } from './ui/recsView.js?v=10';
+import { MyListView } from './ui/myListView.js?v=10';
+import { DetailSheet } from './ui/detailSheet.js?v=10';
+import { escapeHtml } from './ui/card.js?v=10';
 
-const APP_VERSION = 'v9';
+const APP_VERSION = 'v10';
 
 class SlateApp {
   constructor() {
@@ -45,11 +45,11 @@ class SlateApp {
     this.bindNavigation();
     this.bindSettings();
 
-    // Kick off extended catalog download in parallel with base catalog so full 3,500+ library arrives ASAP
+    // Kick off extended catalog download in parallel with base catalog so full 3,400+ library arrives ASAP
     const extendedPromise = loadExtendedCatalog();
 
     try {
-      const res = await fetch('./data/catalog.json?v=9', { cache: 'no-cache' });
+      const res = await fetch('./data/catalog.json?v=10', { cache: 'no-cache' });
       if (!res.ok) throw new Error('Failed to load catalog');
       const data = await res.json();
       const validItems = (data.items || []).filter((it) => it && it.poster);

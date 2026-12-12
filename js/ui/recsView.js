@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js?v=9';
+import { createMediaCard } from './card.js?v=10';
 
 export class RecsView {
   constructor(container, { engine, mediaType, onOpenDetail, onShowUndo, onStateChange }) {
@@ -51,7 +51,7 @@ export class RecsView {
     const stillValid = [];
     for (const id of this.visibleIds) {
       const item = this.engine.byId.get(id);
-      if (item && !this.engine.isBlockedForRec(item)) {
+      if (item && !this.engine.isBlockedForRec(item, this.profileId)) {
         stillValid.push(id);
       }
     }
@@ -73,12 +73,12 @@ export class RecsView {
   render() {
     this.container.innerHTML = '';
 
-    // Final defensive filter: never render a card that is already rated, dismissed, saved, or franchise-blocked
+    // Final defensive filter: never render a card that is already rated, dismissed, saved, or profile-ineligible
     const items = [];
     const keptIds = [];
     for (const id of this.visibleIds) {
       const it = this.engine.byId.get(id);
-      if (it && !this.engine.isBlockedForRec(it)) {
+      if (it && !this.engine.isBlockedForRec(it, this.profileId)) {
         items.push(it);
         keptIds.push(id);
       }

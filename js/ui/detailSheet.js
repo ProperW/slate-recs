@@ -1,6 +1,6 @@
-import { PLATFORMS, getPlatformUrl } from '../platforms.js?v=9';
-import { fetchLiveApplePricing } from '../liveLookup.js?v=9';
-import { escapeHtml, renderRatingDockHtml } from './card.js?v=9';
+import { PLATFORMS, getPlatformUrl } from '../platforms.js?v=10';
+import { fetchLiveApplePricing } from '../liveLookup.js?v=10';
+import { escapeHtml, renderRatingDockHtml } from './card.js?v=10';
 
 const RATING_ICONS = {
   imdb: `<svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F5C518" d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>`,

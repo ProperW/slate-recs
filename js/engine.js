@@ -3,11 +3,12 @@
  *
  * - Anchored to user's initial taste seeds (Just Me, Me & Jess, With Parents)
  *   and strict global quality criteria baked into the vetted catalog.
- * - Ratings immediately update learned weights across genres, vibes, actors, and directors.
- * - Profile-aware propagation:
- *     - Quiz ratings update global taste + propagate across profiles while respecting
- *       each profile's boundaries (e.g., Parents content guardrails, Jess's balanced mix).
- *     - Profile-specific ratings apply 100% to that profile + 35% shared quality signal.
+ * - Ratings immediately update learned weights across genres, genre pairs, vibes, actors, directors, and eras.
+ * - Strict 3-profile isolation:
+ *     - Ratings & Not Interested inside Just Me, Me & Jess, or With Parents ONLY update
+ *       that exact profile's taste weights (0% cross-profile bleed!).
+ *     - Quiz ratings update general taste across profiles while strictly respecting each
+ *       profile's boundaries (e.g., With Parents: English-only, zero romance, zero gore/sex).
  * - Full undo support restores exact weights, ratings, and card position.
  */
 
@@ -18,7 +19,7 @@ import {
   countUserSignals,
   encodeSyncHash,
   decodeSyncHash
-} from './storage.js?v=9';
+} from './storage.js?v=10';
 
 export const PROFILES = [
   { id: 'me', label: 'Just Me' },
@@ -36,6 +37,7 @@ export const RATING_META = {
 };
 
 const MYLIST_INTEREST_WEIGHT = 0.65;
+const CURRENT_WEIGHTS_VERSION = 5;
 
 /**
  * Initial taste prior vectors built directly from the user's explicit stated favorites:
@@ -43,53 +45,55 @@ const MYLIST_INTEREST_WEIGHT = 0.65;
  *            Fantasy, Wes Anderson, Nolan, Villeneuve, Vince Gilligan, Brad Pitt, Matt Damon.
  * - Me & Jess: Lighter/engaging hits, sharp comedies, balanced top-tier rom-coms,
  *              elite Korean/Japanese physical/cooking/strategy competitions as bonus category.
- * - With Parents: Low gore/violence/sex, inspiring/true/happy stories, Lion King-tier animation.
+ * - With Parents: Strictly English-language, zero romance, low gore/violence/sex,
+ *                 inspiring/true/happy stories, Lion King-tier English animation.
  */
 const BASE_VIBE_PRIORS = {
   me: {
-    'western': 1.45,
-    'epic': 1.35,
-    'sci-fi-grounded': 1.35,
-    'heist': 1.30,
-    'action-craft': 1.25,
-    'true-story': 1.15,
+    'western': 1.50,
+    'epic': 1.40,
+    'sci-fi-grounded': 1.40,
+    'heist': 1.35,
+    'action-craft': 1.30,
+    'true-story': 1.10,
     'fantasy-world': 1.15,
     'sharp-dialogue': 1.15,
-    'thriller-smart': 1.10,
-    'historical': 1.05,
+    'thriller-smart': 1.15,
+    'historical': 0.90,
     'witty': 1.0,
-    'mind-bending': 1.05,
+    'mind-bending': 1.10,
     'limited-tight': 1.25,
     'whimsical-auteur': 0.95,
-    'rom-com-sharp': -0.45,
-    'competition-elite': -0.3
+    'rom-com-sharp': -0.70,
+    'competition-elite': -0.50
   },
   jess: {
-    'witty': 1.30,
-    'feel-good': 1.15,
-    'lighthearted': 1.20,
-    'rom-com-sharp': 1.10,
+    'witty': 1.40,
+    'feel-good': 1.25,
+    'lighthearted': 1.30,
+    'rom-com-sharp': 1.25,
     'heist': 1.15,
     'sharp-dialogue': 1.10,
-    'fast-paced': 1.10,
-    'competition-elite': 0.95, // Bonus category: balanced, not dominating!
-    'animated-masterpiece': 1.0,
+    'fast-paced': 1.15,
+    'competition-elite': 1.00, // Bonus category: balanced, not dominating!
+    'animated-masterpiece': 0.95,
     'limited-tight': 1.15,
-    'sci-fi-grounded': 0.85,
-    'true-story': 0.95,
-    'intense': -0.45
+    'sci-fi-grounded': 0.75,
+    'true-story': 0.85,
+    'intense': -0.75
   },
   parents: {
-    'inspiring': 1.55,
-    'true-story': 1.50,
-    'feel-good': 1.45,
-    'animated-masterpiece': 1.45,
-    'family-safe': 1.50,
-    'lighthearted': 1.10,
+    'inspiring': 1.65,
+    'true-story': 1.55,
+    'feel-good': 1.55,
+    'animated-masterpiece': 1.50,
+    'family-safe': 1.60,
+    'lighthearted': 1.15,
     'witty': 0.95,
-    'epic': 0.85,
-    'limited-tight': 1.10,
-    'intense': -1.40
+    'epic': 0.75,
+    'limited-tight': 1.05,
+    'rom-com-sharp': -2.00,
+    'intense': -1.80
   }
 };
 
@@ -575,9 +579,12 @@ export class RecommendationEngine {
   }
 
   _hasUnindexedExtendedWeights() {
-    // One-time v4 upgrade flag: rebuild learned weights cleanly across full 3,532 catalog
-    // so any ratings whose extended weights were wiped in v8 are immediately restored!
-    return !this.state.weightsBuiltWithFullCatalog && countUserSignals(this.state) > 0;
+    // Clean one-time rebuild whenever weightsVersion upgrades (e.g. v5 strict profile isolation)
+    // so any prior cross-profile weight bleed is completely erased!
+    return (
+      (this.state.weightsVersion || 0) < CURRENT_WEIGHTS_VERSION &&
+      countUserSignals(this.state) > 0
+    );
   }
 
   /**
@@ -624,18 +631,19 @@ export class RecommendationEngine {
         this._applyWeightDelta(item, entry.rating, entry.context || 'quiz', 1);
       }
     }
-    // Apply not_interested signal once per dismissed item
+    // Apply not_interested signal strictly to the profile context where it was dismissed
     const dismissedIds = Object.keys(this.state.notInterested.me || {});
     for (const id of dismissedIds) {
       const meta = this.state.notInterestedMeta?.[id];
       const item = this.byId.get(id) || (meta?.imdb ? this.byImdb.get(meta.imdb) : null);
-      if (item) this._applyRawWeightDelta(item, RATING_META.not_interested.weight, 'quiz');
+      if (item) this._applyRawWeightDelta(item, RATING_META.not_interested.weight, meta?.context || 'me');
     }
     for (const entry of this.state.myList) {
       const item = this.byId.get(entry.id) || (entry?.imdb ? this.byImdb.get(entry.imdb) : null);
       if (item) this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, entry.context || 'me');
     }
     this.state.weightsBuiltWithFullCatalog = true;
+    this.state.weightsVersion = CURRENT_WEIGHTS_VERSION;
     this.tasteEpoch++;
     this.saveState();
   }
@@ -1034,7 +1042,7 @@ export class RecommendationEngine {
     const meta = this.state.notInterestedMeta?.[itemId];
     const item = this.byId.get(itemId) || (meta?.imdb ? this.byImdb.get(meta.imdb) : null);
     if (item) {
-      this._applyRawWeightDelta(item, -RATING_META.not_interested.weight, 'quiz');
+      this._applyRawWeightDelta(item, -RATING_META.not_interested.weight, meta?.context || 'me');
     }
     delete this.state.notInterested.me[itemId];
     delete this.state.notInterested.jess[itemId];
@@ -1091,7 +1099,9 @@ export class RecommendationEngine {
         timestamp: now
       };
     } else if (rating === 'not_interested') {
-      // Haven't seen it, not interested -> hide globally across ALL profiles & Quiz so it never repeats!
+      // Haven't seen it, not interested -> hide title so it doesn't repeat, and apply negative
+      // taste weights strictly to the active profile context!
+      const weightCtx = context === 'mylist' ? 'quiz' : context;
       delete this.state.tombstones[`ni:${itemId}`];
       this.state.notInterested.me[itemId] = now;
       this.state.notInterested.jess[itemId] = now;
@@ -1101,9 +1111,9 @@ export class RecommendationEngine {
         imdb: item.ids?.imdb || '',
         year: item.year || '',
         type: item.type || '',
+        context: weightCtx,
         timestamp: now
       };
-      const weightCtx = context === 'mylist' ? 'quiz' : context;
       this._applyRawWeightDelta(item, RATING_META.not_interested.weight, weightCtx);
 
       // Also remove from My List if it was saved there, reversing provisional bookmark weight
@@ -1257,20 +1267,24 @@ export class RecommendationEngine {
   _applyRawWeightDelta(item, baseW, context) {
     if (!baseW) return;
 
+    // Strictly isolated taste profiles: rating or dismissing inside Just Me, Me & Jess,
+    // or With Parents ONLY updates that exact profile (0% bleed into the other two).
+    // Only the general Quiz / My List tabs update general baseline taste across profiles.
     const propagation =
       context === 'quiz' || context === 'mylist'
-        ? { me: 1.0, jess: 0.65, parents: 0.45 }
+        ? { me: 1.0, jess: 0.55, parents: 0.35 }
         : context === 'me'
-          ? { me: 1.0, jess: 0.30, parents: 0.20 }
+          ? { me: 1.0 }
           : context === 'jess'
-            ? { me: 0.30, jess: 1.0, parents: 0.25 }
-            : { me: 0.20, jess: 0.25, parents: 1.0 };
+            ? { jess: 1.0 }
+            : { parents: 1.0 };
 
     const pairs = getGenrePairs(item.genres);
     const era = getEraBucket(item.year);
 
     for (const [prof, scale] of Object.entries(propagation)) {
       const bucket = this.state.learned[prof];
+      if (!bucket) continue;
       if (!bucket.genrePairs) bucket.genrePairs = {};
       if (!bucket.eras) bucket.eras = {};
       const delta = baseW * scale;
@@ -1295,12 +1309,26 @@ export class RecommendationEngine {
   }
 
   /**
+   * Hard runtime eligibility check for profile-specific rules (in addition to catalog gating):
+   * - With Parents: strictly English-language ONLY, zero Romance!
+   */
+  _isEligibleForProfile(item, profileId) {
+    if (!item?.profiles || !item.profiles[profileId] || item.profiles[profileId] <= 0) return false;
+    if (profileId === 'parents') {
+      if (item.nonEnglish) return false;
+      if ((item.genres || []).includes('Romance')) return false;
+      if ((item.vibes || []).includes('rom-com-sharp')) return false;
+    }
+    return true;
+  }
+
+  /**
    * Computes a personalized score for an item under a specific profile ('me'|'jess'|'parents').
-   * Uses mean-normalized vibes so 6-vibe curated items don't artificially crowd out the 3,374 extended titles.
+   * Uses mean-normalized vibes so 6-vibe curated items don't artificially crowd out the 3,000+ extended titles.
    */
   scoreForProfile(item, profileId) {
-    const baseAffinity = item.profiles?.[profileId];
-    if (baseAffinity == null || baseAffinity <= 0) return -999;
+    if (!this._isEligibleForProfile(item, profileId)) return -999;
+    const baseAffinity = item.profiles[profileId];
 
     const priors = BASE_VIBE_PRIORS[profileId] || {};
     const learned = this.state.learned[profileId] || createEmptyWeights();
@@ -1337,11 +1365,11 @@ export class RecommendationEngine {
 
     // 3. Seed favorite creators/actors + learned people weights
     for (const a of item.actors || []) {
-      score += (SEED_FAVORITE_CREATORS[a] || 0) * (profileId === 'me' ? 0.65 : 0.35);
+      score += (SEED_FAVORITE_CREATORS[a] || 0) * (profileId === 'me' ? 0.65 : 0.25);
       score += (learned.people[a] || 0) * 0.72;
     }
     if (item.director) {
-      score += (SEED_FAVORITE_CREATORS[item.director] || 0) * (profileId === 'me' ? 0.75 : 0.40);
+      score += (SEED_FAVORITE_CREATORS[item.director] || 0) * (profileId === 'me' ? 0.75 : 0.25);
       score += (learned.people[item.director] || 0) * 0.85;
     }
 
@@ -1371,7 +1399,8 @@ export class RecommendationEngine {
     const quizBlockedImdbs = new Set();
     const seenTitles = new Set();
     const quizBlockedTitles = new Set();
-    const rejectedStems = new Set();
+    const rejectedStemsGlobal = new Set();
+    const rejectedStemsByProfile = { me: new Set(), jess: new Set(), parents: new Set() };
     const goodStems = new Set();
     const lovedStems = new Set();
     const anyTouchedStems = new Set();
@@ -1413,9 +1442,20 @@ export class RecommendationEngine {
         const stem = getFranchiseStem(title);
         if (stem) {
           anyTouchedStems.add(stem);
-          if (entry.rating === 'hate' || entry.rating === 'meh') rejectedStems.add(stem);
-          else if (entry.rating === 'good') goodStems.add(stem);
-          else if (entry.rating === 'love') lovedStems.add(stem);
+          if (entry.rating === 'hate') {
+            rejectedStemsGlobal.add(stem);
+          } else if (entry.rating === 'meh') {
+            // Rating "Not great" inside a specific profile ONLY suppresses that franchise in that profile!
+            if (entry.context && rejectedStemsByProfile[entry.context]) {
+              rejectedStemsByProfile[entry.context].add(stem);
+            } else {
+              rejectedStemsGlobal.add(stem);
+            }
+          } else if (entry.rating === 'good') {
+            goodStems.add(stem);
+          } else if (entry.rating === 'love') {
+            lovedStems.add(stem);
+          }
         }
       }
     }
@@ -1443,7 +1483,7 @@ export class RecommendationEngine {
           addTitleBlock(quizBlockedTitles, type, title);
           const stem = getFranchiseStem(title);
           if (stem) {
-            rejectedStems.add(stem);
+            rejectedStemsGlobal.add(stem);
             anyTouchedStems.add(stem);
           }
         }
@@ -1482,7 +1522,8 @@ export class RecommendationEngine {
       quizBlockedImdbs,
       seenTitles,
       quizBlockedTitles,
-      rejectedStems,
+      rejectedStemsGlobal,
+      rejectedStemsByProfile,
       goodStems,
       lovedStems,
       anyTouchedStems,
@@ -1498,15 +1539,19 @@ export class RecommendationEngine {
     return Boolean(nt && SEEDED_SEEN_NORMALIZED.has(nt));
   }
 
-  _checkBlockedForRec(item, b) {
+  _checkBlockedForRec(item, b, profileId = null) {
     if (!item) return true;
+    if (profileId && !this._isEligibleForProfile(item, profileId)) return true;
     if (this._isSeededSeen(item)) return true;
     if (b.seenIds.has(item.id)) return true;
     if (item.ids?.imdb && b.seenImdbs.has(item.ids.imdb)) return true;
     const nt = normalizeTitle(item.title);
     if (nt && (b.seenTitles.has(`${item.type}|${nt}`) || b.seenTitles.has(`*|${nt}`))) return true;
     const stem = getFranchiseStem(item.title);
-    if (stem && b.rejectedStems.has(stem)) return true;
+    if (stem) {
+      if (b.rejectedStemsGlobal.has(stem)) return true;
+      if (profileId && b.rejectedStemsByProfile[profileId]?.has(stem)) return true;
+    }
     return false;
   }
 
@@ -1522,8 +1567,8 @@ export class RecommendationEngine {
     return false;
   }
 
-  isBlockedForRec(item) {
-    return this._checkBlockedForRec(item, this._buildBlockedSets());
+  isBlockedForRec(item, profileId = null) {
+    return this._checkBlockedForRec(item, this._buildBlockedSets(), profileId);
   }
 
   isBlockedForQuiz(item) {
@@ -1532,33 +1577,35 @@ export class RecommendationEngine {
 
   /**
    * Returns ordered recommendations for type ('movie'|'tv') and profile ('me'|'jess'|'parents').
-   * Enforces 4-layer zero-repeat blocking, cools down Quiz 'Never seen it' skips, avoids sequel
-   * flooding, and guarantees at most 1 entry per franchise across visible + newly selected cards.
+   * Enforces 4-layer zero-repeat blocking, profile-strict boundaries, Quiz 'Never seen it' cooldown,
+   * franchise dedup, and topic-cluster diversity so narrow themes never stack disproportionately.
    */
   getRecommendations(mediaType, profileId, count = 5, excludeIds = new Set()) {
     const candidates = [];
     const blocked = this._buildBlockedSets();
 
-    // Also track franchise stems already visible on screen so replacements never duplicate a visible franchise
+    // Also track franchise stems & narrow topic clusters already visible on screen
     const activeStems = new Set();
+    const topicCounts = {};
     for (const exId of excludeIds) {
       const exItem = this.byId.get(exId);
       if (exItem) {
         const s = getFranchiseStem(exItem.title);
         if (s) activeStems.add(s);
+        const tc = getTopicCluster(exItem);
+        if (tc) topicCounts[tc] = (topicCounts[tc] || 0) + 1;
       }
     }
 
     for (const item of this.items) {
       if (item.type !== mediaType) continue;
       if (excludeIds.has(item.id)) continue;
-      if (this._checkBlockedForRec(item, blocked)) continue;
-
-      // Must be eligible for this profile (enforces With Parents & Jess & Me rules!)
-      if (!item.profiles || !item.profiles[profileId]) continue;
+      if (this._checkBlockedForRec(item, blocked, profileId)) continue;
 
       let rawScore = this.scoreForProfile(item, profileId);
+      if (rawScore <= -900) continue;
       const stem = getFranchiseStem(item.title);
+      const topic = getTopicCluster(item);
 
       // Strongly cool down items the user already tapped "Never seen it" on in Quiz (without saving to My List)
       if (
@@ -1577,6 +1624,7 @@ export class RecommendationEngine {
       candidates.push({
         item,
         stem,
+        topic,
         score: rawScore
       });
     }
@@ -1586,7 +1634,7 @@ export class RecommendationEngine {
     const selected = [];
     const genreCounts = {};
     let competitionCount = 0;
-    const pool = candidates.slice(0, Math.max(150, count * 14));
+    const pool = candidates.slice(0, Math.max(160, count * 15));
 
     while (selected.length < count && pool.length > 0) {
       let bestIdx = -1;
@@ -1599,6 +1647,11 @@ export class RecommendationEngine {
         // Hard diversity: never place two entries from the same franchise in the same feed!
         if (cand.stem && activeStems.has(cand.stem)) {
           penalty += 8.0;
+        }
+
+        // Thematic cluster cap: never stack multiple WWII/Holocaust/religious dramas in the same batch!
+        if (cand.topic && topicCounts[cand.topic]) {
+          penalty += topicCounts[cand.topic] * 4.2;
         }
 
         // Dampen repeated primary genre so 5 picks feel curated and varied
@@ -1624,6 +1677,7 @@ export class RecommendationEngine {
       const chosen = pool.splice(bestIdx, 1)[0];
       selected.push(chosen.item);
       if (chosen.stem) activeStems.add(chosen.stem);
+      if (chosen.topic) topicCounts[chosen.topic] = (topicCounts[chosen.topic] || 0) + 1;
       const pg = chosen.item.genres?.[0];
       if (pg) genreCounts[pg] = (genreCounts[pg] || 0) + 1;
       if ((chosen.item.vibes || []).includes('competition-elite')) competitionCount++;
@@ -1643,9 +1697,17 @@ export class RecommendationEngine {
 
     // Score by balanced quizPriority (capped so curated & extended classics blend cleanly) + diversity
     const recentGenres = new Set();
+    const recentTopics = new Set();
     const recentTypes = [];
-    const lastHist = this.state.history.filter((h) => h.context === 'quiz').slice(-3);
+    const lastHist = this.state.history.filter((h) => h.context === 'quiz').slice(-6);
     for (const h of lastHist) {
+      const it = this.byId.get(h.itemId);
+      if (it) {
+        const tc = getTopicCluster(it);
+        if (tc) recentTopics.add(tc);
+      }
+    }
+    for (const h of lastHist.slice(-3)) {
       const it = this.byId.get(h.itemId);
       if (it) {
         if (it.genres?.[0]) recentGenres.add(it.genres[0]);
@@ -1658,20 +1720,25 @@ export class RecommendationEngine {
     for (let i = 0; i < unrated.length; i++) {
       const item = unrated[i];
       const q = Math.min(item.quizPriority || 5, 9.2);
+      const topic = getTopicCluster(item);
       let s = q * 1.35;
       if (lastType && item.type !== lastType) s += 1.3;
       if (item.genres?.[0] && recentGenres.has(item.genres[0])) s -= 1.5;
+      if (topic && recentTopics.has(topic)) s -= 3.5;
       s += hashFrac(item.id) * 1.1;
-      scored.push({ item, stem: getFranchiseStem(item.title), s });
+      scored.push({ item, stem: getFranchiseStem(item.title), topic, s });
     }
     scored.sort((a, b) => b.s - a.s);
 
     const out = [];
     const usedStems = new Set();
+    const usedTopics = new Set();
     for (const entry of scored) {
       if (entry.stem && usedStems.has(entry.stem)) continue;
+      if (entry.topic && usedTopics.has(entry.topic)) continue;
       out.push(entry.item);
       if (entry.stem) usedStems.add(entry.stem);
+      if (entry.topic) usedTopics.add(entry.topic);
       if (out.length >= limit) break;
     }
     return out;
@@ -1715,6 +1782,24 @@ export class RecommendationEngine {
     this.tasteEpoch++;
     this.saveState();
   }
+}
+
+function getTopicCluster(item) {
+  const txt = `${item?.title || ''} ${item?.synopsis || ''}`;
+  if (
+    /\b(?:holocaust|auschwitz|nazi|gestapo|nuremberg|wannsee|warsaw ghetto|concentration camp|jewish|rabbi|shabbat|shiva|yiddish|synagogue|bar mitzvah|bat mitzvah)\b/i.test(
+      txt
+    )
+  ) {
+    return 'ww2-jewish-theme';
+  }
+  if (/\b(?:world war ii|wwii|ww2|d-day|stalingrad|normandy|third reich|hitler)\b/i.test(txt)) {
+    return 'ww2-war';
+  }
+  if (/\b(?:biblical|jesus|christ|moses|apostle|exodus|crucifixion|commandments)\b/i.test(txt)) {
+    return 'biblical-epic';
+  }
+  return '';
 }
 
 function clamp(v, min, max) {

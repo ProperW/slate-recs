@@ -250,8 +250,7 @@
         "action-craft"
       ],
       "profiles": {
-        "me": 0.93,
-        "parents": 0.55
+        "me": 0.93
       },
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Music/b4/1e/75/dj.rueyeqgl.jpg/1000x1500bb.jpg",
@@ -514,8 +513,7 @@
         "adventure"
       ],
       "profiles": {
-        "me": 0.95,
-        "parents": 0.72
+        "me": 0.95
       },
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video49/v4/9c/0e/fc/9c0efc8f-24f5-8af7-7588-de9b798d9ee6/pr_source.lsr/1000x1500bb.jpg",
@@ -626,8 +624,7 @@
       ],
       "profiles": {
         "me": 0.95,
-        "jess": 0.62,
-        "parents": 0.74
+        "jess": 0.62
       },
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/88/69/12/886912bb-1970-1ba4-bde8-b5e154cc3a48/contsched.gbhbnroq.lsr/1000x1500bb.jpg",
@@ -710,7 +707,8 @@
         "rtCertified": true,
         "rtAudience": 90,
         "metacritic": 76
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-conclave",
@@ -735,8 +733,7 @@
       ],
       "profiles": {
         "me": 0.89,
-        "jess": 0.84,
-        "parents": 0.85
+        "jess": 0.84
       },
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/50/97/34/509734ca-61c0-f53e-800e-7a00fc71c502/CONCLAVE_PVOD_LSR_WITH_CAST_2000x3000.lsr/1000x1500bb.jpg",
@@ -1097,7 +1094,8 @@
         "rtCertified": true,
         "rtAudience": 88,
         "metacritic": 72
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-dark-waters",
@@ -1123,8 +1121,7 @@
       ],
       "profiles": {
         "me": 0.88,
-        "jess": 0.78,
-        "parents": 0.86
+        "jess": 0.78
       },
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/1e/df/04/1edf0438-0d65-a76e-5966-6737bb3f1466/pr_source.lsr/1000x1500bb.jpg",
@@ -1347,8 +1344,7 @@
       ],
       "profiles": {
         "me": 0.97,
-        "jess": 0.84,
-        "parents": 0.86
+        "jess": 0.84
       },
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/b4/b1/17/b4b11703-78b0-6f14-32d5-9f8003a13999/pr_source.lsr/1000x1500bb.jpg",
@@ -2120,8 +2116,7 @@
       ],
       "profiles": {
         "me": 0.8,
-        "jess": 0.9,
-        "parents": 0.88
+        "jess": 0.9
       },
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/05/c7/23/05c723a5-604c-8c03-458b-3c6adbfd6ff0/Stardust_EN_2000x3000.png/1000x1500bb.jpg",
@@ -2656,7 +2651,8 @@
         "rtCritics": 99,
         "rtCertified": true,
         "rtAudience": 90
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-memories-of-murder",
@@ -2710,7 +2706,8 @@
         "rtCritics": 95,
         "rtCertified": true,
         "rtAudience": 92
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-bourne-identity",
@@ -3344,8 +3341,7 @@
       ],
       "profiles": {
         "me": 0.68,
-        "jess": 0.95,
-        "parents": 0.91
+        "jess": 0.95
       },
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video4/v4/c8/14/25/c8142537-7722-c50a-2826-2050f474633b/mza_6650942485853558696.jpg/1000x1500bb.jpg",
@@ -3400,8 +3396,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.94,
-        "parents": 0.89
+        "jess": 0.94
       },
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/9e/c8/a3/9ec8a33c-cb69-986f-27f6-c46ef691879e/Crazy_Rich_Asians_TravelLL_V_DD_KA_TT_2000x3000_EN.jpg/1000x1500bb.jpg",
@@ -3508,8 +3503,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.93,
-        "parents": 0.84
+        "jess": 0.93
       },
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video4/v4/e6/0e/8e/e60e8e95-d554-331e-4874-9cc33d49e4cf/pr_source.lsr/1000x1500bb.jpg",
@@ -3565,8 +3559,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.92,
-        "parents": 0.89
+        "jess": 0.92
       },
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/b8/11/e2/b811e27c-06b7-1b92-3221-bc92cfb9cfa5/0e781592-98d5-4a64-89b7-f1dd1ff75008_NottingHill_LSR_2000x3000.lsr/1000x1500bb.jpg",
@@ -3675,8 +3668,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.9,
-        "parents": 0.91
+        "jess": 0.9
       },
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video/ea/d8/f7/mzi.rjdleiwz.jpg/1000x1500bb.jpg",
@@ -3733,8 +3725,7 @@
       ],
       "profiles": {
         "me": 0.89,
-        "jess": 0.93,
-        "parents": 0.95
+        "jess": 0.93
       },
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/d5/5a/f7/d55af7e6-6051-5c17-d7ac-e3ed5c1c5215/TheHoldovers_LSR_2000x3000.png/1000x1500bb.jpg",
@@ -3790,8 +3781,7 @@
       ],
       "profiles": {
         "me": 0.84,
-        "jess": 0.94,
-        "parents": 0.98
+        "jess": 0.94
       },
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/28/16/30/28163061-d676-2dd6-480d-4bcc43ae8d1e/3370163236570_.jpg/1000x1500bb.jpg",
@@ -3821,7 +3811,8 @@
         "rtCritics": 75,
         "rtCertified": true,
         "rtAudience": 93
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-wild-robot",
@@ -4138,8 +4129,7 @@
       ],
       "profiles": {
         "me": 0.92,
-        "jess": 0.9,
-        "parents": 0.95
+        "jess": 0.9
       },
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video112/v4/e1/1c/27/e11c27ea-baa8-816b-4a6f-4b7ebb50cf51/SpiritedAway_iTunes_Poster_2000x3000.jpg/1000x1500bb.jpg",
@@ -4171,7 +4161,8 @@
         "rtCertified": true,
         "rtAudience": 99,
         "metacritic": 96
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-howls-moving-castle",
@@ -4197,8 +4188,7 @@
       ],
       "profiles": {
         "me": 0.87,
-        "jess": 0.91,
-        "parents": 0.94
+        "jess": 0.91
       },
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/f6/b1/54/f6b154ce-76fc-b966-5c41-ca0ed64ffaf6/pr_source.jpg/1000x1500bb.jpg",
@@ -4228,7 +4218,8 @@
         "rtCertified": true,
         "rtAudience": 93,
         "metacritic": 82
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-incredibles",
@@ -4871,8 +4862,7 @@
       ],
       "profiles": {
         "me": 0.93,
-        "jess": 0.9,
-        "parents": 0.98
+        "jess": 0.9
       },
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/3YLzm_7fLhx28RW2fOCfRQ/1200x2133nr.webp",
@@ -4900,7 +4890,8 @@
         "rtCertified": true,
         "rtAudience": 99,
         "metacritic": 84
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-swimmers",
@@ -4925,8 +4916,7 @@
       ],
       "profiles": {
         "me": 0.82,
-        "jess": 0.88,
-        "parents": 0.96
+        "jess": 0.88
       },
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Y-ernnL7adhVpDHFMQtnkg/1200x2133.webp",
@@ -4955,7 +4945,8 @@
         "rtCertified": true,
         "rtAudience": 84,
         "metacritic": 62
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-boy-wind",
@@ -4980,7 +4971,6 @@
         "family-safe"
       ],
       "profiles": {
-        "parents": 0.97,
         "jess": 0.82
       },
       "quizPriority": 5,
@@ -5008,7 +4998,8 @@
         "rtCertified": true,
         "rtAudience": 88,
         "metacritic": 68
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-miracle",
@@ -5092,8 +5083,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.93,
-        "parents": 0.92
+        "jess": 0.93
       },
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/c2/97/7a/c2977ac1-1c68-e9b9-5184-047480ca6964/1160757226614.jpg/1000x1500bb.jpg",
@@ -5199,8 +5189,7 @@
       ],
       "profiles": {
         "me": 0.97,
-        "jess": 0.88,
-        "parents": 0.94
+        "jess": 0.88
       },
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video125/v4/21/ca/f4/21caf418-3386-7fdd-acae-b9a8dc4c5824/pr_source.lsr/1000x1500bb.jpg",
@@ -5365,8 +5354,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.89,
-        "parents": 0.82
+        "jess": 0.89
       },
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/f0/86/8c/f0868cfc-ded1-e238-15a3-a89e9c7b5394/4723be15-8b4a-4d38-b6e1-10b1a807c086_A24-PastLives-ATV-2000x3000-PosterArt-p3.lsr/1000x1500bb.jpg",
@@ -5394,7 +5382,8 @@
         "rtCertified": true,
         "rtAudience": 93,
         "metacritic": 94
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "m-drive",
@@ -5646,7 +5635,8 @@
         "rtCritics": 95,
         "rtAudience": 94,
         "metacritic": 72
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-pluribus",
@@ -6196,7 +6186,8 @@
         "rtCritics": 98,
         "rtAudience": 91,
         "metacritic": 72
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-pluto",
@@ -6291,7 +6282,8 @@
         "imdbVotes": 17747,
         "rtCritics": 100,
         "rtAudience": 97
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-godless",
@@ -6468,8 +6460,7 @@
         "family-safe"
       ],
       "profiles": {
-        "me": 0.94,
-        "parents": 0.88
+        "me": 0.94
       },
       "quizPriority": 7,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/28/72029.jpg",
@@ -7318,8 +7309,7 @@
       ],
       "profiles": {
         "me": 0.91,
-        "jess": 0.85,
-        "parents": 0.84
+        "jess": 0.85
       },
       "quizPriority": 7,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/592/1480209.jpg",
@@ -7421,8 +7411,7 @@
       ],
       "profiles": {
         "me": 0.92,
-        "jess": 0.96,
-        "parents": 0.93
+        "jess": 0.96
       },
       "quizPriority": 10,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/510/1275203.jpg",
@@ -7523,8 +7512,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.89,
-        "parents": 0.92
+        "jess": 0.89
       },
       "quizPriority": 6,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/532/1330795.jpg",
@@ -7548,7 +7536,8 @@
         "rtCritics": 97,
         "rtAudience": 93,
         "metacritic": 87
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-broadchurch",
@@ -7676,8 +7665,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.94,
-        "parents": 0.91
+        "jess": 0.94
       },
       "quizPriority": 7,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/402/1007479.jpg",
@@ -7726,8 +7714,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.93,
-        "parents": 0.72
+        "jess": 0.93
       },
       "quizPriority": 7,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/595/1487709.jpg",
@@ -7749,7 +7736,8 @@
       "ratings": {
         "imdb": 8.1,
         "imdbVotes": 4238
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-siren-survive",
@@ -7799,7 +7787,8 @@
         "imdbVotes": 3182,
         "rtCritics": 100,
         "rtAudience": 94
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-chef-my-fridge",
@@ -7825,8 +7814,7 @@
         "family-safe"
       ],
       "profiles": {
-        "jess": 0.9,
-        "parents": 0.84
+        "jess": 0.9
       },
       "quizPriority": 5,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/124/312025.jpg",
@@ -7848,7 +7836,8 @@
       "ratings": {
         "imdb": 8.6,
         "imdbVotes": 189
-      }
+      },
+      "nonEnglish": true
     },
     {
       "id": "t-final-table",
@@ -8131,8 +8120,8 @@
         "family-safe"
       ],
       "profiles": {
-        "parents": 0.99,
-        "jess": 0.82
+        "jess": 0.82,
+        "parents": 0.99
       },
       "quizPriority": 6,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/593/1483974.jpg",
@@ -8440,8 +8429,7 @@
       ],
       "profiles": {
         "me": 0.85,
-        "jess": 0.92,
-        "parents": 0.86
+        "jess": 0.92
       },
       "quizPriority": 7,
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/395/987963.jpg",
