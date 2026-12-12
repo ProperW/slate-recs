@@ -1,4 +1,4 @@
-const CACHE_NAME = 'slate-shell-v5';
+const CACHE_NAME = 'slate-shell-v6';
 const CORE_ASSETS = [
   './',
   './index.html',

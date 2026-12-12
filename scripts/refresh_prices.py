@@ -4,9 +4,37 @@ Lightweight weekly refresher for live US Apple TV rental & buy pricing in data/c
 Runs via GitHub Actions with zero API keys required.
 """
 
+import gzip
+import io
 import json
 import urllib.request
 from datetime import datetime, timezone
+
+
+def refresh_imdb_ratings(items):
+    by_imdb = {it["ids"]["imdb"]: it for it in items if it.get("ids", {}).get("imdb")}
+    if not by_imdb:
+        return 0
+    req = urllib.request.Request(
+        "https://datasets.imdbws.com/title.ratings.tsv.gz",
+        headers={"User-Agent": "SlateRecs/1.0"},
+    )
+    updated = 0
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw_gz = r.read()
+    with gzip.GzipFile(fileobj=io.BytesIO(raw_gz)) as gz:
+        for line in gz:
+            parts = line.decode("utf-8", errors="ignore").strip().split("\t")
+            if len(parts) == 3 and parts[0] in by_imdb:
+                it = by_imdb[parts[0]]
+                rating = float(parts[1])
+                votes = int(parts[2])
+                r_obj = it.setdefault("ratings", {})
+                if r_obj.get("imdb") != rating or r_obj.get("imdbVotes") != votes:
+                    r_obj["imdb"] = rating
+                    r_obj["imdbVotes"] = votes
+                    updated += 1
+    return updated
 
 
 def main():
@@ -40,10 +68,12 @@ def main():
             if hit.get("trackViewUrl"):
                 it.setdefault("links", {})["apple_tv"] = hit["trackViewUrl"]
 
+    imdb_updated = refresh_imdb_ratings(items)
     data["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     with open("data/catalog.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    print(f"Refreshed {len(all_ids)} iTunes records ({updated} price updates).")
+        f.write("\n")
+    print(f"Refreshed {len(all_ids)} iTunes records ({updated} price updates) and {imdb_updated} IMDb ratings.")
 
 
 if __name__ == "__main__":

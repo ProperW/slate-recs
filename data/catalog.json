@@ -45,7 +45,17 @@
         "imdb": "tt0381849",
         "netflix": "70065114",
         "appleTv": "umc.cmc.3kf3ekyubb4apqy71917ywcsk",
-        "itunes": "272813092"
+        "itunes": "272813092",
+        "rt": "m/310_to_yuma",
+        "metacritic": "movie/310-to-yuma"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 355637,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 86,
+        "metacritic": 76
       }
     },
     {
@@ -92,7 +102,17 @@
         "imdb": "tt1403865",
         "netflix": "70142543",
         "appleTv": "umc.cmc.6iofty74h5w8up7de2ei59kk7",
-        "itunes": "417571722"
+        "itunes": "417571722",
+        "rt": "m/true_grit_2010",
+        "metacritic": "movie/true-grit"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 381189,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 85,
+        "metacritic": 80
       }
     },
     {
@@ -140,7 +160,17 @@
         "imdb": "tt0108358",
         "netflix": "60022287",
         "appleTv": "umc.cmc.3ove75bj1gj5p07a2z7cgi6sp",
-        "itunes": "188703703"
+        "itunes": "188703703",
+        "rt": "m/tombstone",
+        "metacritic": "movie/tombstone"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 197454,
+        "rtCritics": 77,
+        "rtCertified": true,
+        "rtAudience": 93,
+        "metacritic": 50
       }
     },
     {
@@ -185,7 +215,17 @@
         "imdb": "tt0477348",
         "netflix": "70071613",
         "appleTv": "umc.cmc.1nrcu9h8nypvl4v3bxohft1j5",
-        "itunes": "1520280566"
+        "itunes": "1520280566",
+        "rt": "m/no_country_for_old_men",
+        "metacritic": "movie/no-country-for-old-men"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 1225985,
+        "rtCritics": 93,
+        "rtCertified": true,
+        "rtAudience": 86,
+        "metacritic": 92
       }
     },
     {
@@ -228,7 +268,17 @@
         "imdb": "tt0316356",
         "netflix": "60029202",
         "appleTv": "umc.cmc.1ofn7n5c6h4jgahodcga817sf",
-        "itunes": "281827556"
+        "itunes": "281827556",
+        "rt": "m/open_range",
+        "metacritic": "movie/open-range"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 86103,
+        "rtCritics": 79,
+        "rtCertified": true,
+        "rtAudience": 84,
+        "metacritic": 67
       }
     },
     {
@@ -270,7 +320,17 @@
         "tmdb": "33",
         "imdb": "tt0105695",
         "appleTv": "umc.cmc.50wa2f0amk2ursc5id57p80ji",
-        "itunes": "273937379"
+        "itunes": "273937379",
+        "rt": "m/1041911-unforgiven",
+        "metacritic": "movie/unforgiven"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 475987,
+        "rtCritics": 96,
+        "rtCertified": true,
+        "rtAudience": 93,
+        "metacritic": 85
       }
     },
     {
@@ -312,7 +372,16 @@
         "tmdb": "384680",
         "imdb": "tt5478478",
         "appleTv": "umc.cmc.22kmcf9zuvsmw4fjzus3sn807",
-        "itunes": "1329965304"
+        "itunes": "1329965304",
+        "rt": "m/hostiles",
+        "metacritic": "movie/hostiles"
+      },
+      "ratings": {
+        "imdb": 7.2,
+        "imdbVotes": 110244,
+        "rtCritics": 71,
+        "rtAudience": 77,
+        "metacritic": 65
       }
     },
     {
@@ -357,7 +426,17 @@
         "imdb": "tt1663202",
         "netflix": "80064516",
         "appleTv": "umc.cmc.qxc9i3vdi3e4ly16rh32raak",
-        "itunes": "1067140154"
+        "itunes": "1067140154",
+        "rt": "m/the_revenant_2015",
+        "metacritic": "movie/the-revenant-2015"
+      },
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 971047,
+        "rtCritics": 78,
+        "rtCertified": true,
+        "rtAudience": 84,
+        "metacritic": 76
       }
     },
     {
@@ -399,7 +478,17 @@
         "tmdb": "395834",
         "imdb": "tt5362988",
         "appleTv": "umc.cmc.4dta3bgx0g3mym4ukzhjc95rp",
-        "itunes": "1262612981"
+        "itunes": "1262612981",
+        "rt": "m/wind_river_2017",
+        "metacritic": "movie/wind-river"
+      },
+      "ratings": {
+        "imdb": 7.7,
+        "imdbVotes": 324101,
+        "rtCritics": 87,
+        "rtCertified": true,
+        "rtAudience": 90,
+        "metacritic": 73
       }
     },
     {
@@ -445,7 +534,17 @@
         "imdb": "tt0311113",
         "netflix": "60031260",
         "appleTv": "umc.cmc.2nmvx85jvka8bkq435m65obfz",
-        "itunes": "273068930"
+        "itunes": "273068930",
+        "rt": "m/master_and_commander_the_far_side_of_the_world",
+        "metacritic": "movie/master-and-commander-the-far-side-of-the-world"
+      },
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 261963,
+        "rtCritics": 86,
+        "rtCertified": true,
+        "rtAudience": 80,
+        "metacritic": 81
       }
     },
     {
@@ -489,7 +588,17 @@
         "tmdb": "530915",
         "imdb": "tt8579674",
         "appleTv": "umc.cmc.6obl95cblvxp3q916q1t66w66",
-        "itunes": "1490807532"
+        "itunes": "1490807532",
+        "rt": "m/1917_2019",
+        "metacritic": "movie/1917"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 794801,
+        "rtCritics": 88,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 78
       }
     },
     {
@@ -537,7 +646,17 @@
         "imdb": "tt5013056",
         "netflix": "80170278",
         "appleTv": "umc.cmc.92rtp3fxthxcj84etmv1ymj5",
-        "itunes": "1300354540"
+        "itunes": "1300354540",
+        "rt": "m/dunkirk_2017",
+        "metacritic": "movie/dunkirk"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 835182,
+        "rtCritics": 92,
+        "rtCertified": true,
+        "rtAudience": 81,
+        "metacritic": 94
       }
     },
     {
@@ -580,7 +699,17 @@
         "tmdb": "49046",
         "imdb": "tt1016150",
         "netflix": "81260280",
-        "appleTv": "umc.cmc.6dhlhfswpjp8cfx45cscx7jto"
+        "appleTv": "umc.cmc.6dhlhfswpjp8cfx45cscx7jto",
+        "rt": "m/all_quiet_on_the_western_front_2022",
+        "metacritic": "movie/all-quiet-on-the-western-front-2022"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 351900,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 90,
+        "metacritic": 76
       }
     },
     {
@@ -625,7 +754,17 @@
         "tmdb": "974576",
         "imdb": "tt20215234",
         "appleTv": "umc.cmc.1fqibjngeelsbc5tiwq1xzjv",
-        "itunes": "1774578279"
+        "itunes": "1774578279",
+        "rt": "m/conclave",
+        "metacritic": "movie/conclave"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 292403,
+        "rtCritics": 93,
+        "rtCertified": true,
+        "rtAudience": 86,
+        "metacritic": 79
       }
     },
     {
@@ -670,7 +809,17 @@
         "tmdb": "318846",
         "imdb": "tt1596363",
         "appleTv": "umc.cmc.7bpp98k5o2jxx401fwfddi5zg",
-        "itunes": "1061320456"
+        "itunes": "1061320456",
+        "rt": "m/the_big_short",
+        "metacritic": "movie/the-big-short"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 552998,
+        "rtCritics": 89,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 81
       }
     },
     {
@@ -714,7 +863,17 @@
         "imdb": "tt0443706",
         "netflix": "70044686",
         "appleTv": "umc.cmc.72ndda4xnbbkiggs8mk8ndpfk",
-        "itunes": "268162808"
+        "itunes": "268162808",
+        "rt": "m/zodiac",
+        "metacritic": "movie/zodiac"
+      },
+      "ratings": {
+        "imdb": 7.7,
+        "imdbVotes": 700481,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 78,
+        "metacritic": 79
       }
     },
     {
@@ -758,7 +917,17 @@
         "imdb": "tt1979320",
         "netflix": "70253165",
         "appleTv": "umc.cmc.2n3ko6yr05rnlyj0pybkrru24",
-        "itunes": "700911218"
+        "itunes": "700911218",
+        "rt": "m/rush_2013",
+        "metacritic": "movie/rush"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 571408,
+        "rtCritics": 89,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 74
       }
     },
     {
@@ -806,7 +975,17 @@
         "imdb": "tt0112384",
         "netflix": "262866",
         "appleTv": "umc.cmc.5vgm2wvd7nt2eklpd7lk1arpz",
-        "itunes": "299468139"
+        "itunes": "299468139",
+        "rt": "m/apollo_13",
+        "metacritic": "movie/apollo-13"
+      },
+      "ratings": {
+        "imdb": 7.7,
+        "imdbVotes": 345375,
+        "rtCritics": 92,
+        "rtCertified": true,
+        "rtAudience": 87,
+        "metacritic": 78
       }
     },
     {
@@ -854,7 +1033,17 @@
         "imdb": "tt1504320",
         "netflix": "70135893",
         "appleTv": "umc.cmc.2zai2umf3u707ehtouwgu2wye",
-        "itunes": "1217954398"
+        "itunes": "1217954398",
+        "rt": "m/the_kings_speech",
+        "metacritic": "movie/the-kings-speech"
+      },
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 739508,
+        "rtCritics": 94,
+        "rtCertified": true,
+        "rtAudience": 92,
+        "metacritic": 88
       }
     },
     {
@@ -897,7 +1086,17 @@
       "ids": {
         "tmdb": "906126",
         "imdb": "tt16277242",
-        "netflix": "81268316"
+        "netflix": "81268316",
+        "rt": "m/society_of_the_snow",
+        "metacritic": "movie/society-of-the-snow"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 180569,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 72
       }
     },
     {
@@ -942,7 +1141,17 @@
         "tmdb": "552178",
         "imdb": "tt9071322",
         "appleTv": "umc.cmc.3topp2g12va4hj1i9v50f13g7",
-        "itunes": "1488016650"
+        "itunes": "1488016650",
+        "rt": "m/dark_waters_2019",
+        "metacritic": "movie/dark-waters"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 124622,
+        "rtCritics": 89,
+        "rtCertified": true,
+        "rtAudience": 95,
+        "metacritic": 73
       }
     },
     {
@@ -990,7 +1199,17 @@
         "tmdb": "964980",
         "imdb": "tt16419074",
         "appleTv": "umc.cmc.3pebeyfhbrx7mt56rc16auzt5",
-        "itunes": "1808110068"
+        "itunes": "1808110068",
+        "rt": "m/air_2023",
+        "metacritic": "movie/air-2023"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 201476,
+        "rtCritics": 93,
+        "rtCertified": true,
+        "rtAudience": 97,
+        "metacritic": 73
       }
     },
     {
@@ -1034,7 +1253,17 @@
         "imdb": "tt5431890",
         "netflix": "81052553",
         "appleTv": "umc.cmc.1w7ca7y1neai4dsqjnb9zd8dv",
-        "itunes": "1477148444"
+        "itunes": "1477148444",
+        "rt": "m/official_secrets",
+        "metacritic": "movie/official-secrets"
+      },
+      "ratings": {
+        "imdb": 7.3,
+        "imdbVotes": 62094,
+        "rtCritics": 82,
+        "rtCertified": true,
+        "rtAudience": 89,
+        "metacritic": 63
       }
     },
     {
@@ -1080,7 +1309,18 @@
       },
       "ids": {
         "appleTv": "umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv",
-        "itunes": "1880810604"
+        "itunes": "1880810604",
+        "imdb": "tt12042730",
+        "rt": "m/project_hail_mary",
+        "metacritic": "movie/project-hail-mary"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 620918,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 95,
+        "metacritic": 77
       }
     },
     {
@@ -1127,7 +1367,17 @@
         "imdb": "tt2543164",
         "netflix": "80117799",
         "appleTv": "umc.cmc.20sgkdxqbvucopzt913joa0gr",
-        "itunes": "1166395905"
+        "itunes": "1166395905",
+        "rt": "m/arrival_2016",
+        "metacritic": "movie/arrival"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 889840,
+        "rtCritics": 94,
+        "rtCertified": true,
+        "rtAudience": 83,
+        "metacritic": 81
       }
     },
     {
@@ -1169,7 +1419,17 @@
         "imdb": "tt1856101",
         "netflix": "80185760",
         "appleTv": "umc.cmc.6i5xn1k0lcpoj80xsfmqmthy1",
-        "itunes": "1288813671"
+        "itunes": "1288813671",
+        "rt": "m/blade_runner_2049",
+        "metacritic": "movie/blade-runner-2049"
+      },
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 780960,
+        "rtCritics": 88,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 81
       }
     },
     {
@@ -1217,7 +1477,17 @@
         "imdb": "tt1375666",
         "netflix": "70131314",
         "appleTv": "umc.cmc.6loas01ow0w4lkatxxloz7a6e",
-        "itunes": "400763833"
+        "itunes": "400763833",
+        "rt": "m/inception",
+        "metacritic": "movie/inception"
+      },
+      "ratings": {
+        "imdb": 8.8,
+        "imdbVotes": 2896967,
+        "rtCritics": 86,
+        "rtCertified": true,
+        "rtAudience": 91,
+        "metacritic": 74
       }
     },
     {
@@ -1259,7 +1529,17 @@
         "tmdb": "77",
         "imdb": "tt0209144",
         "appleTv": "umc.cmc.331ztpz088uyhmqcxvkh0d9uy",
-        "itunes": "1288857476"
+        "itunes": "1288857476",
+        "rt": "m/memento",
+        "metacritic": "movie/memento"
+      },
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 1470367,
+        "rtCritics": 93,
+        "rtCertified": true,
+        "rtAudience": 94,
+        "metacritic": 83
       }
     },
     {
@@ -1305,7 +1585,17 @@
         "imdb": "tt1631867",
         "netflix": "70298735",
         "appleTv": "umc.cmc.b5i2nkyck3kyifzh7d72atnd",
-        "itunes": "878770824"
+        "itunes": "878770824",
+        "rt": "m/live_die_repeat_edge_of_tomorrow",
+        "metacritic": "movie/edge-of-tomorrow"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 823337,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 90,
+        "metacritic": 71
       }
     },
     {
@@ -1347,7 +1637,17 @@
         "imdb": "tt1136608",
         "netflix": "70113005",
         "appleTv": "umc.cmc.3usb8g6i8utbtkm4j3hy70x8c",
-        "itunes": "331251689"
+        "itunes": "331251689",
+        "rt": "m/district_9",
+        "metacritic": "movie/district-9"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 761204,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 82,
+        "metacritic": 81
       }
     },
     {
@@ -1392,7 +1692,17 @@
         "imdb": "tt0470752",
         "netflix": "80023689",
         "appleTv": "umc.cmc.3px5tjkllmjkrluv2ui9m6hbw",
-        "itunes": "983488795"
+        "itunes": "983488795",
+        "rt": "m/ex_machina",
+        "metacritic": "movie/ex-machina"
+      },
+      "ratings": {
+        "imdb": 7.7,
+        "imdbVotes": 650091,
+        "rtCritics": 92,
+        "rtCertified": true,
+        "rtAudience": 86,
+        "metacritic": 78
       }
     },
     {
@@ -1435,7 +1745,17 @@
         "imdb": "tt0206634",
         "netflix": "70044903",
         "appleTv": "umc.cmc.29nj4u6tuaexxtdi0ofkv58rp",
-        "itunes": "299968409"
+        "itunes": "299968409",
+        "rt": "m/children_of_men",
+        "metacritic": "movie/children-of-men"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 576559,
+        "rtCritics": 92,
+        "rtCertified": true,
+        "rtAudience": 85,
+        "metacritic": 84
       }
     },
     {
@@ -1482,7 +1802,17 @@
         "netflix": "80025919",
         "appleTv": "umc.cmc.6xerenwn1999cjd2y6421r2ex",
         "prime": "B0F7GBXVGP",
-        "itunes": "990549112"
+        "itunes": "990549112",
+        "rt": "m/mad_max_fury_road",
+        "metacritic": "movie/mad-max-fury-road"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 1230006,
+        "metacritic": 91,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 86
       }
     },
     {
@@ -1526,7 +1856,17 @@
         "imdb": "tt12037194",
         "appleTv": "umc.cmc.6em8z429sjm17eipt3izxc5of",
         "prime": "B0CVQGC8JC",
-        "itunes": "1738751464"
+        "itunes": "1738751464",
+        "rt": "m/furiosa_a_mad_max_saga",
+        "metacritic": "movie/furiosa-a-mad-max-saga"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 332205,
+        "metacritic": 79,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 88
       }
     },
     {
@@ -1571,7 +1911,17 @@
         "imdb": "tt1877830",
         "appleTv": "umc.cmc.75o96q32hcm2kzx4ilop1ylmx",
         "itunes": "1606824145",
-        "prime": "B0BZMFTYPH"
+        "prime": "B0BZMFTYPH",
+        "rt": "m/the_batman",
+        "metacritic": "movie/the-batman"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 962361,
+        "metacritic": 72,
+        "rtCritics": 85,
+        "rtCertified": true,
+        "rtAudience": 87
       }
     },
     {
@@ -1620,7 +1970,17 @@
         "netflix": "70079583",
         "appleTv": "umc.cmc.1uf4c3neuc9yxhnjv7t4rd5wa",
         "prime": "B0BR1P5KD7",
-        "itunes": "764632601"
+        "itunes": "764632601",
+        "rt": "m/the_dark_knight",
+        "metacritic": "movie/the-dark-knight"
+      },
+      "ratings": {
+        "imdb": 9.1,
+        "imdbVotes": 3258325,
+        "metacritic": 85,
+        "rtCritics": 94,
+        "rtCertified": true,
+        "rtAudience": 94
       }
     },
     {
@@ -1664,7 +2024,17 @@
         "imdb": "tt2103281",
         "netflix": "70300076",
         "appleTv": "umc.cmc.3dy1jl53vywuuiuh6i8c6cvia",
-        "itunes": "888194597"
+        "itunes": "888194597",
+        "rt": "m/dawn_of_the_planet_of_the_apes",
+        "metacritic": "movie/dawn-of-the-planet-of-the-apes"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 517823,
+        "metacritic": 79,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 88
       }
     },
     {
@@ -1709,7 +2079,18 @@
       },
       "ids": {
         "appleTv": "umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9",
-        "itunes": "1803920888"
+        "itunes": "1803920888",
+        "imdb": "tt31193180",
+        "rt": "m/sinners_2025",
+        "metacritic": "movie/sinners"
+      },
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 548770,
+        "metacritic": 84,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 96
       }
     },
     {
@@ -1761,7 +2142,17 @@
         "netflix": "70054920",
         "appleTv": "umc.cmc.535568gf8g1wriibl03pf1vqo",
         "prime": "B0010Z32OA",
-        "itunes": "273701540"
+        "itunes": "273701540",
+        "rt": "m/stardust",
+        "metacritic": "movie/stardust"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 302351,
+        "metacritic": 66,
+        "rtCritics": 77,
+        "rtCertified": true,
+        "rtAudience": 86
       }
     },
     {
@@ -1808,7 +2199,17 @@
         "imdb": "tt0407887",
         "netflix": "70044689",
         "appleTv": "umc.cmc.6795ameca08rcfnqch2u5vmj8",
-        "itunes": "526044199"
+        "itunes": "526044199",
+        "rt": "m/departed",
+        "metacritic": "movie/the-departed"
+      },
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 1594177,
+        "metacritic": 85,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 94
       }
     },
     {
@@ -1856,7 +2257,16 @@
         "imdb": "tt0208092",
         "netflix": "60003388",
         "appleTv": "umc.cmc.52ds3rgwysa2qq3f1ve5vsed5",
-        "itunes": "284156786"
+        "itunes": "284156786",
+        "rt": "m/snatch",
+        "metacritic": "movie/snatch"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 992378,
+        "metacritic": 55,
+        "rtCritics": 73,
+        "rtAudience": 93
       }
     },
     {
@@ -1903,7 +2313,17 @@
         "imdb": "tt8367814",
         "netflix": "81178299",
         "appleTv": "umc.cmc.2ve60m4mljxeqsf05crvohm9e",
-        "itunes": "1700430057"
+        "itunes": "1700430057",
+        "rt": "m/the_gentlemen",
+        "metacritic": "movie/the-gentlemen"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 474167,
+        "metacritic": 51,
+        "rtCritics": 75,
+        "rtCertified": true,
+        "rtAudience": 84
       }
     },
     {
@@ -1949,7 +2369,17 @@
         "imdb": "tt0454848",
         "netflix": "70044379",
         "appleTv": "umc.cmc.5vuo0k1iyj1lic6tc9jnfdzm2",
-        "itunes": "293882888"
+        "itunes": "293882888",
+        "rt": "m/inside_man",
+        "metacritic": "movie/inside-man"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 432688,
+        "metacritic": 76,
+        "rtCritics": 86,
+        "rtCertified": true,
+        "rtAudience": 85
       }
     },
     {
@@ -1993,7 +2423,17 @@
         "tmdb": "401469",
         "imdb": "tt4218572",
         "appleTv": "umc.cmc.79a85lbnj8em0arwkgt1kfadl",
-        "itunes": "1440859424"
+        "itunes": "1440859424",
+        "rt": "m/widows_2018",
+        "metacritic": "movie/widows"
+      },
+      "ratings": {
+        "imdb": 6.8,
+        "imdbVotes": 110322,
+        "metacritic": 84,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 62
       }
     },
     {
@@ -2037,7 +2477,17 @@
         "imdb": "tt1392214",
         "netflix": "70273235",
         "appleTv": "umc.cmc.7fxny3aaxgkm020pguu5gmxaw",
-        "itunes": "705064576"
+        "itunes": "705064576",
+        "rt": "m/prisoners_2013",
+        "metacritic": "movie/prisoners"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 973403,
+        "metacritic": 70,
+        "rtCritics": 82,
+        "rtCertified": true,
+        "rtAudience": 87
       }
     },
     {
@@ -2083,7 +2533,17 @@
         "netflix": "80046311",
         "appleTv": "umc.cmc.2hmfcfgt55co8borra1prueqx",
         "itunes": "1040631578",
-        "prime": "B07VMHCC5R"
+        "prime": "B07VMHCC5R",
+        "rt": "m/sicario_2015",
+        "metacritic": "movie/sicario"
+      },
+      "ratings": {
+        "imdb": 7.7,
+        "imdbVotes": 556765,
+        "metacritic": 82,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 85
       }
     },
     {
@@ -2127,7 +2587,17 @@
         "imdb": "tt2872718",
         "netflix": "70295182",
         "appleTv": "umc.cmc.1h8fjzqshxpg22pa0bm7iho27",
-        "itunes": "1783189785"
+        "itunes": "1783189785",
+        "rt": "m/nightcrawler",
+        "metacritic": "movie/nightcrawler"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 689136,
+        "metacritic": 76,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 86
       }
     },
     {
@@ -2175,7 +2645,17 @@
         "imdb": "tt6751668",
         "netflix": "81221938",
         "appleTv": "umc.cmc.5j8t2blurpxgpnxeqtm15n8i1",
-        "itunes": "1822863346"
+        "itunes": "1822863346",
+        "rt": "m/parasite_2019",
+        "metacritic": "movie/parasite"
+      },
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 1213445,
+        "metacritic": 97,
+        "rtCritics": 99,
+        "rtCertified": true,
+        "rtAudience": 90
       }
     },
     {
@@ -2219,7 +2699,17 @@
         "imdb": "tt0353969",
         "netflix": "70035995",
         "appleTv": "umc.cmc.6b9ma5kk94pcz9gzc7ovtq2dr",
-        "itunes": "1822867399"
+        "itunes": "1822867399",
+        "rt": "m/memories_of_murder_2003",
+        "metacritic": "movie/memories-of-murder"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 280236,
+        "metacritic": 82,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 92
       }
     },
     {
@@ -2266,7 +2756,17 @@
         "netflix": "60022985",
         "appleTv": "umc.cmc.6zfr90m4ghv0pt4l4nsfrm40d",
         "prime": "B09R8SDNP8",
-        "itunes": "274225325"
+        "itunes": "274225325",
+        "rt": "m/bourne_identity",
+        "metacritic": "movie/the-bourne-identity"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 625824,
+        "metacritic": 68,
+        "rtCritics": 84,
+        "rtCertified": true,
+        "rtAudience": 93
       }
     },
     {
@@ -2312,7 +2812,17 @@
         "netflix": "80013762",
         "appleTv": "umc.cmc.7bztxfm8c2y0g5888tox6ed3u",
         "prime": "B018H3E0AW",
-        "itunes": "928911988"
+        "itunes": "928911988",
+        "rt": "m/john_wick",
+        "metacritic": "movie/john-wick"
+      },
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 848245,
+        "metacritic": 68,
+        "rtCritics": 87,
+        "rtCertified": true,
+        "rtAudience": 82
       }
     },
     {
@@ -2356,7 +2866,17 @@
         "imdb": "tt3799694",
         "netflix": "80049284",
         "appleTv": "umc.cmc.3d7jpq67ivm8he8ndug7lmr63",
-        "itunes": "1114158810"
+        "itunes": "1114158810",
+        "rt": "m/the_nice_guys",
+        "metacritic": "movie/the-nice-guys"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 430325,
+        "metacritic": 70,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 79
       }
     },
     {
@@ -2399,7 +2919,17 @@
         "imdb": "tt0780536",
         "netflix": "70083111",
         "appleTv": "umc.cmc.3hfzzmfjj39s02vwynx3b91ih",
-        "itunes": "281077778"
+        "itunes": "281077778",
+        "rt": "m/in_bruges",
+        "metacritic": "movie/in-bruges"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 502359,
+        "metacritic": 67,
+        "rtCritics": 84,
+        "rtCertified": true,
+        "rtAudience": 87
       }
     },
     {
@@ -2442,7 +2972,17 @@
         "tmdb": "674324",
         "imdb": "tt11813216",
         "appleTv": "umc.cmc.1t34y7y40m382avdbrvj28q85",
-        "itunes": "1653760400"
+        "itunes": "1653760400",
+        "rt": "m/the_banshees_of_inisherin",
+        "metacritic": "movie/the-banshees-of-inisherin"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 304539,
+        "metacritic": 87,
+        "rtCritics": 96,
+        "rtCertified": true,
+        "rtAudience": 75
       }
     },
     {
@@ -2485,7 +3025,17 @@
         "imdb": "tt0373469",
         "netflix": "70035178",
         "appleTv": "umc.cmc.71ivbnyuksm7yjufs8zor7am",
-        "itunes": "320594725"
+        "itunes": "320594725",
+        "rt": "m/kiss_kiss_bang_bang",
+        "metacritic": "movie/kiss-kiss-bang-bang"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 252764,
+        "metacritic": 73,
+        "rtCritics": 86,
+        "rtCertified": true,
+        "rtAudience": 87
       }
     },
     {
@@ -2535,7 +3085,17 @@
         "imdb": "tt0432283",
         "netflix": "70109889",
         "appleTv": "umc.cmc.rjm5r8m9xnog8o1rzzl2mxc3",
-        "itunes": "336288777"
+        "itunes": "336288777",
+        "rt": "m/1197696-fantastic_mr_fox",
+        "metacritic": "movie/fantastic-mr-fox"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 314695,
+        "metacritic": 83,
+        "rtCritics": 93,
+        "rtCertified": true,
+        "rtAudience": 85
       }
     },
     {
@@ -2581,7 +3141,17 @@
         "imdb": "tt0425112",
         "netflix": "70056431",
         "appleTv": "umc.cmc.fk3ttypsf32pasfqvy42f64p",
-        "itunes": "293787238"
+        "itunes": "293787238",
+        "rt": "m/hot_fuzz",
+        "metacritic": "movie/hot-fuzz"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 576614,
+        "metacritic": 81,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 89
       }
     },
     {
@@ -2624,7 +3194,17 @@
         "tmdb": "445571",
         "imdb": "tt2704998",
         "appleTv": "umc.cmc.2x439clrd8njxzadnukr2j4th",
-        "itunes": "1348407955"
+        "itunes": "1348407955",
+        "rt": "m/game_night_2018",
+        "metacritic": "movie/game-night"
+      },
+      "ratings": {
+        "imdb": 6.9,
+        "imdbVotes": 288199,
+        "metacritic": 66,
+        "rtCritics": 85,
+        "rtCertified": true,
+        "rtAudience": 78
       }
     },
     {
@@ -2670,7 +3250,17 @@
         "tmdb": "746036",
         "imdb": "tt1684562",
         "appleTv": "umc.cmc.3v89poxe7wkwe0tn5catc7rc1",
-        "itunes": "1742648242"
+        "itunes": "1742648242",
+        "rt": "m/the_fall_guy_2024",
+        "metacritic": "movie/the-fall-guy"
+      },
+      "ratings": {
+        "imdb": 6.8,
+        "imdbVotes": 278617,
+        "metacritic": 73,
+        "rtCritics": 81,
+        "rtCertified": true,
+        "rtAudience": 84
       }
     },
     {
@@ -2717,7 +3307,17 @@
         "imdb": "tt1570728",
         "netflix": "70167068",
         "appleTv": "umc.cmc.3vej6ly9q94lncie8z6saklrp",
-        "itunes": "457658502"
+        "itunes": "457658502",
+        "rt": "m/crazy_stupid_love_2011",
+        "metacritic": "movie/crazy-stupid-love"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 635275,
+        "metacritic": 68,
+        "rtCritics": 79,
+        "rtCertified": true,
+        "rtAudience": 78
       }
     },
     {
@@ -2764,7 +3364,16 @@
         "imdb": "tt2194499",
         "netflix": "70261674",
         "appleTv": "umc.cmc.2vfd635fg0hxxlsqcetlzw8mp",
-        "itunes": "723664694"
+        "itunes": "723664694",
+        "rt": "m/about_time",
+        "metacritic": "movie/about-time"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 447854,
+        "metacritic": 55,
+        "rtCritics": 71,
+        "rtAudience": 82
       }
     },
     {
@@ -2811,7 +3420,17 @@
         "imdb": "tt3104988",
         "netflix": "80239019",
         "appleTv": "umc.cmc.6gjq3xvonledd0135dx4fqxqi",
-        "itunes": "1420298262"
+        "itunes": "1420298262",
+        "rt": "m/crazy_rich_asians",
+        "metacritic": "movie/crazy-rich-asians"
+      },
+      "ratings": {
+        "imdb": 6.9,
+        "imdbVotes": 214358,
+        "metacritic": 74,
+        "rtCritics": 91,
+        "rtCertified": true,
+        "rtAudience": 76
       }
     },
     {
@@ -2853,7 +3472,17 @@
       "ids": {
         "tmdb": "1049638",
         "imdb": "tt15893750",
-        "appleTv": "umc.cmc.49dpkn7kv635y3eyv7sqpdrk0"
+        "appleTv": "umc.cmc.49dpkn7kv635y3eyv7sqpdrk0",
+        "rt": "m/rye_lane",
+        "metacritic": "movie/rye-lane"
+      },
+      "ratings": {
+        "imdb": 7.2,
+        "imdbVotes": 16994,
+        "rtCritics": 98,
+        "rtCertified": true,
+        "rtAudience": 85,
+        "metacritic": 82
       }
     },
     {
@@ -2900,7 +3529,16 @@
         "imdb": "tt0147800",
         "netflix": "21059770",
         "appleTv": "umc.cmc.167m6we5mayqs83d00rxkeolt",
-        "itunes": "188765138"
+        "itunes": "188765138",
+        "rt": "m/10_things_i_hate_about_you",
+        "metacritic": "movie/10-things-i-hate-about-you"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 469169,
+        "metacritic": 70,
+        "rtCritics": 73,
+        "rtAudience": 69
       }
     },
     {
@@ -2949,7 +3587,17 @@
         "netflix": "21304015",
         "appleTv": "umc.cmc.3qn8yq9tq2vm3zizigtmls0ou",
         "prime": "B000I9WWCM",
-        "itunes": "299460725"
+        "itunes": "299460725",
+        "rt": "m/notting_hill",
+        "metacritic": "movie/notting-hill"
+      },
+      "ratings": {
+        "imdb": 7.2,
+        "imdbVotes": 394234,
+        "rtCritics": 84,
+        "rtCertified": true,
+        "rtAudience": 79,
+        "metacritic": 68
       }
     },
     {
@@ -2992,7 +3640,17 @@
       "ids": {
         "tmdb": "384677",
         "imdb": "tt5304992",
-        "netflix": "80184100"
+        "netflix": "80184100",
+        "rt": "m/set_it_up",
+        "metacritic": "movie/set-it-up"
+      },
+      "ratings": {
+        "imdb": 6.5,
+        "imdbVotes": 79139,
+        "metacritic": 62,
+        "rtCritics": 92,
+        "rtCertified": true,
+        "rtAudience": 69
       }
     },
     {
@@ -3037,7 +3695,17 @@
         "imdb": "tt0414387",
         "netflix": "70032594",
         "appleTv": "umc.cmc.2recf8dyiecffam3er4u8a2mh",
-        "itunes": "313929027"
+        "itunes": "313929027",
+        "rt": "m/1153077-1153077-pride_and_prejudice",
+        "metacritic": "movie/pride-prejudice"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 387835,
+        "rtCritics": 87,
+        "rtCertified": true,
+        "rtAudience": 90,
+        "metacritic": 82
       }
     },
     {
@@ -3084,7 +3752,17 @@
         "tmdb": "840430",
         "imdb": "tt14849194",
         "appleTv": "umc.cmc.3fppeehnnl7du06td7t1k1o6v",
-        "itunes": "1713434224"
+        "itunes": "1713434224",
+        "rt": "m/the_holdovers",
+        "metacritic": "movie/the-holdovers"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 278257,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 92,
+        "metacritic": 82
       }
     },
     {
@@ -3132,7 +3810,17 @@
         "imdb": "tt1675434",
         "netflix": "70232180",
         "appleTv": "umc.cmc.al89m4jlt4byjspgrh3c8rvr",
-        "itunes": "1675972178"
+        "itunes": "1675972178",
+        "rt": "m/the_intouchables",
+        "metacritic": "movie/the-intouchables"
+      },
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 1051259,
+        "metacritic": 57,
+        "rtCritics": 75,
+        "rtCertified": true,
+        "rtAudience": 93
       }
     },
     {
@@ -3179,7 +3867,17 @@
         "tmdb": "1184918",
         "imdb": "tt29623480",
         "appleTv": "umc.cmc.3vk9rngh0rrmpnyhv2qwzm582",
-        "itunes": "1768408493"
+        "itunes": "1768408493",
+        "rt": "m/the_wild_robot",
+        "metacritic": "movie/the-wild-robot"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 244524,
+        "metacritic": 85,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 98
       }
     },
     {
@@ -3227,7 +3925,17 @@
         "imdb": "tt0910970",
         "netflix": "70087540",
         "appleTv": "umc.cmc.4hey5l45tegyvjbr84vuihdqf",
-        "itunes": "286533539"
+        "itunes": "286533539",
+        "rt": "m/wall_e",
+        "metacritic": "movie/wall-e"
+      },
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 1352937,
+        "metacritic": 95,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 90
       }
     },
     {
@@ -3274,7 +3982,17 @@
         "imdb": "tt2380307",
         "netflix": "80189213",
         "appleTv": "umc.cmc.5y1554je00oslx5xtkxv9uk7s",
-        "itunes": "1307301491"
+        "itunes": "1307301491",
+        "rt": "m/coco_2017",
+        "metacritic": "movie/coco-2017"
+      },
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 737987,
+        "metacritic": 81,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 94
       }
     },
     {
@@ -3324,7 +4042,17 @@
         "netflix": "70045269",
         "appleTv": "umc.cmc.2i8p6l6cpu6zxmcpqao7bs147",
         "itunes": "265250067",
-        "prime": "B0060D16VI"
+        "prime": "B0060D16VI",
+        "rt": "m/ratatouille",
+        "metacritic": "movie/ratatouille"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 976753,
+        "rtCritics": 96,
+        "rtCertified": true,
+        "rtAudience": 87,
+        "metacritic": 96
       }
     },
     {
@@ -3373,7 +4101,17 @@
         "imdb": "tt0892769",
         "netflix": "70109893",
         "appleTv": "umc.cmc.3028ht7u7qx3a077kxhreuadn",
-        "itunes": "1335415272"
+        "itunes": "1335415272",
+        "rt": "m/how_to_train_your_dragon",
+        "metacritic": "movie/how-to-train-your-dragon"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 916526,
+        "rtCritics": 99,
+        "rtCertified": true,
+        "rtAudience": 91,
+        "metacritic": 75
       }
     },
     {
@@ -3422,7 +4160,17 @@
         "netflix": "60023642",
         "appleTv": "umc.cmc.20eiqqikjqp0aibugjcx9s41p",
         "prime": "B081GJPV9P",
-        "itunes": "1485485466"
+        "itunes": "1485485466",
+        "rt": "m/spirited_away",
+        "metacritic": "movie/spirited-away"
+      },
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 996372,
+        "rtCritics": 96,
+        "rtCertified": true,
+        "rtAudience": 99,
+        "metacritic": 96
       }
     },
     {
@@ -3469,7 +4217,17 @@
         "imdb": "tt0347149",
         "netflix": "70028883",
         "appleTv": "umc.cmc.5iztg97thy2l82qn0euzqjjza",
-        "itunes": "1485285881"
+        "itunes": "1485285881",
+        "rt": "m/howls_moving_castle",
+        "metacritic": "movie/howls-moving-castle"
+      },
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 527359,
+        "rtCritics": 87,
+        "rtCertified": true,
+        "rtAudience": 93,
+        "metacritic": 82
       }
     },
     {
@@ -3517,7 +4275,17 @@
         "tmdb": "9806",
         "imdb": "tt0317705",
         "appleTv": "umc.cmc.3l02o7h3trocpynaslpu6epsv",
-        "itunes": "188702939"
+        "itunes": "188702939",
+        "rt": "m/the_incredibles",
+        "metacritic": "movie/the-incredibles"
+      },
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 925378,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 75,
+        "metacritic": 90
       }
     },
     {
@@ -3565,7 +4333,17 @@
         "imdb": "tt4468740",
         "netflix": "80195897",
         "appleTv": "umc.cmc.6uanyirozllokd56zsopx7no1",
-        "itunes": "1330715390"
+        "itunes": "1330715390",
+        "rt": "m/paddington_2",
+        "metacritic": "movie/paddington-2"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 117939,
+        "metacritic": 88,
+        "rtCritics": 99,
+        "rtCertified": true,
+        "rtAudience": 89
       }
     },
     {
@@ -3610,7 +4388,17 @@
       "ids": {
         "tmdb": "441130",
         "imdb": "tt5198068",
-        "appleTv": "umc.cmc.amuoq00hqelfi98j0gvg641x"
+        "appleTv": "umc.cmc.amuoq00hqelfi98j0gvg641x",
+        "rt": "m/wolfwalkers",
+        "metacritic": "movie/wolfwalkers"
+      },
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 46973,
+        "rtCritics": 99,
+        "rtCertified": true,
+        "rtAudience": 98,
+        "metacritic": 87
       }
     },
     {
@@ -3657,7 +4445,17 @@
         "imdb": "tt4364194",
         "appleTv": "umc.cmc.20j8bv407mchrifikzyhir4a1",
         "itunes": "1474424144",
-        "prime": "B07W4KCGQP"
+        "prime": "B07W4KCGQP",
+        "rt": "m/the_peanut_butter_falcon",
+        "metacritic": "movie/the-peanut-butter-falcon"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 122698,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 96,
+        "metacritic": 70
       }
     },
     {
@@ -3704,7 +4502,17 @@
         "imdb": "tt1083452",
         "netflix": "80084130",
         "appleTv": "umc.cmc.1vw7n5plos8zucnh6yz4s77sh",
-        "itunes": "1080487524"
+        "itunes": "1080487524",
+        "rt": "m/eddie_the_eagle",
+        "metacritic": "movie/eddie-the-eagle"
+      },
+      "ratings": {
+        "imdb": 7.3,
+        "imdbVotes": 109315,
+        "rtCritics": 82,
+        "rtCertified": true,
+        "rtAudience": 82,
+        "metacritic": 54
       }
     },
     {
@@ -3751,7 +4559,17 @@
         "imdb": "tt1057500",
         "netflix": "70118779",
         "appleTv": "umc.cmc.6qat11g24b3u3sa4zwuh3uga1",
-        "itunes": "360406345"
+        "itunes": "360406345",
+        "rt": "m/invictus",
+        "metacritic": "movie/invictus"
+      },
+      "ratings": {
+        "imdb": 7.3,
+        "imdbVotes": 176366,
+        "rtCritics": 76,
+        "rtCertified": true,
+        "rtAudience": 75,
+        "metacritic": 74
       }
     },
     {
@@ -3800,7 +4618,17 @@
         "netflix": "18957852",
         "appleTv": "umc.cmc.4cb8q2937e379kvres3hwd9sx",
         "itunes": "309255589",
-        "prime": "amzn1.dv.gti.a6a9f74b-3dcb-8251-4869-4fd6203ba440"
+        "prime": "amzn1.dv.gti.a6a9f74b-3dcb-8251-4869-4fd6203ba440",
+        "rt": "m/october_sky",
+        "metacritic": "movie/october-sky"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 114151,
+        "rtCritics": 90,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 71
       }
     },
     {
@@ -3844,7 +4672,17 @@
       "ids": {
         "tmdb": "776503",
         "imdb": "tt10366460",
-        "appleTv": "umc.cmc.3eh9r5iz32ggdm4ccvw5igiir"
+        "appleTv": "umc.cmc.3eh9r5iz32ggdm4ccvw5igiir",
+        "rt": "m/coda_2021",
+        "metacritic": "movie/coda-2021"
+      },
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 235644,
+        "rtCritics": 94,
+        "rtCertified": true,
+        "rtAudience": 91,
+        "metacritic": 72
       }
     },
     {
@@ -3887,7 +4725,17 @@
       "ids": {
         "tmdb": "1002185",
         "imdb": "tt21940010",
-        "appleTv": "umc.cmc.57ie0ceaq2vowmf6k26eu8eqj"
+        "appleTv": "umc.cmc.57ie0ceaq2vowmf6k26eu8eqj",
+        "rt": "m/a_million_miles_away_2023",
+        "metacritic": "movie/a-million-miles-away"
+      },
+      "ratings": {
+        "imdb": 7.3,
+        "imdbVotes": 27611,
+        "rtCritics": 89,
+        "rtCertified": true,
+        "rtAudience": 94,
+        "metacritic": 62
       }
     },
     {
@@ -3931,7 +4779,16 @@
         "tmdb": "823452",
         "imdb": "tt1856080",
         "appleTv": "umc.cmc.5r2hybjjqoxxtfai6l39t9sc1",
-        "itunes": "1718627081"
+        "itunes": "1718627081",
+        "rt": "m/the_boys_in_the_boat",
+        "metacritic": "movie/the-boys-in-the-boat"
+      },
+      "ratings": {
+        "imdb": 7.0,
+        "imdbVotes": 31372,
+        "rtCritics": 57,
+        "rtAudience": 96,
+        "metacritic": 54
       }
     },
     {
@@ -3977,7 +4834,17 @@
         "tmdb": "515042",
         "imdb": "tt7775622",
         "appleTv": "umc.cmc.5qihxgav718gwxcja7fl9ll2p",
-        "itunes": "1435961341"
+        "itunes": "1435961341",
+        "rt": "m/free_solo",
+        "metacritic": "movie/free-solo"
+      },
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 89629,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 93,
+        "metacritic": 83
       }
     },
     {
@@ -4022,7 +4889,17 @@
       "ids": {
         "tmdb": "680058",
         "imdb": "tt9098872",
-        "appleTv": "umc.cmc.hhgdxpzseg33zb3k53a8zof8"
+        "appleTv": "umc.cmc.hhgdxpzseg33zb3k53a8zof8",
+        "rt": "m/the_rescue_2021",
+        "metacritic": "movie/the-rescue-2021"
+      },
+      "ratings": {
+        "imdb": 8.3,
+        "imdbVotes": 24302,
+        "rtCritics": 96,
+        "rtCertified": true,
+        "rtAudience": 99,
+        "metacritic": 84
       }
     },
     {
@@ -4067,7 +4944,17 @@
         "tmdb": "821881",
         "imdb": "tt8745676",
         "netflix": "81365134",
-        "appleTv": "umc.cmc.3wzx3jsr5ctbhdgws3ydvdy9l"
+        "appleTv": "umc.cmc.3wzx3jsr5ctbhdgws3ydvdy9l",
+        "rt": "m/the_swimmers_2022",
+        "metacritic": "movie/the-swimmers"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 41395,
+        "rtCritics": 82,
+        "rtCertified": true,
+        "rtAudience": 84,
+        "metacritic": 62
       }
     },
     {
@@ -4110,7 +4997,17 @@
       "ids": {
         "tmdb": "491480",
         "imdb": "tt7533152",
-        "netflix": "80200047"
+        "netflix": "80200047",
+        "rt": "m/the_boy_who_harnessed_the_wind",
+        "metacritic": "movie/the-boy-who-harnessed-the-wind"
+      },
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 54401,
+        "rtCritics": 86,
+        "rtCertified": true,
+        "rtAudience": 88,
+        "metacritic": 68
       }
     },
     {
@@ -4158,7 +5055,17 @@
         "netflix": "60033300",
         "appleTv": "umc.cmc.3hyj4v7fbysb1617kjdkexusc",
         "prime": "B003V5G8GG",
-        "itunes": "205692552"
+        "itunes": "205692552",
+        "rt": "m/miracle",
+        "metacritic": "movie/miracle"
+      },
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 64896,
+        "metacritic": 68,
+        "rtCritics": 80,
+        "rtCertified": true,
+        "rtAudience": 90
       }
     },
     {
@@ -4203,7 +5110,17 @@
         "imdb": "tt3544112",
         "netflix": "80096631",
         "appleTv": "umc.cmc.1jk37m6b0jhoiiegdqd75cvuz",
-        "itunes": "1217948393"
+        "itunes": "1217948393",
+        "rt": "m/sing_street",
+        "metacritic": "movie/sing-street"
+      },
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 109861,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 92,
+        "metacritic": 79
       }
     },
     {
@@ -4247,7 +5164,16 @@
         "imdb": "tt0327137",
         "netflix": "60031209",
         "appleTv": "umc.cmc.74n9qu5zawn5kv1yp65d4gz6p",
-        "itunes": "665678025"
+        "itunes": "665678025",
+        "rt": "m/secondhand_lions",
+        "metacritic": "movie/secondhand-lions"
+      },
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 67511,
+        "rtCritics": 59,
+        "rtAudience": 84,
+        "metacritic": 52
       }
     },
     {
@@ -4293,7 +5219,17 @@
         "imdb": "tt0111161",
         "netflix": "70005379",
         "appleTv": "umc.cmc.459n4f98t82t8ommdoa7ebnny",
-        "itunes": "282875479"
+        "itunes": "282875479",
+        "rt": "m/shawshank_redemption",
+        "metacritic": "movie/the-shawshank-redemption"
+      },
+      "ratings": {
+        "imdb": 9.3,
+        "imdbVotes": 3272662,
+        "rtCritics": 89,
+        "rtCertified": true,
+        "rtAudience": 98,
+        "metacritic": 82
       }
     },
     {
@@ -4338,7 +5274,17 @@
         "imdb": "tt0119217",
         "netflix": "17405997",
         "appleTv": "umc.cmc.ljmzio5szpnhca4ydns8f99q",
-        "itunes": "1520266716"
+        "itunes": "1520266716",
+        "rt": "m/good_will_hunting",
+        "metacritic": "movie/good-will-hunting"
+      },
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 1257633,
+        "rtCritics": 97,
+        "rtCertified": true,
+        "rtAudience": 94,
+        "metacritic": 71
       }
     },
     {
@@ -4384,7 +5330,17 @@
         "imdb": "tt4341582",
         "netflix": "80106180",
         "appleTv": "umc.cmc.4y1g24sdpzj34jtd8pb07eb9y",
-        "itunes": "1156290116"
+        "itunes": "1156290116",
+        "rt": "m/queen_of_katwe_2016",
+        "metacritic": "movie/queen-of-katwe"
+      },
+      "ratings": {
+        "imdb": 7.4,
+        "imdbVotes": 20362,
+        "rtCritics": 94,
+        "rtCertified": true,
+        "rtAudience": 86,
+        "metacritic": 73
       }
     },
     {
@@ -4427,7 +5383,17 @@
         "tmdb": "666277",
         "imdb": "tt13238346",
         "appleTv": "umc.cmc.tzz5x8oih45dccm7djuquugl",
-        "itunes": "1697436787"
+        "itunes": "1697436787",
+        "rt": "m/past_lives",
+        "metacritic": "movie/past-lives"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 181132,
+        "rtCritics": 95,
+        "rtCertified": true,
+        "rtAudience": 93,
+        "metacritic": 94
       }
     },
     {
@@ -4470,7 +5436,17 @@
         "imdb": "tt0780504",
         "netflix": "70189289",
         "appleTv": "umc.cmc.5puemyiaugatt1kjvxzkea57f",
-        "itunes": "492170756"
+        "itunes": "492170756",
+        "rt": "m/drive_2011",
+        "metacritic": "movie/drive"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 780348,
+        "rtCritics": 93,
+        "rtCertified": true,
+        "rtAudience": 79,
+        "metacritic": 79
       }
     },
     {
@@ -4509,8 +5485,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "2 seasons · Complete"
+      "ids": {
+        "imdb": "tt9253284",
+        "rt": "tv/andor",
+        "metacritic": "tv/andor"
+      },
+      "seasons": "2 seasons · Complete",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 292120,
+        "rtCritics": 96,
+        "rtAudience": 89,
+        "metacritic": 84
+      }
     },
     {
       "id": "t-shogun",
@@ -4548,8 +5535,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "1 season · 10 eps"
+      "ids": {
+        "imdb": "tt2788316",
+        "rt": "tv/shogun_2024",
+        "metacritic": "tv/shogun-2024"
+      },
+      "seasons": "1 season · 10 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 256572,
+        "rtCritics": 99,
+        "rtAudience": 85,
+        "metacritic": 85
+      }
     },
     {
       "id": "t-knight-seven-kingdoms",
@@ -4589,9 +5587,18 @@
       "links": {},
       "ids": {
         "tmdb": "224372",
-        "imdb": "tt27497448"
+        "imdb": "tt27497448",
+        "rt": "tv/a_knight_of_the_seven_kingdoms",
+        "metacritic": "tv/a-knight-of-the-seven-kingdoms"
       },
-      "seasons": "1 season · 6 eps"
+      "seasons": "1 season · 6 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 298231,
+        "rtCritics": 94,
+        "rtAudience": 79,
+        "metacritic": 75
+      }
     },
     {
       "id": "t-dark",
@@ -4627,8 +5634,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "3 seasons · Complete"
+      "ids": {
+        "imdb": "tt5753856",
+        "rt": "tv/dark",
+        "metacritic": "tv/dark"
+      },
+      "seasons": "3 seasons · Complete",
+      "ratings": {
+        "imdb": 8.7,
+        "imdbVotes": 571230,
+        "rtCritics": 95,
+        "rtAudience": 94,
+        "metacritic": 72
+      }
     },
     {
       "id": "t-pluribus",
@@ -4668,9 +5686,18 @@
       "links": {},
       "ids": {
         "tmdb": "225171",
-        "imdb": "tt22202452"
+        "imdb": "tt22202452",
+        "rt": "tv/pluribus",
+        "metacritic": "tv/pluribus"
       },
-      "seasons": "1 season · 9 eps"
+      "seasons": "1 season · 9 eps",
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 187176,
+        "rtCritics": 99,
+        "rtAudience": 68,
+        "metacritic": 87
+      }
     },
     {
       "id": "t-silo",
@@ -4707,8 +5734,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "3 seasons · Planned 4-season arc"
+      "ids": {
+        "imdb": "tt14688458",
+        "rt": "tv/silo",
+        "metacritic": "tv/silo"
+      },
+      "seasons": "3 seasons · Planned 4-season arc",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 257868,
+        "rtCritics": 92,
+        "rtAudience": 70,
+        "metacritic": 77
+      }
     },
     {
       "id": "t-fallout",
@@ -4746,8 +5784,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "2 seasons"
+      "ids": {
+        "imdb": "tt12637874",
+        "rt": "tv/fallout",
+        "metacritic": "tv/fallout"
+      },
+      "seasons": "2 seasons",
+      "ratings": {
+        "imdb": 8.3,
+        "imdbVotes": 409303,
+        "rtCritics": 94,
+        "rtAudience": 96,
+        "metacritic": 73
+      }
     },
     {
       "id": "t-arcane",
@@ -4785,8 +5834,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "2 seasons · Complete"
+      "ids": {
+        "imdb": "tt11126994",
+        "rt": "tv/arcane_league_of_legends",
+        "metacritic": "tv/arcane"
+      },
+      "seasons": "2 seasons · Complete",
+      "ratings": {
+        "imdb": 9.0,
+        "imdbVotes": 463803,
+        "rtCritics": 100,
+        "rtAudience": 87,
+        "metacritic": 86
+      }
     },
     {
       "id": "t-blue-eye-samurai",
@@ -4829,9 +5889,18 @@
       "ids": {
         "tmdb": "225180",
         "imdb": "tt13309742",
-        "netflix": "81144203"
+        "netflix": "81144203",
+        "rt": "tv/blue_eye_samurai",
+        "metacritic": "tv/blue-eye-samurai"
       },
-      "seasons": "1 season · 8 eps"
+      "seasons": "1 season · 8 eps",
+      "ratings": {
+        "imdb": 8.7,
+        "imdbVotes": 109394,
+        "rtCritics": 97,
+        "rtAudience": 93,
+        "metacritic": 88
+      }
     },
     {
       "id": "t-scavengers-reign",
@@ -4868,8 +5937,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "1 season · 12 eps"
+      "ids": {
+        "imdb": "tt21056886",
+        "rt": "tv/scavengers_reign",
+        "metacritic": "tv/scavengers-reign"
+      },
+      "seasons": "1 season · 12 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 38711,
+        "rtCritics": 100,
+        "rtAudience": 96,
+        "metacritic": 84
+      }
     },
     {
       "id": "t-station-eleven",
@@ -4906,8 +5986,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 10 eps"
+      "ids": {
+        "imdb": "tt10574236",
+        "rt": "tv/station_eleven",
+        "metacritic": "tv/station-eleven"
+      },
+      "seasons": "Limited series · 10 eps",
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 45604,
+        "rtCritics": 98,
+        "rtAudience": 75,
+        "metacritic": 81
+      }
     },
     {
       "id": "t-devs",
@@ -4943,8 +6034,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 8 eps"
+      "ids": {
+        "imdb": "tt8134186",
+        "rt": "tv/devs",
+        "metacritic": "tv/devs"
+      },
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 60126,
+        "rtCritics": 82,
+        "rtAudience": 78,
+        "metacritic": 71
+      }
     },
     {
       "id": "t-last-kingdom",
@@ -4984,9 +6086,18 @@
       "ids": {
         "tmdb": "63333",
         "imdb": "tt4179452",
-        "netflix": "80074249"
+        "netflix": "80074249",
+        "rt": "tv/the_last_kingdom",
+        "metacritic": "tv/the-last-kingdom"
       },
-      "seasons": "5 seasons · Complete"
+      "seasons": "5 seasons · Complete",
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 195199,
+        "rtCritics": 91,
+        "rtAudience": 95,
+        "metacritic": 78
+      }
     },
     {
       "id": "t-rome",
@@ -5023,8 +6134,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "2 seasons · Complete"
+      "ids": {
+        "imdb": "tt0384766",
+        "rt": "tv/rome",
+        "metacritic": "tv/rome"
+      },
+      "seasons": "2 seasons · Complete",
+      "ratings": {
+        "imdb": 8.7,
+        "imdbVotes": 209212,
+        "rtCritics": 86,
+        "rtAudience": 96,
+        "metacritic": 70
+      }
     },
     {
       "id": "t-kingdom",
@@ -5062,8 +6184,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "2 seasons · 12 eps"
+      "ids": {
+        "imdb": "tt6611916",
+        "rt": "tv/kingdom_2019",
+        "metacritic": "tv/kingdom"
+      },
+      "seasons": "2 seasons · 12 eps",
+      "ratings": {
+        "imdb": 8.3,
+        "imdbVotes": 65943,
+        "rtCritics": 98,
+        "rtAudience": 91,
+        "metacritic": 72
+      }
     },
     {
       "id": "t-pluto",
@@ -5099,8 +6232,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 8 eps"
+      "ids": {
+        "imdb": "tt29688734",
+        "rt": "tv/pluto",
+        "metacritic": "tv/pluto"
+      },
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 2033,
+        "rtCritics": 100,
+        "rtAudience": 94,
+        "metacritic": 86
+      }
     },
     {
       "id": "t-moving",
@@ -5137,8 +6281,17 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "1 season · 20 eps"
+      "ids": {
+        "imdb": "tt24640580",
+        "rt": "tv/moving_2023"
+      },
+      "seasons": "1 season · 20 eps",
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 17747,
+        "rtCritics": 100,
+        "rtAudience": 97
+      }
     },
     {
       "id": "t-godless",
@@ -5180,9 +6333,18 @@
       "ids": {
         "tmdb": "73467",
         "imdb": "tt5516154",
-        "netflix": "80097141"
+        "netflix": "80097141",
+        "rt": "tv/godless",
+        "metacritic": "tv/godless"
       },
-      "seasons": "Limited series · 7 eps"
+      "seasons": "Limited series · 7 eps",
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 93526,
+        "rtCritics": 83,
+        "rtAudience": 85,
+        "metacritic": 75
+      }
     },
     {
       "id": "t-1883",
@@ -5221,9 +6383,18 @@
       "links": {},
       "ids": {
         "tmdb": "118357",
-        "imdb": "tt13991232"
+        "imdb": "tt13991232",
+        "rt": "tv/1883",
+        "metacritic": "tv/1883"
       },
-      "seasons": "Limited series · 10 eps"
+      "seasons": "Limited series · 10 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 174647,
+        "rtCritics": 89,
+        "rtAudience": 78,
+        "metacritic": 69
+      }
     },
     {
       "id": "t-deadwood",
@@ -5260,9 +6431,18 @@
       "links": {},
       "ids": {
         "tmdb": "1406",
-        "imdb": "tt0348914"
+        "imdb": "tt0348914",
+        "rt": "tv/deadwood",
+        "metacritic": "tv/deadwood"
       },
-      "seasons": "3 seasons · Complete"
+      "seasons": "3 seasons · Complete",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 131391,
+        "rtCritics": 92,
+        "rtAudience": 95,
+        "metacritic": 85
+      }
     },
     {
       "id": "t-lonesome-dove",
@@ -5301,7 +6481,16 @@
       "rentPrice": null,
       "buyPrice": 14.99,
       "links": {},
-      "ids": {}
+      "ids": {
+        "imdb": "tt0096639",
+        "rt": "tv/lonesome_dove"
+      },
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 31400,
+        "rtCritics": 98,
+        "rtAudience": 93
+      }
     },
     {
       "id": "t-the-english",
@@ -5336,7 +6525,18 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {}
+      "ids": {
+        "imdb": "tt11771270",
+        "rt": "tv/the_english",
+        "metacritic": "tv/the-english"
+      },
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 34277,
+        "rtCritics": 84,
+        "rtAudience": 84,
+        "metacritic": 74
+      }
     },
     {
       "id": "t-better-call-saul",
@@ -5379,9 +6579,18 @@
       "ids": {
         "tmdb": "60059",
         "imdb": "tt3032476",
-        "netflix": "80021955"
+        "netflix": "80021955",
+        "rt": "tv/better_call_saul",
+        "metacritic": "tv/better-call-saul"
       },
-      "seasons": "6 seasons · Complete"
+      "seasons": "6 seasons · Complete",
+      "ratings": {
+        "imdb": 9.0,
+        "imdbVotes": 881727,
+        "rtCritics": 98,
+        "rtAudience": 96,
+        "metacritic": 86
+      }
     },
     {
       "id": "t-true-detective",
@@ -5417,8 +6626,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Season 1 · Standalone 8 eps"
+      "ids": {
+        "imdb": "tt2356777",
+        "rt": "tv/true_detective",
+        "metacritic": "tv/true-detective"
+      },
+      "seasons": "Season 1 · Standalone 8 eps",
+      "ratings": {
+        "imdb": 8.8,
+        "imdbVotes": 781285,
+        "rtCritics": 78,
+        "rtAudience": 60,
+        "metacritic": 75
+      }
     },
     {
       "id": "t-task",
@@ -5454,8 +6674,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 7 eps"
+      "ids": {
+        "imdb": "tt28013708",
+        "rt": "tv/task",
+        "metacritic": "tv/task"
+      },
+      "seasons": "Limited series · 7 eps",
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 83716,
+        "rtCritics": 96,
+        "rtAudience": 78,
+        "metacritic": 77
+      }
     },
     {
       "id": "t-mare-of-easttown",
@@ -5494,9 +6725,18 @@
       "links": {},
       "ids": {
         "tmdb": "115004",
-        "imdb": "tt10155688"
+        "imdb": "tt10155688",
+        "rt": "tv/mare_of_easttown",
+        "metacritic": "tv/mare-of-easttown"
       },
-      "seasons": "Limited series · 7 eps"
+      "seasons": "Limited series · 7 eps",
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 231424,
+        "rtCritics": 95,
+        "rtAudience": 94,
+        "metacritic": 81
+      }
     },
     {
       "id": "t-black-bird",
@@ -5534,9 +6774,18 @@
       "links": {},
       "ids": {
         "tmdb": "155537",
-        "imdb": "tt4301160"
+        "imdb": "tt4301160",
+        "rt": "tv/black_bird",
+        "metacritic": "tv/black-bird"
       },
-      "seasons": "Limited series · 6 eps"
+      "seasons": "Limited series · 6 eps",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 151505,
+        "rtCritics": 98,
+        "rtAudience": 95,
+        "metacritic": 80
+      }
     },
     {
       "id": "t-the-terror",
@@ -5573,8 +6822,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Season 1 · Standalone 10 eps"
+      "ids": {
+        "imdb": "tt2708480",
+        "rt": "tv/the_terror",
+        "metacritic": "tv/the-terror"
+      },
+      "seasons": "Season 1 · Standalone 10 eps",
+      "ratings": {
+        "imdb": 7.8,
+        "imdbVotes": 64579,
+        "rtCritics": 87,
+        "rtAudience": 77,
+        "metacritic": 74
+      }
     },
     {
       "id": "t-ripley",
@@ -5610,8 +6870,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 8 eps"
+      "ids": {
+        "imdb": "tt11016042",
+        "rt": "tv/ripley",
+        "metacritic": "tv/ripley"
+      },
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 71080,
+        "rtCritics": 86,
+        "rtAudience": 82,
+        "metacritic": 76
+      }
     },
     {
       "id": "t-the-penguin",
@@ -5649,9 +6920,17 @@
       "links": {},
       "ids": {
         "tmdb": "7869",
-        "imdb": "tt0892700"
+        "imdb": "tt0892700",
+        "rt": "tv/the_penguins_of_madagascar",
+        "metacritic": "tv/the-penguin"
       },
-      "seasons": "Limited series · 8 eps"
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 25873,
+        "rtAudience": 88,
+        "metacritic": 72
+      }
     },
     {
       "id": "t-adolescence",
@@ -5687,8 +6966,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 4 eps"
+      "ids": {
+        "imdb": "tt31806037",
+        "rt": "tv/adolescence",
+        "metacritic": "tv/adolescence"
+      },
+      "seasons": "Limited series · 4 eps",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 323269,
+        "rtCritics": 97,
+        "rtAudience": 74,
+        "metacritic": 91
+      }
     },
     {
       "id": "t-slow-horses",
@@ -5728,9 +7018,18 @@
       "links": {},
       "ids": {
         "tmdb": "95480",
-        "imdb": "tt5875444"
+        "imdb": "tt5875444",
+        "rt": "tv/slow_horses",
+        "metacritic": "tv/slow-horses"
       },
-      "seasons": "6-ep book arcs · Tight seasons"
+      "seasons": "6-ep book arcs · Tight seasons",
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 174463,
+        "rtCritics": 97,
+        "rtAudience": 86,
+        "metacritic": 82
+      }
     },
     {
       "id": "t-narcos",
@@ -5771,9 +7070,18 @@
       "ids": {
         "tmdb": "63351",
         "imdb": "tt2707408",
-        "netflix": "80025172"
+        "netflix": "80025172",
+        "rt": "tv/narcos",
+        "metacritic": "tv/narcos"
       },
-      "seasons": "3 seasons · Complete"
+      "seasons": "3 seasons · Complete",
+      "ratings": {
+        "imdb": 8.7,
+        "imdbVotes": 541059,
+        "rtCritics": 89,
+        "rtAudience": 94,
+        "metacritic": 77
+      }
     },
     {
       "id": "t-peaky-blinders",
@@ -5814,9 +7122,18 @@
       "ids": {
         "tmdb": "60574",
         "imdb": "tt2442560",
-        "netflix": "80002479"
+        "netflix": "80002479",
+        "rt": "tv/peaky_blinders",
+        "metacritic": "tv/peaky-blinders"
       },
-      "seasons": "6 seasons · Complete"
+      "seasons": "6 seasons · Complete",
+      "ratings": {
+        "imdb": 8.7,
+        "imdbVotes": 801565,
+        "rtCritics": 93,
+        "rtAudience": 93,
+        "metacritic": 77
+      }
     },
     {
       "id": "t-succession",
@@ -5856,9 +7173,18 @@
       "links": {},
       "ids": {
         "tmdb": "76331",
-        "imdb": "tt7660850"
+        "imdb": "tt7660850",
+        "rt": "tv/succession",
+        "metacritic": "tv/succession"
       },
-      "seasons": "4 seasons · Complete"
+      "seasons": "4 seasons · Complete",
+      "ratings": {
+        "imdb": 8.8,
+        "imdbVotes": 374897,
+        "rtCritics": 95,
+        "rtAudience": 88,
+        "metacritic": 86
+      }
     },
     {
       "id": "t-mr-robot",
@@ -5902,9 +7228,18 @@
         "tmdb": "62560",
         "imdb": "tt4158110",
         "netflix": "80045933",
-        "prime": "B00YBX664Q"
+        "prime": "B00YBX664Q",
+        "rt": "tv/mr_robot",
+        "metacritic": "tv/mr-robot"
       },
-      "seasons": "4 seasons · Complete"
+      "seasons": "4 seasons · Complete",
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 478931,
+        "rtCritics": 94,
+        "rtAudience": 93,
+        "metacritic": 80
+      }
     },
     {
       "id": "t-gentlemen-tv",
@@ -5947,9 +7282,18 @@
       "ids": {
         "tmdb": "236235",
         "imdb": "tt13210838",
-        "netflix": "81437051"
+        "netflix": "81437051",
+        "rt": "tv/the_gentlemen",
+        "metacritic": "tv/the-gentlemen"
       },
-      "seasons": "1 season · 8 eps"
+      "seasons": "1 season · 8 eps",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 220986,
+        "metacritic": 67,
+        "rtCritics": 81,
+        "rtAudience": 86
+      }
     },
     {
       "id": "t-dopesick",
@@ -5988,9 +7332,18 @@
       "links": {},
       "ids": {
         "tmdb": "110695",
-        "imdb": "tt9174558"
+        "imdb": "tt9174558",
+        "rt": "tv/dopesick",
+        "metacritic": "tv/dopesick"
       },
-      "seasons": "Limited series · 8 eps"
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 96248,
+        "rtCritics": 89,
+        "rtAudience": 94,
+        "metacritic": 68
+      }
     },
     {
       "id": "t-dept-q",
@@ -6032,9 +7385,18 @@
       "ids": {
         "tmdb": "245703",
         "imdb": "tt27995114",
-        "netflix": "81487660"
+        "netflix": "81487660",
+        "rt": "tv/dept_q",
+        "metacritic": "tv/dept-q"
       },
-      "seasons": "1 season · 9 eps"
+      "seasons": "1 season · 9 eps",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 121815,
+        "rtCritics": 88,
+        "rtAudience": 90,
+        "metacritic": 69
+      }
     },
     {
       "id": "t-queens-gambit",
@@ -6071,8 +7433,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 7 eps"
+      "ids": {
+        "imdb": "tt10048342",
+        "rt": "tv/the_queens_gambit",
+        "metacritic": "tv/the-queens-gambit"
+      },
+      "seasons": "Limited series · 7 eps",
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 686778,
+        "rtCritics": 96,
+        "rtAudience": 94,
+        "metacritic": 79
+      }
     },
     {
       "id": "t-beef",
@@ -6114,9 +7487,18 @@
       "ids": {
         "tmdb": "154385",
         "imdb": "tt14403178",
-        "netflix": "81447461"
+        "netflix": "81447461",
+        "rt": "tv/beef",
+        "metacritic": "tv/beef"
       },
-      "seasons": "Standalone 10-ep anthology"
+      "seasons": "Standalone 10-ep anthology",
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 183270,
+        "rtCritics": 93,
+        "rtAudience": 76,
+        "metacritic": 82
+      }
     },
     {
       "id": "t-pachinko",
@@ -6155,9 +7537,18 @@
       "links": {},
       "ids": {
         "tmdb": "110382",
-        "imdb": "tt8888462"
+        "imdb": "tt8888462",
+        "rt": "tv/pachinko",
+        "metacritic": "tv/pachinko"
       },
-      "seasons": "2 seasons · 16 eps"
+      "seasons": "2 seasons · 16 eps",
+      "ratings": {
+        "imdb": 8.4,
+        "imdbVotes": 18932,
+        "rtCritics": 97,
+        "rtAudience": 93,
+        "metacritic": 87
+      }
     },
     {
       "id": "t-broadchurch",
@@ -6199,9 +7590,18 @@
       "ids": {
         "tmdb": "1427",
         "imdb": "tt2249364",
-        "netflix": "70302484"
+        "netflix": "70302484",
+        "rt": "tv/broadchurch",
+        "metacritic": "tv/broadchurch"
       },
-      "seasons": "3 seasons · Complete"
+      "seasons": "3 seasons · Complete",
+      "ratings": {
+        "imdb": 8.3,
+        "imdbVotes": 146101,
+        "rtCritics": 92,
+        "rtAudience": 91,
+        "metacritic": 84
+      }
     },
     {
       "id": "t-night-manager",
@@ -6240,9 +7640,18 @@
       "links": {},
       "ids": {
         "tmdb": "61859",
-        "imdb": "tt1399664"
+        "imdb": "tt1399664",
+        "rt": "tv/the_night_manager",
+        "metacritic": "tv/the-night-manager"
       },
-      "seasons": "2 seasons · Tight spy arcs"
+      "seasons": "2 seasons · Tight spy arcs",
+      "ratings": {
+        "imdb": 8.0,
+        "imdbVotes": 144974,
+        "rtCritics": 88,
+        "rtAudience": 75,
+        "metacritic": 79
+      }
     },
     {
       "id": "t-derry-girls",
@@ -6279,8 +7688,19 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "3 seasons · Complete (19 eps)"
+      "ids": {
+        "imdb": "tt7120662",
+        "rt": "tv/derry_girls",
+        "metacritic": "tv/derry-girls"
+      },
+      "seasons": "3 seasons · Complete (19 eps)",
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 81457,
+        "rtCritics": 99,
+        "rtAudience": 95,
+        "metacritic": 87
+      }
     },
     {
       "id": "t-physical-asia",
@@ -6325,7 +7745,11 @@
         "imdb": "tt35664835",
         "netflix": "82006516"
       },
-      "seasons": "1 season · Self-contained"
+      "seasons": "1 season · Self-contained",
+      "ratings": {
+        "imdb": 8.1,
+        "imdbVotes": 4238
+      }
     },
     {
       "id": "t-siren-survive",
@@ -6366,9 +7790,16 @@
       "ids": {
         "tmdb": "226907",
         "imdb": "tt27664503",
-        "netflix": "81631016"
+        "netflix": "81631016",
+        "rt": "tv/siren_survive_the_island"
       },
-      "seasons": "1 season · 10 eps"
+      "seasons": "1 season · 10 eps",
+      "ratings": {
+        "imdb": 7.9,
+        "imdbVotes": 3182,
+        "rtCritics": 100,
+        "rtAudience": 94
+      }
     },
     {
       "id": "t-chef-my-fridge",
@@ -6413,7 +7844,11 @@
         "imdb": "tt4546444",
         "netflix": "80176931"
       },
-      "seasons": "Weekly episodes · Stand-alone duels"
+      "seasons": "Weekly episodes · Stand-alone duels",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 189
+      }
     },
     {
       "id": "t-final-table",
@@ -6455,9 +7890,16 @@
       "ids": {
         "tmdb": "84216",
         "imdb": "tt7619858",
-        "netflix": "80201866"
+        "netflix": "80201866",
+        "rt": "tv/the_final_table"
       },
-      "seasons": "1 season · 10 eps"
+      "seasons": "1 season · 10 eps",
+      "ratings": {
+        "imdb": 7.6,
+        "imdbVotes": 5316,
+        "rtCritics": 38,
+        "rtAudience": 59
+      }
     },
     {
       "id": "t-bake-off",
@@ -6496,9 +7938,15 @@
       "links": {},
       "ids": {
         "tmdb": "34549",
-        "imdb": "tt1877368"
+        "imdb": "tt1877368",
+        "rt": "tv/the_great_british_bake_off"
       },
-      "seasons": "Self-contained 10-ep seasons"
+      "seasons": "Self-contained 10-ep seasons",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 16545,
+        "rtCritics": 87
+      }
     },
     {
       "id": "t-chefs-table",
@@ -6540,9 +7988,15 @@
       "ids": {
         "tmdb": "62391",
         "imdb": "tt4295140",
-        "netflix": "80007945"
+        "netflix": "80007945",
+        "rt": "tv/chef_s_table"
       },
-      "seasons": "Standalone 50-min portraits"
+      "seasons": "Standalone 50-min portraits",
+      "ratings": {
+        "imdb": 8.5,
+        "imdbVotes": 17822,
+        "rtAudience": 81
+      }
     },
     {
       "id": "t-avatar-tla",
@@ -6592,9 +8046,17 @@
         "tmdb": "246",
         "imdb": "tt0417299",
         "netflix": "70142405",
-        "prime": "amzn1.dv.gti.eebbea29-4ffd-9538-b0c9-a68a8bdc1b33"
+        "prime": "amzn1.dv.gti.eebbea29-4ffd-9538-b0c9-a68a8bdc1b33",
+        "rt": "tv/avatar_the_last_airbender",
+        "metacritic": "tv/avatar-the-last-airbender"
       },
-      "seasons": "3 seasons · Complete masterpiece"
+      "seasons": "3 seasons · Complete masterpiece",
+      "ratings": {
+        "imdb": 9.3,
+        "imdbVotes": 463062,
+        "rtCritics": 100,
+        "rtAudience": 98
+      }
     },
     {
       "id": "t-over-garden-wall",
@@ -6634,8 +8096,16 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {},
-      "ids": {},
-      "seasons": "Limited series · 10 short eps"
+      "ids": {
+        "imdb": "tt3718778",
+        "rt": "tv/over_the_garden_wall_2014_2"
+      },
+      "seasons": "Limited series · 10 short eps",
+      "ratings": {
+        "imdb": 8.7,
+        "imdbVotes": 95315,
+        "rtAudience": 98
+      }
     },
     {
       "id": "t-all-creatures",
@@ -6675,9 +8145,18 @@
       "links": {},
       "ids": {
         "tmdb": "108255",
-        "imdb": "tt10590066"
+        "imdb": "tt10590066",
+        "rt": "tv/all_creatures_great_and_small",
+        "metacritic": "tv/all-creatures-great-and-small-2021"
       },
-      "seasons": "Heartwarming seasonal stories"
+      "seasons": "Heartwarming seasonal stories",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 24151,
+        "rtCritics": 99,
+        "rtAudience": 88,
+        "metacritic": 84
+      }
     },
     {
       "id": "t-lessons-chemistry",
@@ -6716,9 +8195,18 @@
       "links": {},
       "ids": {
         "tmdb": "117303",
-        "imdb": "tt13911628"
+        "imdb": "tt13911628",
+        "rt": "tv/lessons_in_chemistry",
+        "metacritic": "tv/lessons-in-chemistry"
       },
-      "seasons": "Limited series · 8 eps"
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 8.2,
+        "imdbVotes": 57343,
+        "rtCritics": 83,
+        "rtAudience": 83,
+        "metacritic": 68
+      }
     },
     {
       "id": "t-planet-earth-3",
@@ -6758,9 +8246,17 @@
       "links": {},
       "ids": {
         "tmdb": "116156",
-        "imdb": "tt9805674"
+        "imdb": "tt9805674",
+        "rt": "tv/planet_earth_iii",
+        "metacritic": "tv/planet-earth-iii"
       },
-      "seasons": "Limited series · 8 eps"
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 9.1,
+        "imdbVotes": 5354,
+        "rtCritics": 100,
+        "metacritic": 88
+      }
     },
     {
       "id": "t-our-planet",
@@ -6802,9 +8298,18 @@
       "ids": {
         "tmdb": "83880",
         "imdb": "tt9253866",
-        "netflix": "80049832"
+        "netflix": "80049832",
+        "rt": "tv/our_planet",
+        "metacritic": "tv/our-planet"
       },
-      "seasons": "2 seasons · 12 eps"
+      "seasons": "2 seasons · 12 eps",
+      "ratings": {
+        "imdb": 9.2,
+        "imdbVotes": 64508,
+        "rtCritics": 96,
+        "rtAudience": 91,
+        "metacritic": 84
+      }
     },
     {
       "id": "t-anne-with-an-e",
@@ -6846,9 +8351,18 @@
       "ids": {
         "tmdb": "70785",
         "imdb": "tt5421602",
-        "netflix": "80136311"
+        "netflix": "80136311",
+        "rt": "tv/anne",
+        "metacritic": "tv/anne-with-an-e"
       },
-      "seasons": "3 seasons · 27 eps"
+      "seasons": "3 seasons · 27 eps",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 84773,
+        "rtCritics": 63,
+        "rtAudience": 91,
+        "metacritic": 79
+      }
     },
     {
       "id": "t-detectorists",
@@ -6891,9 +8405,16 @@
       "ids": {
         "tmdb": "61828",
         "imdb": "tt4082744",
-        "netflix": "80065658"
+        "netflix": "80065658",
+        "rt": "tv/detectorists"
       },
-      "seasons": "3 seasons · Complete (19 eps)"
+      "seasons": "3 seasons · Complete (19 eps)",
+      "ratings": {
+        "imdb": 8.6,
+        "imdbVotes": 27652,
+        "rtCritics": 100,
+        "rtAudience": 95
+      }
     },
     {
       "id": "t-dropout",
@@ -6933,9 +8454,18 @@
       "links": {},
       "ids": {
         "tmdb": "122066",
-        "imdb": "tt10166622"
+        "imdb": "tt10166622",
+        "rt": "tv/the_dropout",
+        "metacritic": "tv/the-dropout"
       },
-      "seasons": "Limited series · 8 eps"
+      "seasons": "Limited series · 8 eps",
+      "ratings": {
+        "imdb": 7.5,
+        "imdbVotes": 48522,
+        "rtCritics": 90,
+        "rtAudience": 83,
+        "metacritic": 75
+      }
     }
   ]
 }

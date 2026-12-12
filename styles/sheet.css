@@ -159,10 +159,143 @@
 }
 
 .sheet-body {
-  padding: 18px 20px 6px;
+  padding: 16px 20px 6px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 17px;
+}
+
+/* Major Ratings Strip (IMDb, RT Critics, RT Audience, Metacritic + Google quick link) */
+.ratings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.google-rating-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s var(--ease-spring);
+}
+
+.google-rating-link:hover {
+  background: var(--bg-surface-hover);
+  color: var(--ink-primary);
+}
+
+.google-rating-link:active {
+  transform: scale(0.95);
+}
+
+.google-g-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.ratings-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+
+.rating-pill {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  text-align: center;
+  min-width: 0;
+  transition: transform 0.14s var(--ease-spring), background 0.16s ease, border-color 0.16s ease;
+}
+
+.rating-pill:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--hairline-strong);
+}
+
+.rating-pill:active {
+  transform: scale(0.96);
+}
+
+.rating-pill-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.1;
+}
+
+.rating-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.rating-pill-val {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-pill-denom {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-left: -3px;
+  align-self: flex-end;
+  padding-bottom: 1px;
+}
+
+.rating-pill-src {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.mc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.mc-badge.is-high {
+  background: #4EAB44;
+}
+
+.mc-badge.is-mid {
+  background: #D69E2E;
+  color: #111318;
+}
+
+.mc-badge.is-low {
+  background: #CF3C3C;
 }
 
 /* Where to Watch Hero Section */
