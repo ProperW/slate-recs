@@ -1,4 +1,5 @@
 import { createMediaCard } from './card.js';
+import { RATING_META } from '../engine.js';
 
 export class RecsView {
   constructor(container, { engine, mediaType, onOpenDetail, onShowUndo, onStateChange }) {
@@ -32,15 +33,15 @@ export class RecsView {
   }
 
   /**
-   * Called if user rated an item from the Detail Sheet or Quiz so visible feed stays synced.
+   * Called if user rated or saved an item from the Detail Sheet, Quiz, or My List.
    */
   syncAfterExternalChange() {
-    // Drop any visible id that is no longer unrated
     const stillValid = [];
     for (const id of this.visibleIds) {
       const r = this.engine.state.ratings[id];
-      const def = this.engine.state.deferred[this.profileId]?.[id];
-      if ((!r || r.rating === 'unseen') && !def) {
+      const passed = this.engine.state.notInterested[this.profileId]?.[id];
+      const inList = this.engine.isInMyList(id);
+      if ((!r || !RATING_META[r.rating]?.seen) && !passed && !inList) {
         stillValid.push(id);
       }
     }
@@ -71,11 +72,11 @@ export class RecsView {
         <section class="empty-state">
           <h2>All Caught Up</h2>
           <p>You've gone through every ${this.mediaType === 'tv' ? 'TV show' : 'movie'} match for this profile.</p>
-          <button type="button" class="primary-pill-btn" id="recs-show-skipped-btn">Show Unseen Picks Again</button>
+          <button type="button" class="primary-pill-btn" id="recs-show-skipped-btn">Reset Not Interested</button>
         </section>
       `;
       this.container.querySelector('#recs-show-skipped-btn')?.addEventListener('click', () => {
-        this.engine.state.deferred[this.profileId] = {};
+        this.engine.state.notInterested[this.profileId] = {};
         this.engine.saveState();
         this.resetFeed();
       });
@@ -93,8 +94,10 @@ export class RecsView {
 
       const card = createMediaCard(item, {
         mode: 'rec',
+        inMyList: this.engine.isInMyList(item.id),
         onOpenDetail: (it) => this.onOpenDetail(it, { context: this.profileId }),
-        onRate: (it, rating) => this.handleRate(it, rating, slot)
+        onRate: (it, rating) => this.handleRate(it, rating, slot),
+        onToggleMyList: (it) => this.handleToggleMyList(it, slot)
       });
 
       slot.appendChild(card);
@@ -134,7 +137,19 @@ export class RecsView {
     }
   }
 
+  cancelPendingSwap() {
+    if (this._pendingTimer) {
+      clearTimeout(this._pendingTimer);
+      this._pendingTimer = null;
+    }
+    if (this._pendingCommit) {
+      this._pendingCommit();
+      this._pendingCommit = null;
+    }
+  }
+
   handleRate(item, rating, slotEl) {
+    this.cancelPendingSwap();
     const prevVisible = [...this.visibleIds];
     const slotIdx = this.visibleIds.indexOf(item.id);
     if (slotIdx === -1) return;
@@ -148,28 +163,99 @@ export class RecsView {
 
     if (slotEl) slotEl.classList.add('is-removing');
 
-    if (this.onShowUndo && snapshot) {
-      this.onShowUndo(item, rating, () => {
-        this.engine.undoLast(snapshot);
-        this.visibleIds = prevVisible;
-        this.render();
-        if (this.onStateChange) this.onStateChange('rated');
-      });
-    }
-
-    if (this.onStateChange) this.onStateChange('rated');
-
-    setTimeout(() => {
+    const commitSwap = () => {
       if (replacement) {
         this.visibleIds.splice(slotIdx, 1, replacement.id);
       } else {
         this.visibleIds.splice(slotIdx, 1);
       }
+    };
+    this._pendingCommit = commitSwap;
+
+    if (this.onShowUndo && snapshot) {
+      this.onShowUndo(item, rating, () => {
+        if (this._pendingTimer) {
+          clearTimeout(this._pendingTimer);
+          this._pendingTimer = null;
+        }
+        this._pendingCommit = null;
+        this.engine.undoLast(snapshot);
+        this.visibleIds = prevVisible;
+        if (this.onStateChange) this.onStateChange('rerender');
+      });
+    }
+
+    if (this.onStateChange) this.onStateChange('updated');
+
+    this._pendingTimer = setTimeout(() => {
+      this._pendingTimer = null;
+      this._pendingCommit = null;
+      commitSwap();
+      if (this.onStateChange) this.onStateChange('rerender');
+    }, 240);
+  }
+
+  handleToggleMyList(item, slotEl) {
+    this.cancelPendingSwap();
+    const alreadySaved = this.engine.isInMyList(item.id);
+
+    if (alreadySaved) {
+      const snapshot = this.engine.removeFromMyList(item.id);
+      if (this.onShowUndo && snapshot) {
+        this.onShowUndo(item, 'Removed from My List', () => {
+          this.engine.undoLast(snapshot);
+          if (this.onStateChange) this.onStateChange('rerender');
+        });
+      }
       this.render();
+      if (this.onStateChange) this.onStateChange('updated');
+      return;
+    }
+
+    // Adding to My List saves to backlog, boosts positive interest, removes card & slots in a fresh rec!
+    const prevVisible = [...this.visibleIds];
+    const slotIdx = this.visibleIds.indexOf(item.id);
+    const snapshot = this.engine.addToMyList(item.id, this.profileId);
+
+    const exclude = new Set(this.visibleIds);
+    const replacements = this.engine.getRecommendations(this.mediaType, this.profileId, 1, exclude);
+    const replacement = replacements[0] || null;
+
+    if (slotEl) slotEl.classList.add('is-removing');
+
+    const commitSwap = () => {
+      if (slotIdx !== -1) {
+        if (replacement) this.visibleIds.splice(slotIdx, 1, replacement.id);
+        else this.visibleIds.splice(slotIdx, 1);
+      }
+    };
+    this._pendingCommit = commitSwap;
+
+    if (this.onShowUndo && snapshot) {
+      this.onShowUndo(item, 'Added to My List', () => {
+        if (this._pendingTimer) {
+          clearTimeout(this._pendingTimer);
+          this._pendingTimer = null;
+        }
+        this._pendingCommit = null;
+        this.engine.undoLast(snapshot);
+        this.visibleIds = prevVisible;
+        if (this.onStateChange) this.onStateChange('rerender');
+      });
+    }
+
+    if (this.onStateChange) this.onStateChange('updated');
+
+    this._pendingTimer = setTimeout(() => {
+      this._pendingTimer = null;
+      this._pendingCommit = null;
+      commitSwap();
+      if (this.onStateChange) this.onStateChange('rerender');
     }, 240);
   }
 
   loadMore() {
+    this.cancelPendingSwap();
     const exclude = new Set(this.visibleIds);
     const nextBatch = this.engine.getRecommendations(this.mediaType, this.profileId, this.pageSize, exclude);
     if (nextBatch.length === 0) return;
@@ -177,7 +263,6 @@ export class RecsView {
     nextBatch.forEach((it) => this.visibleIds.push(it.id));
     this.render();
 
-    // Smoothly scroll slightly toward the first newly added card
     const firstNew = this.container.querySelector(`[data-item-id="${nextBatch[0].id}"]`);
     if (firstNew) {
       firstNew.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

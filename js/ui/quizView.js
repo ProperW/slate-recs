@@ -54,8 +54,10 @@ export class QuizView {
 
     const card = createMediaCard(current, {
       mode: 'quiz',
+      inMyList: this.engine.isInMyList(current.id),
       onOpenDetail: (item) => this.onOpenDetail(item, { context: 'quiz' }),
-      onRate: (item, rating, cardEl) => this.handleRate(item, rating, cardEl)
+      onRate: (item, rating, cardEl) => this.handleRate(item, rating, cardEl),
+      onToggleMyList: (item, _btn, cardEl) => this.handleAddToMyList(item, cardEl)
     });
     card.classList.add('quiz-card-active');
     deck.appendChild(card);
@@ -64,33 +66,68 @@ export class QuizView {
     this.container.appendChild(stage);
   }
 
+  cancelPending() {
+    if (this._pendingTimer) {
+      clearTimeout(this._pendingTimer);
+      this._pendingTimer = null;
+    }
+    this.isAnimating = false;
+  }
+
   handleRate(item, rating, cardEl) {
     if (this.isAnimating) return;
     this.isAnimating = true;
 
     const snapshot = this.engine.rateItem(item.id, rating, 'quiz');
 
-    if (rating === 'love' || rating === 'good') {
-      cardEl.classList.add('exit-right');
-    } else if (rating === 'meh' || rating === 'hate') {
-      cardEl.classList.add('exit-left');
-    } else {
-      cardEl.classList.add('exit-up');
+    if (cardEl) {
+      if (rating === 'love' || rating === 'good') {
+        cardEl.classList.add('exit-right');
+      } else if (rating === 'meh' || rating === 'hate') {
+        cardEl.classList.add('exit-left');
+      } else {
+        cardEl.classList.add('exit-up');
+      }
     }
 
     if (this.onShowUndo && snapshot) {
       this.onShowUndo(item, rating, () => {
+        this.cancelPending();
         this.engine.undoLast(snapshot);
-        this.render();
-        if (this.onStateChange) this.onStateChange('rated');
+        if (this.onStateChange) this.onStateChange('rerender');
       });
     }
 
-    if (this.onStateChange) this.onStateChange('rated');
+    if (this.onStateChange) this.onStateChange('updated');
 
-    setTimeout(() => {
+    this._pendingTimer = setTimeout(() => {
+      this._pendingTimer = null;
       this.isAnimating = false;
-      this.render();
+      if (this.onStateChange) this.onStateChange('rerender');
+    }, 240);
+  }
+
+  handleAddToMyList(item, cardEl) {
+    if (this.isAnimating) return;
+    this.isAnimating = true;
+
+    const snapshot = this.engine.addToMyList(item.id, 'quiz');
+    if (cardEl) cardEl.classList.add('exit-up');
+
+    if (this.onShowUndo && snapshot) {
+      this.onShowUndo(item, 'Added to My List', () => {
+        this.cancelPending();
+        this.engine.undoLast(snapshot);
+        if (this.onStateChange) this.onStateChange('rerender');
+      });
+    }
+
+    if (this.onStateChange) this.onStateChange('updated');
+
+    this._pendingTimer = setTimeout(() => {
+      this._pendingTimer = null;
+      this.isAnimating = false;
+      if (this.onStateChange) this.onStateChange('rerender');
     }, 240);
   }
 }

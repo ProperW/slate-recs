@@ -1,4 +1,4 @@
-const CACHE_NAME = 'slate-shell-v2';
+const CACHE_NAME = 'slate-shell-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './js/ui/card.js',
   './js/ui/quizView.js',
   './js/ui/recsView.js',
+  './js/ui/myListView.js',
   './js/ui/detailSheet.js',
   './data/catalog.json'
 ];
@@ -42,7 +43,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for app assets and posters
+  // Network-first for same-origin app shell & catalog so iOS PWA gets updates on first load
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const fresh = await fetch(request);
+          if (fresh && fresh.status === 200) {
+            cache.put(request, fresh.clone()).catch(() => {});
+          }
+          return fresh;
+        } catch {
+          return cache.match(request);
+        }
+      })
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for external HD posters
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);

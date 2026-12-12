@@ -210,14 +210,14 @@ img {
   width: 100%;
   max-width: var(--app-max-width);
   z-index: 40;
-  padding: 8px 18px calc(10px + var(--safe-bottom));
+  padding: 8px 10px calc(10px + var(--safe-bottom));
   background: var(--bg-glass);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   border-top: 1px solid var(--hairline);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
 }
 
 .tab-btn {
@@ -232,6 +232,35 @@ img {
   transition: color 0.2s ease, transform 0.16s var(--ease-spring);
 }
 
+.tab-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-badge {
+  position: absolute;
+  top: -5px;
+  right: -11px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink-inverse);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.tab-badge[hidden] {
+  display: none;
+}
+
 .tab-btn svg {
   width: 22px;
   height: 22px;
@@ -239,7 +268,7 @@ img {
   transition: transform 0.22s var(--ease-spring);
 }
 
-.tab-btn span {
+.tab-btn > span:last-child {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -289,14 +318,29 @@ img {
 }
 
 .undo-toast-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   font-size: 13.5px;
   color: var(--ink-primary);
   white-space: nowrap;
+}
+
+.undo-toast-title {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.undo-toast-sep {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
 .undo-toast-text strong {
+  flex-shrink: 0;
   font-weight: 600;
   color: var(--accent);
 }

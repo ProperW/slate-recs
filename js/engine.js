@@ -20,12 +20,15 @@ export const PROFILES = [
 ];
 
 export const RATING_META = {
-  love: { label: 'Love it', weight: 2.2 },
-  good: { label: 'Pretty good', weight: 1.0 },
-  meh: { label: 'Not great', weight: -1.3 },
-  hate: { label: 'Hate it', weight: -2.6 },
-  unseen: { label: 'Never seen it', weight: 0 }
+  love: { label: 'Love it', weight: 2.2, seen: true },
+  good: { label: 'Pretty good', weight: 1.0, seen: true },
+  meh: { label: 'Not great', weight: -1.3, seen: true },
+  hate: { label: 'Hate it', weight: -2.6, seen: true },
+  not_interested: { label: 'Not interested', weight: -0.95, seen: false },
+  unseen: { label: 'Never seen it', weight: 0, seen: false }
 };
+
+const MYLIST_INTEREST_WEIGHT = 0.65;
 
 /**
  * Initial taste prior vectors built directly from the user's explicit stated favorites:
@@ -106,11 +109,13 @@ function createEmptyWeights() {
 
 function defaultState() {
   return {
-    version: 1,
-    // id -> { rating, context: 'quiz'|'me'|'jess'|'parents', timestamp }
+    version: 2,
+    // id -> { rating: 'love'|'good'|'meh'|'hate'|'unseen', context, timestamp }
     ratings: {},
-    // Profile-specific deferred ids (when user taps "Never seen it" on a Rec card)
-    deferred: { me: {}, jess: {}, parents: {} },
+    // Per-profile unseen passes ("Not interested" on Recommendations): profile -> { id: timestamp }
+    notInterested: { me: {}, jess: {}, parents: {} },
+    // Running backlog ("My List"): array of { id, addedAt, context }
+    myList: [],
     // Learned preference deltas per profile
     learned: {
       me: createEmptyWeights(),
@@ -137,7 +142,14 @@ export class RecommendationEngine {
       return {
         ...defaultState(),
         ...parsed,
-        deferred: { me: {}, jess: {}, parents: {}, ...(parsed.deferred || {}) },
+        notInterested: {
+          me: {},
+          jess: {},
+          parents: {},
+          ...(parsed.deferred || {}),
+          ...(parsed.notInterested || {})
+        },
+        myList: Array.isArray(parsed.myList) ? parsed.myList : [],
         learned: {
           me: { ...createEmptyWeights(), ...(parsed.learned?.me || {}) },
           jess: { ...createEmptyWeights(), ...(parsed.learned?.jess || {}) },
@@ -158,38 +170,136 @@ export class RecommendationEngine {
     }
   }
 
+  isInMyList(itemId) {
+    return this.state.myList.some((entry) => entry.id === itemId);
+  }
+
   /**
-   * Apply a rating ('love'|'good'|'meh'|'hate'|'unseen') for an item in a given context ('quiz'|'me'|'jess'|'parents').
+   * Adds an item to the running My List backlog.
+   * Signals positive interest (+0.65) to the recommendation model since the user wants to watch it.
+   * If added from Quiz, also records it as 'unseen' so the Quiz advances cleanly.
+   */
+  addToMyList(itemId, context = 'quiz') {
+    const item = this.byId.get(itemId);
+    if (!item || this.isInMyList(itemId)) return null;
+
+    const snapshot = {
+      action: 'mylist_add',
+      itemId,
+      context,
+      prevRating: this.state.ratings[itemId] ? { ...this.state.ratings[itemId] } : null,
+      timestamp: Date.now()
+    };
+
+    this.state.myList.unshift({ id: itemId, addedAt: Date.now(), context });
+    this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, context);
+
+    if (context === 'quiz' && !this.state.ratings[itemId]) {
+      this.state.ratings[itemId] = { rating: 'unseen', context: 'quiz', timestamp: Date.now() };
+    }
+
+    this.state.history.push(snapshot);
+    if (this.state.history.length > 25) this.state.history.shift();
+    this.saveState();
+    return snapshot;
+  }
+
+  removeFromMyList(itemId) {
+    const item = this.byId.get(itemId);
+    const idx = this.state.myList.findIndex((e) => e.id === itemId);
+    if (!item || idx === -1) return null;
+
+    const removed = this.state.myList[idx];
+    const snapshot = {
+      action: 'mylist_remove',
+      itemId,
+      context: removed.context || 'me',
+      prevIndex: idx,
+      prevEntry: { ...removed },
+      timestamp: Date.now()
+    };
+
+    this.state.myList.splice(idx, 1);
+    this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, removed.context || 'me');
+
+    this.state.history.push(snapshot);
+    if (this.state.history.length > 25) this.state.history.shift();
+    this.saveState();
+    return snapshot;
+  }
+
+  getMyList(filterType = 'all') {
+    return this.state.myList
+      .map((entry) => this.byId.get(entry.id))
+      .filter((item) => item && (filterType === 'all' || item.type === filterType));
+  }
+
+  /**
+   * Apply a rating ('love'|'good'|'meh'|'hate'|'not_interested'|'unseen')
+   * for an item in a given context ('quiz'|'me'|'jess'|'parents'|'mylist').
    * Returns an undo token snapshot.
    */
   rateItem(itemId, rating, context = 'quiz') {
     const item = this.byId.get(itemId);
     if (!item || !RATING_META[rating]) return null;
 
+    const myListIdx = this.state.myList.findIndex((e) => e.id === itemId);
+    const myListEntry = myListIdx !== -1 ? { ...this.state.myList[myListIdx] } : null;
+
     const snapshot = {
+      action: 'rate',
       itemId,
       rating,
       context,
       prevRating: this.state.ratings[itemId] ? { ...this.state.ratings[itemId] } : null,
-      prevDeferred: context !== 'quiz' ? (this.state.deferred[context]?.[itemId] ?? null) : null,
+      prevNotInterested:
+        context === 'me' || context === 'jess' || context === 'parents'
+          ? (this.state.notInterested[context]?.[itemId] ?? null)
+          : {
+              me: this.state.notInterested.me?.[itemId] ?? null,
+              jess: this.state.notInterested.jess?.[itemId] ?? null,
+              parents: this.state.notInterested.parents?.[itemId] ?? null
+            },
+      prevMyListIdx: myListIdx,
+      prevMyListEntry: myListEntry,
       timestamp: Date.now()
     };
 
     if (rating === 'unseen') {
-      if (context === 'quiz') {
-        // On Quiz: mark unseen so Quiz advances, while keeping item eligible in Recommendations!
-        this.state.ratings[itemId] = { rating: 'unseen', context: 'quiz', timestamp: Date.now() };
+      // Quiz-only: haven't seen it, neutral signal, stays eligible for Recommendations
+      this.state.ratings[itemId] = { rating: 'unseen', context: 'quiz', timestamp: Date.now() };
+    } else if (rating === 'not_interested') {
+      // Haven't seen it, but not interested based on what's shown -> learn negative interest signal
+      if (context === 'me' || context === 'jess' || context === 'parents') {
+        this.state.notInterested[context][itemId] = Date.now();
+        this._applyRawWeightDelta(item, RATING_META.not_interested.weight, context);
       } else {
-        // On Recommendations: defer it cleanly so it gets replaced without hurting taste weights
-        this.state.deferred[context][itemId] = Date.now();
+        // From My List: hide across all profiles & apply negative interest
+        const now = Date.now();
+        this.state.notInterested.me[itemId] = now;
+        this.state.notInterested.jess[itemId] = now;
+        this.state.notInterested.parents[itemId] = now;
+        this._applyRawWeightDelta(item, RATING_META.not_interested.weight, 'quiz');
+      }
+      // Also remove from My List if it was saved there, reversing provisional bookmark weight
+      if (myListIdx !== -1) {
+        this.state.myList.splice(myListIdx, 1);
+        this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, myListEntry.context || 'me');
       }
     } else {
-      // Remove any prior weight contribution if re-rating
-      if (snapshot.prevRating && snapshot.prevRating.rating !== 'unseen') {
+      // Seen ratings: love / good / meh / hate
+      const weightCtx = context === 'mylist' ? 'quiz' : context;
+      if (snapshot.prevRating && RATING_META[snapshot.prevRating.rating]?.seen) {
         this._applyWeightDelta(item, snapshot.prevRating.rating, snapshot.prevRating.context, -1);
       }
-      this.state.ratings[itemId] = { rating, context, timestamp: Date.now() };
-      this._applyWeightDelta(item, rating, context, 1);
+      this.state.ratings[itemId] = { rating, context: weightCtx, timestamp: Date.now() };
+      this._applyWeightDelta(item, rating, weightCtx, 1);
+
+      // Once watched & rated, automatically clear from My List backlog and replace provisional bookmark weight
+      if (myListIdx !== -1) {
+        this.state.myList.splice(myListIdx, 1);
+        this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, myListEntry.context || 'me');
+      }
     }
 
     this.state.history.push(snapshot);
@@ -211,25 +321,63 @@ export class RecommendationEngine {
     const item = this.byId.get(snap.itemId);
     if (!item) return null;
 
-    if (snap.rating === 'unseen') {
+    if (snap.action === 'mylist_add') {
+      const idx = this.state.myList.findIndex((e) => e.id === snap.itemId);
+      if (idx !== -1) this.state.myList.splice(idx, 1);
+      this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, snap.context);
       if (snap.context === 'quiz') {
         if (snap.prevRating) this.state.ratings[snap.itemId] = snap.prevRating;
         else delete this.state.ratings[snap.itemId];
+      }
+      this.saveState();
+      return snap;
+    }
+
+    if (snap.action === 'mylist_remove') {
+      if (!this.isInMyList(snap.itemId) && snap.prevEntry) {
+        const pos = Math.min(snap.prevIndex ?? 0, this.state.myList.length);
+        this.state.myList.splice(pos, 0, snap.prevEntry);
+      }
+      this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, snap.context);
+      this.saveState();
+      return snap;
+    }
+
+    // Standard rating undo
+    if (snap.rating === 'unseen') {
+      if (snap.prevRating) this.state.ratings[snap.itemId] = snap.prevRating;
+      else delete this.state.ratings[snap.itemId];
+    } else if (snap.rating === 'not_interested') {
+      if (snap.context === 'me' || snap.context === 'jess' || snap.context === 'parents') {
+        if (snap.prevNotInterested != null) this.state.notInterested[snap.context][snap.itemId] = snap.prevNotInterested;
+        else delete this.state.notInterested[snap.context][snap.itemId];
+        this._applyRawWeightDelta(item, -RATING_META.not_interested.weight, snap.context);
       } else {
-        if (snap.prevDeferred != null) this.state.deferred[snap.context][snap.itemId] = snap.prevDeferred;
-        else delete this.state.deferred[snap.context][snap.itemId];
+        for (const prof of ['me', 'jess', 'parents']) {
+          const prevVal = snap.prevNotInterested?.[prof];
+          if (prevVal != null) this.state.notInterested[prof][snap.itemId] = prevVal;
+          else delete this.state.notInterested[prof][snap.itemId];
+        }
+        this._applyRawWeightDelta(item, -RATING_META.not_interested.weight, 'quiz');
       }
     } else {
-      // Reverse applied delta
-      this._applyWeightDelta(item, snap.rating, snap.context, -1);
+      const weightCtx = snap.context === 'mylist' ? 'quiz' : snap.context;
+      this._applyWeightDelta(item, snap.rating, weightCtx, -1);
       if (snap.prevRating) {
         this.state.ratings[snap.itemId] = snap.prevRating;
-        if (snap.prevRating.rating !== 'unseen') {
+        if (RATING_META[snap.prevRating.rating]?.seen) {
           this._applyWeightDelta(item, snap.prevRating.rating, snap.prevRating.context, 1);
         }
       } else {
         delete this.state.ratings[snap.itemId];
       }
+    }
+
+    // Restore My List entry and provisional bookmark weight if rating removed it
+    if (snap.prevMyListEntry && !this.isInMyList(snap.itemId)) {
+      const pos = Math.min(snap.prevMyListIdx ?? 0, this.state.myList.length);
+      this.state.myList.splice(pos, 0, snap.prevMyListEntry);
+      this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, snap.prevMyListEntry.context || 'me');
     }
 
     this.saveState();
@@ -238,16 +386,20 @@ export class RecommendationEngine {
 
   _applyWeightDelta(item, rating, context, direction) {
     const baseW = (RATING_META[rating]?.weight || 0) * direction;
+    this._applyRawWeightDelta(item, baseW, context);
+  }
+
+  _applyRawWeightDelta(item, baseW, context) {
     if (!baseW) return;
 
     const propagation =
-      context === 'quiz'
+      context === 'quiz' || context === 'mylist'
         ? { me: 1.0, jess: 0.65, parents: 0.45 }
         : context === 'me'
-          ? { me: 1.0, jess: 0.35, parents: 0.25 }
+          ? { me: 1.0, jess: 0.30, parents: 0.20 }
           : context === 'jess'
-            ? { me: 0.35, jess: 1.0, parents: 0.30 }
-            : { me: 0.20, jess: 0.30, parents: 1.0 };
+            ? { me: 0.30, jess: 1.0, parents: 0.25 }
+            : { me: 0.20, jess: 0.25, parents: 1.0 };
 
     for (const [prof, scale] of Object.entries(propagation)) {
       const bucket = this.state.learned[prof];
@@ -322,7 +474,8 @@ export class RecommendationEngine {
    */
   getRecommendations(mediaType, profileId, count = 5, excludeIds = new Set()) {
     const candidates = [];
-    const deferredMap = this.state.deferred[profileId] || {};
+    const passedMap = this.state.notInterested[profileId] || {};
+    const myListSet = new Set(this.state.myList.map((e) => e.id));
 
     for (const item of this.items) {
       if (item.type !== mediaType) continue;
@@ -330,18 +483,21 @@ export class RecommendationEngine {
 
       const r = this.state.ratings[item.id];
       // Exclude items already watched/rated (love/good/meh/hate); KEEP 'unseen' from Quiz!
-      if (r && r.rating !== 'unseen') continue;
+      if (r && RATING_META[r.rating]?.seen) continue;
+
+      // Exclude items explicitly marked "Not interested" on this profile
+      if (passedMap[item.id]) continue;
+
+      // Exclude items already saved in My List so Recommendations surface fresh discoveries
+      if (myListSet.has(item.id)) continue;
 
       // Must be eligible for this profile (enforces With Parents & Jess & Me rules!)
       if (!item.profiles || !item.profiles[profileId]) continue;
 
-      const isDeferred = Boolean(deferredMap[item.id]);
       const rawScore = this.scoreForProfile(item, profileId);
       candidates.push({
         item,
-        score: rawScore - (isDeferred ? 12 : 0),
-        isDeferred,
-        deferredAt: deferredMap[item.id] || 0
+        score: rawScore
       });
     }
 
@@ -390,10 +546,19 @@ export class RecommendationEngine {
 
   /**
    * Picks the next high-signal Quiz deck items (mix of movies & TV across all genres/profiles)
-   * that haven't been rated or skipped on Quiz yet.
+   * that haven't been rated, saved to My List, or skipped on Quiz yet.
    */
   getQuizQueue(limit = 3) {
-    const unrated = this.items.filter((item) => !this.state.ratings[item.id]);
+    const myListSet = new Set(this.state.myList.map((e) => e.id));
+    const ni = this.state.notInterested || {};
+    const unrated = this.items.filter(
+      (item) =>
+        !this.state.ratings[item.id] &&
+        !myListSet.has(item.id) &&
+        !ni.me?.[item.id] &&
+        !ni.jess?.[item.id] &&
+        !ni.parents?.[item.id]
+    );
     if (unrated.length === 0) return [];
 
     // Score by quizPriority + slight genre diversity relative to recently rated quiz items
@@ -425,10 +590,10 @@ export class RecommendationEngine {
 
   getStats() {
     const allRatings = Object.values(this.state.ratings);
-    const ratedCount = allRatings.filter((r) => r.rating !== 'unseen').length;
+    const ratedCount = allRatings.filter((r) => RATING_META[r.rating]?.seen).length;
     const lovedCount = allRatings.filter((r) => r.rating === 'love').length;
-    const unseenCount = allRatings.filter((r) => r.rating === 'unseen').length;
-    return { ratedCount, lovedCount, unseenCount, totalCatalog: this.items.length };
+    const myListCount = this.state.myList.length;
+    return { ratedCount, lovedCount, myListCount, totalCatalog: this.items.length };
   }
 
   exportBackup() {
@@ -442,7 +607,15 @@ export class RecommendationEngine {
     }
     this.state = {
       ...defaultState(),
-      ...parsed
+      ...parsed,
+      notInterested: {
+        me: {},
+        jess: {},
+        parents: {},
+        ...(parsed.deferred || {}),
+        ...(parsed.notInterested || {})
+      },
+      myList: Array.isArray(parsed.myList) ? parsed.myList : []
     };
     this.saveState();
   }

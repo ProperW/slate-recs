@@ -238,25 +238,62 @@
 .rate-btn--hate { color: var(--rate-hate); }
 .rate-btn--hate:hover { background: var(--rate-hate-bg); border-color: rgba(223, 102, 102, 0.35); }
 
-.rate-btn--unseen {
+.rating-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.rate-btn--secondary {
   flex-direction: row;
-  min-height: 38px;
-  padding: 8px 14px;
-  gap: 7px;
+  min-height: 40px;
+  padding: 8px 10px;
+  gap: 6px;
   width: 100%;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.035);
   color: var(--ink-secondary);
 }
 
-.rate-btn--unseen span {
-  font-size: 12.5px;
-  font-weight: 600;
+.rate-btn--secondary svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
-.rate-btn--unseen:hover {
+.rate-btn--secondary span {
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.rate-btn--secondary:hover {
   background: var(--rate-unseen-bg);
   color: var(--ink-primary);
+}
+
+.rate-btn--pass:hover {
+  background: rgba(214, 151, 91, 0.14);
+  border-color: rgba(214, 151, 91, 0.3);
+  color: var(--rate-meh);
+}
+
+.rate-btn--mylist {
+  background: rgba(226, 185, 111, 0.09);
+  border-color: rgba(226, 185, 111, 0.24);
+  color: var(--accent);
+}
+
+.rate-btn--mylist:hover {
+  background: rgba(226, 185, 111, 0.18);
+  border-color: rgba(226, 185, 111, 0.42);
+  color: var(--accent-strong);
+}
+
+.rate-btn--mylist.is-saved {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-inverse);
 }
 
 /* ==================== QUIZ DECK VIEW ==================== */

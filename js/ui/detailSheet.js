@@ -3,10 +3,12 @@ import { fetchLiveApplePricing } from '../liveLookup.js';
 import { escapeHtml, renderRatingDockHtml } from './card.js';
 
 export class DetailSheet {
-  constructor(backdropEl, { onRateFromSheet }) {
+  constructor(backdropEl, { engine, onRateFromSheet, onToggleMyListFromSheet }) {
     this.backdropEl = backdropEl;
     this.sheetEl = backdropEl.querySelector('.detail-sheet');
+    this.engine = engine;
     this.onRateFromSheet = onRateFromSheet;
+    this.onToggleMyListFromSheet = onToggleMyListFromSheet;
     this.currentItem = null;
     this.currentContext = 'me';
 
@@ -50,8 +52,13 @@ export class DetailSheet {
   renderSheet(item, liveData) {
     const genresStr = (item.genres || []).join(' · ');
     const actorsStr = (item.actors || []).join(', ');
-    const subParts = [String(item.year), genresStr];
-    if (item.seasons) subParts.push(item.seasons);
+    const dockMode =
+      this.currentContext === 'quiz'
+        ? 'quiz'
+        : this.currentContext === 'mylist'
+          ? 'mylist'
+          : 'rec';
+    const inMyList = this.engine ? this.engine.isInMyList(item.id) : false;
 
     this.sheetEl.innerHTML = `
       <div class="sheet-hero">
@@ -74,8 +81,8 @@ export class DetailSheet {
             <span>${escapeHtml(item.year)}</span>
             <span>·</span>
             <span class="accent-meta">${escapeHtml(genresStr)}</span>
-            ${item.seasons ? `<span>· ${escapeHtml(item.seasons)}</span>` : ''}
           </div>
+          ${item.seasons ? `<div class="sheet-seasons-meta">${escapeHtml(item.seasons)}</div>` : ''}
         </div>
       </div>
 
@@ -90,7 +97,7 @@ export class DetailSheet {
         </div>
 
         <div class="sheet-rating-wrap">
-          ${renderRatingDockHtml(item.id)}
+          ${renderRatingDockHtml(item.id, { mode: dockMode, inMyList })}
         </div>
       </div>
     `;
@@ -109,6 +116,18 @@ export class DetailSheet {
         }
       });
     });
+
+    const myListBtn = this.sheetEl.querySelector('[data-mylist-toggle]');
+    if (myListBtn) {
+      myListBtn.addEventListener('click', () => {
+        const target = this.currentItem;
+        const ctx = this.currentContext;
+        this.close();
+        if (this.onToggleMyListFromSheet && target) {
+          this.onToggleMyListFromSheet(target, ctx);
+        }
+      });
+    }
 
     this.sheetEl.scrollTop = 0;
   }
@@ -154,7 +173,6 @@ export class DetailSheet {
       return;
     }
 
-    // Not included on major subscriptions -> show Rent & Buy prices clearly!
     const rentPrice = liveData?.rentPrice ?? item.rentPrice;
     const buyPrice = liveData?.buyPrice ?? item.buyPrice;
     const priceParts = [];

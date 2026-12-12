@@ -36,7 +36,7 @@
           <h1 class="page-title" id="header-page-title">Slate</h1>
         </div>
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="header-undo-btn" aria-label="Undo last rating" hidden>
+          <button type="button" class="icon-btn" id="header-undo-btn" aria-label="Undo last action" hidden>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 7v6h6" />
               <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
@@ -67,6 +67,16 @@
           <button type="button" class="profile-seg-btn" data-profile="parents" aria-pressed="false">With Parents</button>
         </div>
       </div>
+
+      <!-- Top Backlog Filter (Shown on My List tab) -->
+      <div class="profile-segment-wrap" id="mylist-segment-wrap" hidden>
+        <div class="profile-segment" id="mylist-segment" data-active="0" role="group" aria-label="My List filter">
+          <div class="profile-segment-thumb" aria-hidden="true"></div>
+          <button type="button" class="profile-seg-btn is-active" data-list-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="profile-seg-btn" data-list-filter="movie" aria-pressed="false">Movies</button>
+          <button type="button" class="profile-seg-btn" data-list-filter="tv" aria-pressed="false">TV Shows</button>
+        </div>
+      </div>
     </header>
 
     <!-- Primary Content Area -->
@@ -78,34 +88,49 @@
       <button type="button" class="undo-toast-btn" id="undo-toast-btn">Undo</button>
     </div>
 
-    <!-- Bottom 3-Tab iOS Navigation -->
+    <!-- Bottom 4-Tab iOS Navigation -->
     <nav class="tab-bar" role="tablist" aria-label="Main navigation">
       <button type="button" class="tab-btn is-active" data-tab="quiz" role="tab" aria-selected="true" id="tab-quiz">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="4" y="4" width="16" height="16" rx="3" />
-          <path d="M9.5 9.5 12 12l4.5-4.5" />
-          <path d="M9 15h6" />
-        </svg>
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <path d="M9.5 9.5 12 12l4.5-4.5" />
+            <path d="M9 15h6" />
+          </svg>
+        </span>
         <span>Quiz</span>
       </button>
       <button type="button" class="tab-btn" data-tab="movies" role="tab" aria-selected="false" id="tab-movies">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2.5" />
-          <path d="M7 4v16" />
-          <path d="M17 4v16" />
-          <path d="M2 9h5" />
-          <path d="M2 15h5" />
-          <path d="M17 9h5" />
-          <path d="M17 15h5" />
-        </svg>
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5" />
+            <path d="M7 4v16" />
+            <path d="M17 4v16" />
+            <path d="M2 9h5" />
+            <path d="M2 15h5" />
+            <path d="M17 9h5" />
+            <path d="M17 15h5" />
+          </svg>
+        </span>
         <span>Movies</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tv" role="tab" aria-selected="false" id="tab-tv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="6" width="20" height="14" rx="2.5" />
-          <polyline points="17 2 12 6 7 2" />
-        </svg>
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="14" rx="2.5" />
+            <polyline points="17 2 12 6 7 2" />
+          </svg>
+        </span>
         <span>TV Shows</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="mylist" role="tab" aria-selected="false" id="tab-mylist">
+        <span class="tab-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+          </svg>
+          <span class="tab-badge" id="mylist-tab-badge" hidden>0</span>
+        </span>
+        <span>My List</span>
       </button>
     </nav>
   </div>

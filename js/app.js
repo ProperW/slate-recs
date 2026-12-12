@@ -1,17 +1,20 @@
-import { RecommendationEngine, PROFILES, RATING_META } from './engine.js';
+import { RecommendationEngine, RATING_META } from './engine.js';
 import { QuizView } from './ui/quizView.js';
 import { RecsView } from './ui/recsView.js';
+import { MyListView } from './ui/myListView.js';
 import { DetailSheet } from './ui/detailSheet.js';
 import { escapeHtml } from './ui/card.js';
 
 class SlateApp {
   constructor() {
-    this.activeTab = 'quiz'; // 'quiz' | 'movies' | 'tv'
+    this.activeTab = 'quiz'; // 'quiz' | 'movies' | 'tv' | 'mylist'
     this.activeProfile = 'me'; // 'me' | 'jess' | 'parents'
+    this.activeListFilter = 'all'; // 'all' | 'movie' | 'tv'
     this.engine = null;
     this.quizView = null;
     this.moviesView = null;
     this.tvView = null;
+    this.myListView = null;
     this.detailSheet = null;
     this.undoTimer = null;
     this.currentUndoFn = null;
@@ -20,6 +23,9 @@ class SlateApp {
       title: document.getElementById('header-page-title'),
       profileWrap: document.getElementById('profile-segment-wrap'),
       profileSegment: document.getElementById('profile-segment'),
+      myListFilterWrap: document.getElementById('mylist-segment-wrap'),
+      myListFilterSegment: document.getElementById('mylist-segment'),
+      myListBadge: document.getElementById('mylist-tab-badge'),
       main: document.getElementById('app-main'),
       undoBtnHeader: document.getElementById('header-undo-btn'),
       settingsBtn: document.getElementById('header-settings-btn'),
@@ -42,7 +48,7 @@ class SlateApp {
       const data = await res.json();
       const validItems = (data.items || []).filter((it) => it && it.poster);
       this.engine = new RecommendationEngine(validItems);
-    } catch (err) {
+    } catch {
       this.els.main.innerHTML = `
         <section class="empty-state">
           <h2>Couldn't Load Catalog</h2>
@@ -54,51 +60,88 @@ class SlateApp {
     }
 
     this.detailSheet = new DetailSheet(this.els.detailBackdrop, {
-      onRateFromSheet: (item, rating, ctx) => {
+      engine: this.engine,
+      onRateFromSheet: (item, rating) => {
         if (this.activeTab === 'quiz') {
           const snap = this.engine.rateItem(item.id, rating, 'quiz');
           this.showUndoToast(item, rating, () => {
             this.engine.undoLast(snap);
             this.quizView.render();
+            this.updateChrome();
           });
           this.quizView.render();
+          this.updateChrome();
         } else if (this.activeTab === 'movies') {
           const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
           this.moviesView.handleRate(item, rating, slot);
         } else if (this.activeTab === 'tv') {
           const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
           this.tvView.handleRate(item, rating, slot);
+        } else if (this.activeTab === 'mylist') {
+          const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
+          this.myListView.handleRate(item, rating, slot);
+        }
+      },
+      onToggleMyListFromSheet: (item) => {
+        if (this.activeTab === 'quiz') {
+          const cardEl = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
+          this.quizView.handleAddToMyList(item, cardEl);
+        } else if (this.activeTab === 'movies') {
+          const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
+          this.moviesView.handleToggleMyList(item, slot);
+        } else if (this.activeTab === 'tv') {
+          const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
+          this.tvView.handleToggleMyList(item, slot);
+        } else if (this.activeTab === 'mylist') {
+          const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
+          this.myListView.handleRemove(item, slot);
         }
       }
     });
 
+    const handleViewChange = (ev) => {
+      if (ev === 'switch-movies') {
+        this.switchTab('movies');
+        return;
+      }
+      if (ev === 'rerender') {
+        this.renderActiveTab(false);
+      }
+      this.updateChrome();
+    };
+
     this.quizView = new QuizView(this.els.main, {
       engine: this.engine,
       onOpenDetail: (item, opts) => this.detailSheet.open(item, opts),
-      onShowUndo: (item, rating, fn) => this.showUndoToast(item, rating, fn),
-      onStateChange: (ev) => {
-        if (ev === 'switch-movies') this.switchTab('movies');
-        this.updateHeaderUndoVisibility();
-      }
+      onShowUndo: (item, action, fn) => this.showUndoToast(item, action, fn),
+      onStateChange: handleViewChange
     });
 
     this.moviesView = new RecsView(this.els.main, {
       engine: this.engine,
       mediaType: 'movie',
       onOpenDetail: (item, opts) => this.detailSheet.open(item, opts),
-      onShowUndo: (item, rating, fn) => this.showUndoToast(item, rating, fn),
-      onStateChange: () => this.updateHeaderUndoVisibility()
+      onShowUndo: (item, action, fn) => this.showUndoToast(item, action, fn),
+      onStateChange: handleViewChange
     });
 
     this.tvView = new RecsView(this.els.main, {
       engine: this.engine,
       mediaType: 'tv',
       onOpenDetail: (item, opts) => this.detailSheet.open(item, opts),
-      onShowUndo: (item, rating, fn) => this.showUndoToast(item, rating, fn),
-      onStateChange: () => this.updateHeaderUndoVisibility()
+      onShowUndo: (item, action, fn) => this.showUndoToast(item, action, fn),
+      onStateChange: handleViewChange
+    });
+
+    this.myListView = new MyListView(this.els.main, {
+      engine: this.engine,
+      onOpenDetail: (item, opts) => this.detailSheet.open(item, opts),
+      onShowUndo: (item, action, fn) => this.showUndoToast(item, action, fn),
+      onStateChange: handleViewChange
     });
 
     this.switchTab('quiz');
+    this.updateChrome();
     this.registerServiceWorker();
   }
 
@@ -110,6 +153,7 @@ class SlateApp {
       });
     });
 
+    // Movies & TV audience profile filter
     this.els.profileSegment.querySelectorAll('.profile-seg-btn').forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const pid = btn.dataset.profile;
@@ -125,6 +169,24 @@ class SlateApp {
           this.moviesView.setProfile(pid);
         } else if (this.activeTab === 'tv') {
           this.tvView.setProfile(pid);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // My List type filter (All | Movies | TV Shows)
+    this.els.myListFilterSegment.querySelectorAll('.profile-seg-btn').forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.listFilter;
+        if (!f) return;
+        this.activeListFilter = f;
+        this.els.myListFilterSegment.dataset.active = String(idx);
+        this.els.myListFilterSegment.querySelectorAll('.profile-seg-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.listFilter === f);
+          b.setAttribute('aria-pressed', String(b.dataset.listFilter === f));
+        });
+        if (this.activeTab === 'mylist') {
+          this.myListView.setFilter(f);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -147,7 +209,7 @@ class SlateApp {
         const undone = this.engine.undoLast();
         if (undone) {
           this.renderActiveTab(true);
-          this.updateHeaderUndoVisibility();
+          this.updateChrome();
         }
       }
     });
@@ -173,15 +235,15 @@ class SlateApp {
         <div class="settings-stats">
           <div class="stat-box">
             <div class="stat-val">${stats.ratedCount}</div>
-            <div class="stat-lbl">Rated</div>
+            <div class="stat-lbl">Seen</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">${stats.lovedCount}</div>
-            <div class="stat-lbl">Loved</div>
+            <div class="stat-val">${stats.myListCount}</div>
+            <div class="stat-lbl">My List</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">${stats.totalCatalog}</div>
-            <div class="stat-lbl">Vetted Titles</div>
+            <div class="stat-lbl">Catalog</div>
           </div>
         </div>
         <div class="settings-actions">
@@ -194,7 +256,7 @@ class SlateApp {
             <span>↑</span>
           </button>
           <button type="button" class="settings-row-btn is-danger" id="reset-taste-btn">
-            <span>Reset All Ratings</span>
+            <span>Reset All Ratings &amp; List</span>
             <span>↺</span>
           </button>
         </div>
@@ -227,19 +289,20 @@ class SlateApp {
           this.moviesView.resetFeed();
           this.tvView.resetFeed();
           this.renderActiveTab(true);
+          this.updateChrome();
         } catch {
           alert('Could not read that backup file.');
         }
       });
 
       sheet.querySelector('#reset-taste-btn').addEventListener('click', () => {
-        if (confirm('Reset all your ratings and restart your taste quiz?')) {
+        if (confirm('Reset all ratings and clear My List?')) {
           this.engine.resetAll();
           backdrop.classList.remove('is-open');
           this.moviesView.resetFeed();
           this.tvView.resetFeed();
           this.renderActiveTab(true);
-          this.updateHeaderUndoVisibility();
+          this.updateChrome();
         }
       });
 
@@ -252,6 +315,11 @@ class SlateApp {
   }
 
   switchTab(tab) {
+    this.quizView?.cancelPending();
+    this.moviesView?.cancelPendingSwap();
+    this.tvView?.cancelPendingSwap();
+    this.myListView?.cancelPending();
+
     this.activeTab = tab;
 
     this.els.tabButtons.forEach((btn) => {
@@ -261,14 +329,18 @@ class SlateApp {
     });
 
     const isQuiz = tab === 'quiz';
-    this.els.main.classList.toggle('is-quiz', isQuiz);
-    this.els.profileWrap.hidden = isQuiz;
+    const isRecs = tab === 'movies' || tab === 'tv';
+    const isMyList = tab === 'mylist';
 
-    const titles = { quiz: 'Slate', movies: 'Movies', tv: 'TV Shows' };
+    this.els.main.classList.toggle('is-quiz', isQuiz);
+    this.els.profileWrap.hidden = !isRecs;
+    this.els.myListFilterWrap.hidden = !isMyList;
+
+    const titles = { quiz: 'Slate', movies: 'Movies', tv: 'TV Shows', mylist: 'My List' };
     this.els.title.textContent = titles[tab] || 'Slate';
 
     this.renderActiveTab(false);
-    this.updateHeaderUndoVisibility();
+    this.updateChrome();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -293,14 +365,16 @@ class SlateApp {
       } else {
         this.tvView.syncAfterExternalChange();
       }
+    } else if (this.activeTab === 'mylist') {
+      this.myListView.setFilter(this.activeListFilter);
     }
   }
 
-  showUndoToast(item, rating, onUndo) {
+  showUndoToast(item, actionKeyOrLabel, onUndo) {
     clearTimeout(this.undoTimer);
     this.currentUndoFn = onUndo;
-    const label = RATING_META[rating]?.label || rating;
-    this.els.toastText.innerHTML = `${escapeHtml(item.title)} · <strong>${escapeHtml(label)}</strong>`;
+    const label = RATING_META[actionKeyOrLabel]?.label || actionKeyOrLabel;
+    this.els.toastText.innerHTML = `<span class="undo-toast-title">${escapeHtml(item.title)}</span><span class="undo-toast-sep">·</span><strong>${escapeHtml(label)}</strong>`;
     this.els.toast.classList.add('is-visible');
 
     this.undoTimer = setTimeout(() => {
@@ -314,10 +388,20 @@ class SlateApp {
     this.currentUndoFn = null;
   }
 
-  updateHeaderUndoVisibility() {
+  updateChrome() {
     if (!this.engine) return;
     const hasHist = this.engine.state.history.length > 0;
     this.els.undoBtnHeader.hidden = !(this.activeTab === 'quiz' && hasHist);
+
+    const listCount = this.engine.state.myList.length;
+    if (this.els.myListBadge) {
+      if (listCount > 0) {
+        this.els.myListBadge.textContent = listCount > 99 ? '99+' : String(listCount);
+        this.els.myListBadge.hidden = false;
+      } else {
+        this.els.myListBadge.hidden = true;
+      }
+    }
   }
 
   registerServiceWorker() {
