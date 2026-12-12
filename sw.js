@@ -1,4 +1,5 @@
-const CACHE_NAME = 'slate-shell-v6';
+const CACHE_NAME = 'slate-shell-v7';
+const USER_STATE_CACHE = 'slate-user-state-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +9,8 @@ const CORE_ASSETS = [
   './styles/components.css',
   './styles/sheet.css',
   './js/app.js',
+  './js/storage.js',
+  './js/catalogLoader.js',
   './js/engine.js',
   './js/platforms.js',
   './js/liveLookup.js',
@@ -28,7 +31,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== USER_STATE_CACHE)
+          .map((k) => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });

@@ -1,4 +1,5 @@
 import { RecommendationEngine, RATING_META } from './engine.js';
+import { loadExtendedCatalog } from './catalogLoader.js';
 import { QuizView } from './ui/quizView.js';
 import { RecsView } from './ui/recsView.js';
 import { MyListView } from './ui/myListView.js';
@@ -48,6 +49,20 @@ class SlateApp {
       const data = await res.json();
       const validItems = (data.items || []).filter((it) => it && it.poster);
       this.engine = new RecommendationEngine(validItems);
+      await this.engine.hydrateDurableState();
+
+      // Auto-merge if user opened a #sync=... link from Safari or another device
+      if (window.location.hash && window.location.hash.startsWith('#sync=')) {
+        const merged = this.engine.importSyncHash(window.location.hash);
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch {
+          // ignore
+        }
+        if (merged > 0) {
+          this._pendingSyncBanner = merged;
+        }
+      }
     } catch {
       this.els.main.innerHTML = `
         <section class="empty-state">
@@ -143,6 +158,23 @@ class SlateApp {
     this.switchTab('quiz');
     this.updateChrome();
     this.registerServiceWorker();
+
+    if (this._pendingSyncBanner) {
+      this.showInfoToast(`Synced ${this._pendingSyncBanner} saved selection${this._pendingSyncBanner === 1 ? '' : 's'}`);
+      this._pendingSyncBanner = 0;
+    }
+
+    // Load the full extended vetted catalog asynchronously so first frame stays instantaneous
+    loadExtendedCatalog().then((extraItems) => {
+      if (!extraItems.length || !this.engine) return;
+      const added = this.engine.mergeExtendedItems(extraItems);
+      if (added > 0) {
+        if (this.activeTab === 'mylist') {
+          this.myListView.render();
+        }
+        this.updateChrome();
+      }
+    });
   }
 
   bindNavigation() {
@@ -242,11 +274,15 @@ class SlateApp {
             <div class="stat-lbl">My List</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">${stats.totalCatalog}</div>
+            <div class="stat-val">${stats.totalCatalog.toLocaleString()}</div>
             <div class="stat-lbl">Catalog</div>
           </div>
         </div>
         <div class="settings-actions">
+          <button type="button" class="settings-row-btn" id="copy-sync-link-btn">
+            <span>Copy Sync Link (Safari ↔ Home Screen)</span>
+            <span>↗</span>
+          </button>
           <button type="button" class="settings-row-btn" id="export-backup-btn">
             <span>Export Taste Backup</span>
             <span>↓</span>
@@ -265,6 +301,18 @@ class SlateApp {
 
       sheet.querySelector('#close-settings-btn').addEventListener('click', () => {
         backdrop.classList.remove('is-open');
+      });
+
+      sheet.querySelector('#copy-sync-link-btn').addEventListener('click', async () => {
+        const base = window.location.origin + window.location.pathname;
+        const syncUrl = base + this.engine.exportSyncHash();
+        try {
+          await navigator.clipboard.writeText(syncUrl);
+          backdrop.classList.remove('is-open');
+          this.showInfoToast('Sync link copied — open in Safari or Home Screen');
+        } catch {
+          window.prompt('Copy this sync link and open it in Safari or your Home Screen app:', syncUrl);
+        }
       });
 
       sheet.querySelector('#export-backup-btn').addEventListener('click', () => {
@@ -374,12 +422,25 @@ class SlateApp {
     clearTimeout(this.undoTimer);
     this.currentUndoFn = onUndo;
     const label = RATING_META[actionKeyOrLabel]?.label || actionKeyOrLabel;
+    this.els.toastUndoBtn.hidden = false;
     this.els.toastText.innerHTML = `<span class="undo-toast-title">${escapeHtml(item.title)}</span><span class="undo-toast-sep">·</span><strong>${escapeHtml(label)}</strong>`;
     this.els.toast.classList.add('is-visible');
 
     this.undoTimer = setTimeout(() => {
       this.hideUndoToast();
     }, 6000);
+  }
+
+  showInfoToast(message) {
+    clearTimeout(this.undoTimer);
+    this.currentUndoFn = null;
+    this.els.toastUndoBtn.hidden = true;
+    this.els.toastText.innerHTML = `<span class="undo-toast-title">${escapeHtml(message)}</span>`;
+    this.els.toast.classList.add('is-visible');
+
+    this.undoTimer = setTimeout(() => {
+      this.hideUndoToast();
+    }, 4500);
   }
 
   hideUndoToast() {

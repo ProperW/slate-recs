@@ -11,7 +11,14 @@
  * - Full undo support restores exact weights, ratings, and card position.
  */
 
-const STORAGE_KEY = 'slate_taste_state_v1';
+import {
+  readLocalState,
+  persistStateEverywhere,
+  readAllDurableStates,
+  countUserSignals,
+  encodeSyncHash,
+  decodeSyncHash
+} from './storage.js';
 
 export const PROFILES = [
   { id: 'me', label: 'Just Me' },
@@ -127,47 +134,238 @@ function defaultState() {
   };
 }
 
+function normalizeState(parsed) {
+  if (!parsed || typeof parsed !== 'object') return defaultState();
+  const base = defaultState();
+  return {
+    ...base,
+    ...parsed,
+    version: 2,
+    updatedAt: parsed.updatedAt || 0,
+    ratings: parsed.ratings && typeof parsed.ratings === 'object' ? { ...parsed.ratings } : {},
+    notInterested: {
+      me: { ...(parsed.deferred?.me || {}), ...(parsed.notInterested?.me || {}) },
+      jess: { ...(parsed.deferred?.jess || {}), ...(parsed.notInterested?.jess || {}) },
+      parents: { ...(parsed.deferred?.parents || {}), ...(parsed.notInterested?.parents || {}) }
+    },
+    myList: Array.isArray(parsed.myList) ? parsed.myList.map((e) => ({ ...e })) : [],
+    learned: {
+      me: {
+        genres: { ...(parsed.learned?.me?.genres || {}) },
+        vibes: { ...(parsed.learned?.me?.vibes || {}) },
+        people: { ...(parsed.learned?.me?.people || {}) }
+      },
+      jess: {
+        genres: { ...(parsed.learned?.jess?.genres || {}) },
+        vibes: { ...(parsed.learned?.jess?.vibes || {}) },
+        people: { ...(parsed.learned?.jess?.people || {}) }
+      },
+      parents: {
+        genres: { ...(parsed.learned?.parents?.genres || {}) },
+        vibes: { ...(parsed.learned?.parents?.vibes || {}) },
+        people: { ...(parsed.learned?.parents?.people || {}) }
+      }
+    },
+    history: Array.isArray(parsed.history) ? parsed.history.slice(-25) : []
+  };
+}
+
 export class RecommendationEngine {
   constructor(catalogItems) {
-    this.items = catalogItems || [];
-    this.byId = new Map(this.items.map((item) => [item.id, item]));
+    this.items = [];
+    this.byId = new Map();
+    this.byImdb = new Map();
+    this._indexItems(catalogItems || []);
     this.state = this.loadState();
   }
 
-  loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return {
-        ...defaultState(),
-        ...parsed,
-        notInterested: {
-          me: {},
-          jess: {},
-          parents: {},
-          ...(parsed.deferred || {}),
-          ...(parsed.notInterested || {})
-        },
-        myList: Array.isArray(parsed.myList) ? parsed.myList : [],
-        learned: {
-          me: { ...createEmptyWeights(), ...(parsed.learned?.me || {}) },
-          jess: { ...createEmptyWeights(), ...(parsed.learned?.jess || {}) },
-          parents: { ...createEmptyWeights(), ...(parsed.learned?.parents || {}) }
-        },
-        history: Array.isArray(parsed.history) ? parsed.history.slice(-25) : []
-      };
-    } catch {
-      return defaultState();
+  _indexItems(list) {
+    for (const item of list) {
+      if (!item || !item.id || !item.poster) continue;
+      if (this.byId.has(item.id)) continue;
+      const imdb = item.ids?.imdb;
+      if (imdb && this.byImdb.has(imdb)) continue;
+      this.items.push(item);
+      this.byId.set(item.id, item);
+      if (imdb) this.byImdb.set(imdb, item);
     }
   }
 
-  saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-    } catch {
-      // ignore quota errors
+  /**
+   * Merges thousands of extended vetted titles loaded asynchronously after initial boot
+   * without touching any existing curated ID or user rating.
+   */
+  mergeExtendedItems(extraItems) {
+    const before = this.items.length;
+    this._indexItems(extraItems || []);
+    const added = this.items.length - before;
+    if (added > 0) {
+      this._reconcileByImdb();
+      if (this._syncedSinceBoot) {
+        this._needsWeightRebuild = true;
+      }
+      this._rebuildLearnedWeightsIfNeeded();
     }
+    return added;
+  }
+
+  /**
+   * If a saved rating or My List entry references an IMDb ID whose catalog ID moved,
+   * map it seamlessly so user selections are never orphaned.
+   */
+  _reconcileByImdb() {
+    let changed = false;
+    for (const [id, entry] of Object.entries(this.state.ratings)) {
+      if (!this.byId.has(id) && entry?.imdb && this.byImdb.has(entry.imdb)) {
+        const canonical = this.byImdb.get(entry.imdb);
+        if (!this.state.ratings[canonical.id]) {
+          this.state.ratings[canonical.id] = { ...entry };
+          changed = true;
+        }
+      }
+    }
+    for (const entry of this.state.myList) {
+      if (!this.byId.has(entry.id) && entry?.imdb && this.byImdb.has(entry.imdb)) {
+        entry.id = this.byImdb.get(entry.imdb).id;
+        changed = true;
+      }
+    }
+    if (changed) this.saveState();
+  }
+
+  _rebuildLearnedWeightsIfNeeded() {
+    if (!this._needsWeightRebuild) return;
+    this._needsWeightRebuild = false;
+    this.state.learned = {
+      me: createEmptyWeights(),
+      jess: createEmptyWeights(),
+      parents: createEmptyWeights()
+    };
+    for (const [id, entry] of Object.entries(this.state.ratings)) {
+      const item = this.byId.get(id);
+      if (!item) continue;
+      if (RATING_META[entry.rating]?.seen) {
+        this._applyWeightDelta(item, entry.rating, entry.context || 'quiz', 1);
+      }
+    }
+    for (const prof of ['me', 'jess', 'parents']) {
+      for (const id of Object.keys(this.state.notInterested[prof] || {})) {
+        const item = this.byId.get(id);
+        if (item) this._applyRawWeightDelta(item, RATING_META.not_interested.weight, prof);
+      }
+    }
+    for (const entry of this.state.myList) {
+      const item = this.byId.get(entry.id);
+      if (item) this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, entry.context || 'me');
+    }
+    this.saveState();
+  }
+
+  loadState() {
+    const local = readLocalState();
+    return normalizeState(local);
+  }
+
+  /**
+   * Hydrates from IndexedDB and protected CacheStorage backup so iOS localStorage sweeps
+   * or app updates can NEVER lose user selections. Merges safely if another store has more data.
+   */
+  async hydrateDurableState() {
+    const snapshots = await readAllDurableStates();
+    if (snapshots.length === 0) return false;
+
+    const currentScore = countUserSignals(this.state);
+    let best = this.state;
+    let bestScore = currentScore;
+    let bestTs = this.state.updatedAt || 0;
+
+    for (const raw of snapshots) {
+      const norm = normalizeState(raw);
+      const sc = countUserSignals(norm);
+      const ts = norm.updatedAt || 0;
+      if (sc > bestScore || (sc === bestScore && ts > bestTs)) {
+        best = norm;
+        bestScore = sc;
+        bestTs = ts;
+      }
+    }
+
+    if (best !== this.state && bestScore > 0) {
+      this.state = best;
+      this._reconcileByImdb();
+      persistStateEverywhere(this.state);
+      return true;
+    }
+
+    if (currentScore > 0) {
+      // Ensure IndexedDB & CacheStorage mirrors are immediately populated for existing users
+      persistStateEverywhere(this.state);
+    }
+    return false;
+  }
+
+  saveState() {
+    this.state.updatedAt = Date.now();
+    persistStateEverywhere(this.state);
+  }
+
+  exportSyncHash() {
+    return encodeSyncHash(this.state);
+  }
+
+  /**
+   * Merges a #sync=... payload into current state without losing existing selections.
+   * Returns number of merged signals.
+   */
+  importSyncHash(hashStr) {
+    const compact = decodeSyncHash(hashStr);
+    if (!compact) return 0;
+    let merged = 0;
+
+    for (const [id, tuple] of Object.entries(compact.r || {})) {
+      const [rating, ctx, imdb] = Array.isArray(tuple) ? tuple : [];
+      if (!RATING_META[rating]) continue;
+      const targetId = this.byId.has(id) ? id : imdb && this.byImdb.has(imdb) ? this.byImdb.get(imdb).id : id;
+      if (!this.state.ratings[targetId]) {
+        this.state.ratings[targetId] = {
+          rating,
+          context: ctx || 'quiz',
+          imdb: imdb || this.byId.get(targetId)?.ids?.imdb || '',
+          timestamp: Date.now()
+        };
+        merged++;
+      }
+    }
+
+    for (const prof of ['me', 'jess', 'parents']) {
+      for (const id of compact.ni?.[prof] || []) {
+        if (!this.state.notInterested[prof][id]) {
+          this.state.notInterested[prof][id] = Date.now();
+          merged++;
+        }
+      }
+    }
+
+    for (const tuple of compact.ml || []) {
+      const [id, ctx, imdb] = Array.isArray(tuple) ? tuple : [tuple, 'me', ''];
+      const targetId = this.byId.has(id) ? id : imdb && this.byImdb.has(imdb) ? this.byImdb.get(imdb).id : id;
+      if (!this.isInMyList(targetId) && !RATING_META[this.state.ratings[targetId]?.rating]?.seen) {
+        this.state.myList.push({
+          id: targetId,
+          addedAt: Date.now(),
+          context: ctx || 'me',
+          imdb: imdb || this.byId.get(targetId)?.ids?.imdb || ''
+        });
+        merged++;
+      }
+    }
+
+    if (merged > 0) {
+      this._syncedSinceBoot = true;
+      this._needsWeightRebuild = true;
+      this._rebuildLearnedWeightsIfNeeded();
+    }
+    return merged;
   }
 
   isInMyList(itemId) {
@@ -191,11 +389,21 @@ export class RecommendationEngine {
       timestamp: Date.now()
     };
 
-    this.state.myList.unshift({ id: itemId, addedAt: Date.now(), context });
+    this.state.myList.unshift({
+      id: itemId,
+      addedAt: Date.now(),
+      context,
+      imdb: item.ids?.imdb || ''
+    });
     this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, context);
 
     if (context === 'quiz' && !this.state.ratings[itemId]) {
-      this.state.ratings[itemId] = { rating: 'unseen', context: 'quiz', timestamp: Date.now() };
+      this.state.ratings[itemId] = {
+        rating: 'unseen',
+        context: 'quiz',
+        imdb: item.ids?.imdb || '',
+        timestamp: Date.now()
+      };
     }
 
     this.state.history.push(snapshot);
@@ -267,7 +475,12 @@ export class RecommendationEngine {
 
     if (rating === 'unseen') {
       // Quiz-only: haven't seen it, neutral signal, stays eligible for Recommendations
-      this.state.ratings[itemId] = { rating: 'unseen', context: 'quiz', timestamp: Date.now() };
+      this.state.ratings[itemId] = {
+        rating: 'unseen',
+        context: 'quiz',
+        imdb: item.ids?.imdb || '',
+        timestamp: Date.now()
+      };
     } else if (rating === 'not_interested') {
       // Haven't seen it, but not interested based on what's shown -> learn negative interest signal
       if (context === 'me' || context === 'jess' || context === 'parents') {
@@ -292,7 +505,12 @@ export class RecommendationEngine {
       if (snapshot.prevRating && RATING_META[snapshot.prevRating.rating]?.seen) {
         this._applyWeightDelta(item, snapshot.prevRating.rating, snapshot.prevRating.context, -1);
       }
-      this.state.ratings[itemId] = { rating, context: weightCtx, timestamp: Date.now() };
+      this.state.ratings[itemId] = {
+        rating,
+        context: weightCtx,
+        imdb: item.ids?.imdb || '',
+        timestamp: Date.now()
+      };
       this._applyWeightDelta(item, rating, weightCtx, 1);
 
       // Once watched & rated, automatically clear from My List backlog and replace provisional bookmark weight
@@ -501,11 +719,12 @@ export class RecommendationEngine {
       });
     }
 
-    // Greedy diversity-aware selection
+    // Sort descending once and run MMR diversity over top candidate window (fast even with 5,000+ titles!)
+    candidates.sort((a, b) => b.score - a.score);
     const selected = [];
     const genreCounts = {};
     let competitionCount = 0;
-    const pool = [...candidates];
+    const pool = candidates.slice(0, Math.max(120, count * 12));
 
     while (selected.length < count && pool.length > 0) {
       let bestIdx = 0;
@@ -574,18 +793,24 @@ export class RecommendationEngine {
     }
     const lastType = recentTypes[recentTypes.length - 1];
 
-    const scored = unrated.map((item) => {
+    // Keep top items fast without sorting 5,000 objects when only limit=3 are needed
+    const top = [];
+    for (let i = 0; i < unrated.length; i++) {
+      const item = unrated[i];
       let s = (item.quizPriority || 5) * 1.4;
-      // Alternate movie / TV slightly for lively variety
       if (lastType && item.type !== lastType) s += 1.3;
       if (item.genres?.[0] && recentGenres.has(item.genres[0])) s -= 1.5;
-      // Deterministic tiny tie-breaker from id so order feels organic without jittering on reload
       s += hashFrac(item.id) * 0.9;
-      return { item, s };
-    });
 
-    scored.sort((a, b) => b.s - a.s);
-    return scored.slice(0, limit).map((x) => x.item);
+      if (top.length < limit) {
+        top.push({ item, s });
+        top.sort((a, b) => b.s - a.s);
+      } else if (s > top[top.length - 1].s) {
+        top[top.length - 1] = { item, s };
+        top.sort((a, b) => b.s - a.s);
+      }
+    }
+    return top.map((x) => x.item);
   }
 
   getStats() {
@@ -605,18 +830,8 @@ export class RecommendationEngine {
     if (!parsed || typeof parsed !== 'object' || !parsed.ratings) {
       throw new Error('Invalid backup file');
     }
-    this.state = {
-      ...defaultState(),
-      ...parsed,
-      notInterested: {
-        me: {},
-        jess: {},
-        parents: {},
-        ...(parsed.deferred || {}),
-        ...(parsed.notInterested || {})
-      },
-      myList: Array.isArray(parsed.myList) ? parsed.myList : []
-    };
+    this.state = normalizeState(parsed);
+    this._reconcileByImdb();
     this.saveState();
   }
 
