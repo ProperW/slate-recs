@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js';
+import { createMediaCard } from './card.js?v=9';
 
 export class QuizView {
   constructor(container, { engine, onOpenDetail, onShowUndo, onStateChange }) {
@@ -8,6 +8,7 @@ export class QuizView {
     this.onShowUndo = onShowUndo;
     this.onStateChange = onStateChange;
     this.isAnimating = false;
+    this.currentItemId = null;
   }
 
   render() {
@@ -15,6 +16,7 @@ export class QuizView {
     const queue = this.engine.getQuizQueue(3);
 
     if (queue.length === 0) {
+      this.currentItemId = null;
       this.container.innerHTML = `
         <section class="empty-state">
           <h2>Taste Profile Dialed In</h2>
@@ -30,6 +32,7 @@ export class QuizView {
 
     const current = queue[0];
     const next = queue[1] || null;
+    this.currentItemId = current.id;
 
     // Preload next 2 posters so card transitions are instantaneous
     queue.slice(1).forEach((it) => {

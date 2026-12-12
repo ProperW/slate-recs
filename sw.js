@@ -1,42 +1,59 @@
-const CACHE_NAME = 'slate-shell-v8';
+const CACHE_NAME = 'slate-shell-v9';
 const USER_STATE_CACHE = 'slate-user-state-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles/tokens.css',
-  './styles/base.css',
-  './styles/components.css',
-  './styles/sheet.css',
-  './js/app.js',
-  './js/storage.js',
-  './js/catalogLoader.js',
-  './js/engine.js',
-  './js/platforms.js',
-  './js/liveLookup.js',
-  './js/ui/card.js',
-  './js/ui/quizView.js',
-  './js/ui/recsView.js',
-  './js/ui/myListView.js',
-  './js/ui/detailSheet.js',
-  './data/catalog.json'
+  './styles/tokens.css?v=9',
+  './styles/base.css?v=9',
+  './styles/components.css?v=9',
+  './styles/sheet.css?v=9',
+  './js/app.js?v=9',
+  './js/storage.js?v=9',
+  './js/catalogLoader.js?v=9',
+  './js/engine.js?v=9',
+  './js/platforms.js?v=9',
+  './js/liveLookup.js?v=9',
+  './js/ui/card.js?v=9',
+  './js/ui/quizView.js?v=9',
+  './js/ui/recsView.js?v=9',
+  './js/ui/myListView.js?v=9',
+  './js/ui/detailSheet.js?v=9',
+  './data/catalog.json?v=9'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          CORE_ASSETS.map(async (url) => {
+            try {
+              const res = await fetch(new Request(url, { cache: 'no-cache' }));
+              if (res && res.ok) await cache.put(url, res);
+            } catch {
+              // ignore individual offline fetch failures during install
+            }
+          })
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k !== CACHE_NAME && k !== USER_STATE_CACHE)
-          .map((k) => caches.delete(k))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== CACHE_NAME && k !== USER_STATE_CACHE)
+            .map((k) => caches.delete(k))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
@@ -50,18 +67,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for same-origin app shell & catalog so iOS PWA gets updates on first load
+  // Network-first with HTTP cache revalidation for same-origin app shell & catalog
+  // so GitHub Pages' 10-minute max-age never serves stale code or catalogs on iOS PWAs.
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         try {
-          const fresh = await fetch(request);
+          const fresh = await fetch(new Request(request, { cache: 'no-cache' }));
           if (fresh && fresh.status === 200) {
             cache.put(request, fresh.clone()).catch(() => {});
           }
           return fresh;
         } catch {
-          return cache.match(request);
+          return (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
         }
       })
     );

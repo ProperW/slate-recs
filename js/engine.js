@@ -18,7 +18,7 @@ import {
   countUserSignals,
   encodeSyncHash,
   decodeSyncHash
-} from './storage.js';
+} from './storage.js?v=9';
 
 export const PROFILES = [
   { id: 'me', label: 'Just Me' },
@@ -111,6 +111,46 @@ const SEED_FAVORITE_CREATORS = {
 };
 
 /**
+ * Legacy remake/duplicate IDs pruned during v8 deduplication so any prior rating or
+ * "Not interested" tap on those IDs still resolves to its exact title & franchise stem.
+ */
+const LEGACY_REMOVED_TITLES = {
+  'm-tt26743210': 'How to Train Your Dragon',
+  't-tt4093826': 'Twin Peaks',
+  't-tt0314979': 'Battlestar Galactica',
+  'm-tt1132620': 'The Girl with the Dragon Tattoo',
+  't-tt3673794': 'Kingdom',
+  't-tt0056751': 'Doctor Who',
+  't-tt0826760': 'The Killing',
+  't-tt5673782': 'Genius',
+  'm-tt0363547': 'Dawn of the Dead',
+  'm-tt0340855': 'Monster',
+  'm-tt0118528': '12 Angry Men',
+  'm-tt0055824': 'Cape Fear',
+  't-tt2406376': 'The Bridge',
+  't-tt4159076': 'Dark Matter',
+  't-tt15576504': 'The Night Manager',
+  'm-tt0123948': 'Cure',
+  'm-tt1289401': 'Ghostbusters',
+  't-tt26576161': 'The Terminal List: Dark Wolf',
+  'm-tt3581652': 'West Side Story',
+  'm-tt0110367': 'Little Women',
+  'm-tt5093026': 'Papillon',
+  'm-tt0775489': 'The Illusionist',
+  'm-tt1136617': 'The Killer',
+  'm-tt0178868': 'Ring',
+  'm-tt13609648': 'Sense and Sensibility',
+  'm-tt7068946': 'The Accountant 2',
+  'm-tt0242193': 'Bully',
+  'm-tt38693888': 'Youth',
+  'm-tt1800302': 'Gold',
+  'm-tt8544498': 'The Way Back',
+  'm-tt2261287': 'Ballerina',
+  'm-tt17009348': 'Dogman',
+  'm-tt26452616': 'Giant'
+};
+
+/**
  * Titles the user explicitly stated they have already watched in their initial taste brief.
  * Excluded from Quiz and Recommendations so they are never asked to re-rate them.
  */
@@ -181,6 +221,106 @@ const SEEDED_SEEN_TITLES = new Set([
   'tenzing'
 ]);
 
+const EXPLICIT_FRANCHISE_RULES = [
+  ['how to train your dragon', [/how to train your dragon/, /riders of berk/]],
+  ['avengers', [/\bavengers\b/]],
+  ['spider-man', [/spider-?man/]],
+  ['batman', [/\bbatman\b/, /\bdark knight\b/]],
+  ['harry potter', [/harry potter/, /fantastic beasts/]],
+  ['lord of the rings', [/lord of the rings/, /\bthe hobbit\b/]],
+  ['star wars', [/star wars/, /empire strikes back/, /return of the jedi/, /rogue one/]],
+  ['pirates of the caribbean', [/pirates of the caribbean/]],
+  ['mission: impossible', [/mission:\s*impossible/]],
+  ['john wick', [/john wick/]],
+  ['dune', [/\bdune\b/]],
+  ['terminator', [/\bterminator\b/]],
+  ['blade runner', [/blade runner/]],
+  ['mad max', [/mad max/, /\bfuriosa\b/]],
+  ['oceans', [/ocean's\s+(?:eleven|twelve|thirteen|8|11|12|13)/]],
+  ['toy story', [/toy story/]],
+  ['kung fu panda', [/kung fu panda/]],
+  ['shrek', [/\bshrek\b/, /puss in boots/]],
+  ['despicable me', [/despicable me/, /\bminions\b/]],
+  ['inside out', [/inside out/]],
+  ['paddington', [/paddington/]],
+  ['the matrix', [/\bthe matrix\b/]],
+  ['alien', [/^aliens?(?:\b|:)/]],
+  ['sicario', [/\bsicario\b/]],
+  ['the bourne', [/\bbourne\b/]],
+  ['captain america', [/captain america/]],
+  ['iron man', [/\biron man\b/]],
+  ['guardians of the galaxy', [/guardians of the galaxy/]],
+  ['ant-man', [/ant-man/]],
+  ['doctor strange', [/doctor strange/]],
+  ['the godfather', [/^the godfather\b/]],
+  ['back to the future', [/back to the future/]],
+  ['jurassic', [/jurassic park/, /jurassic world/]],
+  ['indiana jones', [/indiana jones/, /raiders of the lost ark/]],
+  ['star trek', [/star trek/]],
+  ['rocky', [/^rocky(?:\s+[iv0-9]+|$)/, /^creed\b/]],
+  ['die hard', [/die hard/]],
+  ['lethal weapon', [/lethal weapon/]],
+  ['fast & furious', [/fast & furious/, /fast and furious/, /fast five/, /furious 7/]],
+  ['planet of the apes', [/planet of the apes/]],
+  ['ghostbusters', [/ghostbusters/]],
+  ['kingsman', [/kingsman/]],
+  ['a quiet place', [/quiet place/]],
+  ['the conjuring', [/conjuring/]],
+  ['sherlock holmes', [/sherlock holmes/]],
+  ['wicked', [/^wicked(?::\s*for good|$)/]],
+  ['the raid', [/^the raid\b/]],
+  ['frozen', [/^frozen(?:\s+[2iv]+|$)/]],
+  ['the incredibles', [/incredibles/]],
+  ['finding nemo', [/finding nemo/, /finding dory/]],
+  ['cars', [/^cars(?:\s+[23])?$/]],
+  ['physical: 100', [/physical:?\s*(?:100|asia)/]],
+  ['the devil\'s plan', [/devil's plan/]],
+  ['breaking bad', [/breaking bad/, /el camino/]],
+  ['twister', [/^the twister\b/, /^twisters?$/]],
+  ['apollo 13', [/apollo 13/]],
+  ['planet earth', [/planet earth/, /blue planet/]],
+  ['avatar-tla', [/avatar:\s*(?:the last airbender|seven havens)/, /legend of korra/]],
+  ['avatar-film', [/^avatar(?::\s*(?:the way of water|fire)|$)/]],
+  ['x-men', [/\bx-men\b/, /^logan$/, /\bdeadpool\b/]],
+  ['knives out', [/knives out/, /glass onion/, /wake up dead man/]],
+  ['the hunger games', [/hunger games/]],
+  ['scream', [/^scream(?:\s+[2-9iv]+)?$/]],
+  ['jaws', [/^jaws(?:\s+[2-9])?$/]],
+  ['superman', [/^(?:my adventures with\s+)?superman\b/]],
+  ['downton abbey', [/downton abbey/]],
+  ['power book', [/power book/]],
+  ['stargate', [/\bstargate\b/]],
+  ['bosch', [/\bbosch\b/]],
+  ['leverage', [/\bleverage\b/]],
+  ['dexter', [/^dexter\b/]],
+  ['predator', [/^predator\b/]],
+  ['equalizer', [/equalizer/]],
+  ['the witch', [/^the witch\b/]],
+  ['clerks', [/^clerks\b/]],
+  ['pusher', [/^pusher\b/]],
+  ['fullmetal alchemist', [/fullmetal alchemist/]],
+  ['regular show', [/regular show/]],
+  ['james bond', [/casino royale/, /skyfall/, /goldfinger/, /goldeneye/, /no time to die/, /quantum of solace/, /spectre/, /from russia with love/, /dr\.\s*no/]],
+  ['dragon tattoo', [/girl with the dragon tattoo/, /girl who played with fire/, /girl who kicked the hornet/]],
+  ['before trilogy', [/before sunrise/, /before sunset/, /before midnight/]],
+  ['three colours', [/three colours:/]],
+  ['dollars trilogy', [/fistful of dollars/, /for a few dollars more/, /good, the bad and the ugly/]]
+];
+
+export function normalizeTitle(title) {
+  return (title || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/[’']/g, "'")
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/^(?:the|a|an)\s+/, '')
+    .trim();
+}
+
+const SEEDED_SEEN_NORMALIZED = new Set([...SEEDED_SEEN_TITLES].map(normalizeTitle));
+
 function getEraBucket(year) {
   if (!year) return '2000s';
   if (year >= 2018) return 'modern';
@@ -201,22 +341,28 @@ function getGenrePairs(genres) {
 }
 
 /**
- * Extracts a safe multi-word / long franchise stem (e.g. "how to train your dragon",
- * "toy story", "john wick") so dismissing/disliking one entry suppresses its sequels & remakes,
- * while loving one boosts unseen sequels. Single short words ("dark", "drive", "king") return "".
+ * Extracts a safe franchise stem (e.g. "how to train your dragon", "avengers",
+ * "blade runner", "john wick") so dismissing/disliking one entry suppresses its sequels,
+ * remakes, and spin-offs everywhere, and Quiz never asks twice about the same franchise.
  */
-function getFranchiseStem(title) {
+export function getFranchiseStem(title) {
   const clean = (title || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/\s*\([^)]*\)/g, '')
     .replace(/[’']/g, "'")
     .trim();
-  for (const prefix of ['harry potter', 'lord of the rings', 'pirates of the caribbean', 'mission: impossible', 'how to train your dragon', 'star wars']) {
-    if (clean.includes(prefix)) return prefix;
+
+  if (!clean) return '';
+
+  for (const [stem, regexes] of EXPLICIT_FRANCHISE_RULES) {
+    if (regexes.some((re) => re.test(clean))) return stem;
   }
+
   const base = clean
     .split(/[:–—]| - /)[0]
-    .replace(/\s+(?:part\s+)?(?:[2-9]|ii|iii|iv|v|vi)$/i, '')
+    .replace(/\s+(?:part\s+)?(?:[2-9]|10|ii|iii|iv|v|vi|vii|viii|ix|2049)$/i, '')
     .replace(/^(?:the|a|an)\s+/, '')
     .trim();
   return base.includes(' ') || base.length >= 8 ? base : '';
@@ -228,13 +374,18 @@ function createEmptyWeights() {
 
 function defaultState() {
   return {
-    version: 3,
+    version: 4,
     updatedAt: 0,
-    // id -> { rating: 'love'|'good'|'meh'|'hate'|'unseen', context, imdb, timestamp }
+    resetAt: 0,
+    // id -> { rating: 'love'|'good'|'meh'|'hate'|'unseen', context, imdb, title, year, type, timestamp }
     ratings: {},
     // Dismissed unwatched titles ("Not interested"): synced globally across profiles
     notInterested: { me: {}, jess: {}, parents: {} },
-    // Running backlog ("My List"): array of { id, addedAt, context, imdb }
+    // id -> { title, imdb, year, type, timestamp } so dismissed titles resolve even before extended catalog loads
+    notInterestedMeta: {},
+    // id -> timestamp of explicit deletion/un-rate so union-merge doesn't resurrect removed entries
+    tombstones: {},
+    // Running backlog ("My List"): array of { id, addedAt, context, imdb, title }
     myList: [],
     // Learned preference deltas per profile across 5 dimensions
     learned: {
@@ -253,14 +404,21 @@ function normalizeState(parsed) {
 
   // Promote any prior per-profile notInterested/deferred dismissals across all profiles
   // so dismissing a title on one profile never lets it reappear on another profile!
-  const mergedNi = {
-    ...(parsed.deferred?.me || {}),
-    ...(parsed.deferred?.jess || {}),
-    ...(parsed.deferred?.parents || {}),
-    ...(parsed.notInterested?.me || {}),
-    ...(parsed.notInterested?.jess || {}),
-    ...(parsed.notInterested?.parents || {})
-  };
+  const mergedNi = {};
+  for (const bucket of [
+    parsed.deferred?.me,
+    parsed.deferred?.jess,
+    parsed.deferred?.parents,
+    parsed.notInterested?.me,
+    parsed.notInterested?.jess,
+    parsed.notInterested?.parents
+  ]) {
+    if (!bucket || typeof bucket !== 'object') continue;
+    for (const [id, ts] of Object.entries(bucket)) {
+      const n = Number(ts) || 1;
+      if (!mergedNi[id] || n > mergedNi[id]) mergedNi[id] = n;
+    }
+  }
 
   const normBucket = (src) => ({
     genres: { ...(src?.genres || {}) },
@@ -273,14 +431,21 @@ function normalizeState(parsed) {
   return {
     ...base,
     ...parsed,
-    version: 3,
+    version: 4,
     updatedAt: parsed.updatedAt || 0,
+    resetAt: parsed.resetAt || 0,
     ratings: parsed.ratings && typeof parsed.ratings === 'object' ? { ...parsed.ratings } : {},
     notInterested: {
       me: { ...mergedNi },
       jess: { ...mergedNi },
       parents: { ...mergedNi }
     },
+    notInterestedMeta:
+      parsed.notInterestedMeta && typeof parsed.notInterestedMeta === 'object'
+        ? { ...parsed.notInterestedMeta }
+        : {},
+    tombstones:
+      parsed.tombstones && typeof parsed.tombstones === 'object' ? { ...parsed.tombstones } : {},
     myList: Array.isArray(parsed.myList) ? parsed.myList.map((e) => ({ ...e })) : [],
     learned: {
       me: normBucket(parsed.learned?.me),
@@ -297,8 +462,11 @@ export class RecommendationEngine {
     this.byId = new Map();
     this.byImdb = new Map();
     this.tasteEpoch = 0;
+    this._extendedLoaded = false;
+    this._needsWeightRebuild = false;
     this._indexItems(catalogItems || []);
     this.state = this.loadState();
+    this._backfillMetadata();
   }
 
   _indexItems(list) {
@@ -314,21 +482,102 @@ export class RecommendationEngine {
   }
 
   /**
+   * Backfills title/imdb metadata onto legacy ratings & notInterested entries so every saved
+   * selection has full title + franchise awareness immediately on future boots.
+   */
+  _backfillMetadata() {
+    let changed = false;
+    for (const [id, entry] of Object.entries(this.state.ratings)) {
+      if (!entry) continue;
+      const item = this.byId.get(id) || (entry.imdb ? this.byImdb.get(entry.imdb) : null);
+      if (item) {
+        if (!entry.title) { entry.title = item.title; changed = true; }
+        if (!entry.imdb && item.ids?.imdb) { entry.imdb = item.ids.imdb; changed = true; }
+        if (!entry.year && item.year) { entry.year = item.year; changed = true; }
+        if (!entry.type && item.type) { entry.type = item.type; changed = true; }
+      } else if (!entry.title && LEGACY_REMOVED_TITLES[id]) {
+        entry.title = LEGACY_REMOVED_TITLES[id];
+        changed = true;
+      }
+    }
+
+    const niMap = this.state.notInterested?.me || {};
+    for (const [id, ts] of Object.entries(niMap)) {
+      const existing = this.state.notInterestedMeta[id];
+      const item = this.byId.get(id) || (existing?.imdb ? this.byImdb.get(existing.imdb) : null);
+      if (item && (!existing || !existing.title || !existing.imdb)) {
+        this.state.notInterestedMeta[id] = {
+          title: item.title,
+          imdb: item.ids?.imdb || existing?.imdb || '',
+          year: item.year || '',
+          type: item.type || 'movie',
+          timestamp: Number(ts) || existing?.timestamp || Date.now()
+        };
+        changed = true;
+      } else if (!existing?.title && LEGACY_REMOVED_TITLES[id]) {
+        this.state.notInterestedMeta[id] = {
+          title: LEGACY_REMOVED_TITLES[id],
+          imdb: existing?.imdb || '',
+          year: existing?.year || '',
+          type: existing?.type || (id.startsWith('t-') ? 'tv' : 'movie'),
+          timestamp: Number(ts) || Date.now()
+        };
+        changed = true;
+      }
+    }
+
+    for (const entry of this.state.myList) {
+      if (!entry?.id) continue;
+      const item = this.byId.get(entry.id) || (entry.imdb ? this.byImdb.get(entry.imdb) : null);
+      if (item) {
+        if (!entry.title) { entry.title = item.title; changed = true; }
+        if (!entry.imdb && item.ids?.imdb) { entry.imdb = item.ids.imdb; changed = true; }
+      }
+    }
+
+    return changed;
+  }
+
+  /**
    * Merges thousands of extended vetted titles loaded asynchronously after initial boot
-   * without touching any existing curated ID or user rating.
+   * without touching any existing curated ID or user rating. Rebuilds learned weights across
+   * the full 3,500+ catalog if a rebuild was deferred during boot.
    */
   mergeExtendedItems(extraItems) {
     const before = this.items.length;
     this._indexItems(extraItems || []);
     const added = this.items.length - before;
-    if (added > 0) {
-      this._reconcileByImdb();
-      if (this._syncedSinceBoot) {
+    this._extendedLoaded = true;
+
+    const metaChanged = this._backfillMetadata();
+    this._reconcileByImdb();
+
+    if (this._syncedSinceBoot || this._needsWeightRebuild || countUserSignals(this.state) > 0) {
+      // Rebuild learned weights cleanly once the full catalog is present if any extended item
+      // could have been missed during earlier weight calculations.
+      if (this._syncedSinceBoot || this._needsWeightRebuild || this._hasUnindexedExtendedWeights()) {
         this._needsWeightRebuild = true;
+        this._rebuildLearnedWeightsIfNeeded();
+      } else if (metaChanged) {
+        this.saveState();
       }
-      this._rebuildLearnedWeightsIfNeeded();
+    } else if (metaChanged) {
+      this.saveState();
     }
     return added;
+  }
+
+  markExtendedLoadFinished() {
+    this._extendedLoaded = true;
+    if (this._needsWeightRebuild) {
+      this._rebuildLearnedWeightsIfNeeded();
+    }
+  }
+
+  _hasUnindexedExtendedWeights() {
+    // One-time v4 upgrade flag: rebuild learned weights cleanly across full 3,532 catalog
+    // so any ratings whose extended weights were wiped in v8 are immediately restored!
+    return !this.state.weightsBuiltWithFullCatalog && countUserSignals(this.state) > 0;
   }
 
   /**
@@ -341,14 +590,16 @@ export class RecommendationEngine {
       if (!this.byId.has(id) && entry?.imdb && this.byImdb.has(entry.imdb)) {
         const canonical = this.byImdb.get(entry.imdb);
         if (!this.state.ratings[canonical.id]) {
-          this.state.ratings[canonical.id] = { ...entry };
+          this.state.ratings[canonical.id] = { ...entry, title: canonical.title };
           changed = true;
         }
       }
     }
     for (const entry of this.state.myList) {
       if (!this.byId.has(entry.id) && entry?.imdb && this.byImdb.has(entry.imdb)) {
-        entry.id = this.byImdb.get(entry.imdb).id;
+        const canonical = this.byImdb.get(entry.imdb);
+        entry.id = canonical.id;
+        entry.title = canonical.title;
         changed = true;
       }
     }
@@ -357,6 +608,9 @@ export class RecommendationEngine {
 
   _rebuildLearnedWeightsIfNeeded() {
     if (!this._needsWeightRebuild) return;
+    // Never wipe/rebuild learned weights while extended catalog is still loading!
+    if (!this._extendedLoaded) return;
+
     this._needsWeightRebuild = false;
     this.state.learned = {
       me: createEmptyWeights(),
@@ -364,7 +618,7 @@ export class RecommendationEngine {
       parents: createEmptyWeights()
     };
     for (const [id, entry] of Object.entries(this.state.ratings)) {
-      const item = this.byId.get(id);
+      const item = this.byId.get(id) || (entry?.imdb ? this.byImdb.get(entry.imdb) : null);
       if (!item) continue;
       if (RATING_META[entry.rating]?.seen) {
         this._applyWeightDelta(item, entry.rating, entry.context || 'quiz', 1);
@@ -373,13 +627,15 @@ export class RecommendationEngine {
     // Apply not_interested signal once per dismissed item
     const dismissedIds = Object.keys(this.state.notInterested.me || {});
     for (const id of dismissedIds) {
-      const item = this.byId.get(id);
+      const meta = this.state.notInterestedMeta?.[id];
+      const item = this.byId.get(id) || (meta?.imdb ? this.byImdb.get(meta.imdb) : null);
       if (item) this._applyRawWeightDelta(item, RATING_META.not_interested.weight, 'quiz');
     }
     for (const entry of this.state.myList) {
-      const item = this.byId.get(entry.id);
+      const item = this.byId.get(entry.id) || (entry?.imdb ? this.byImdb.get(entry.imdb) : null);
       if (item) this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, entry.context || 'me');
     }
+    this.state.weightsBuiltWithFullCatalog = true;
     this.tasteEpoch++;
     this.saveState();
   }
@@ -392,38 +648,63 @@ export class RecommendationEngine {
   /**
    * Union-merges across localStorage, IndexedDB, and protected CacheStorage so no rating,
    * My List entry, or Not Interested choice from any store can ever be lost across updates.
+   * Respects explicit tombstones/resetAt so un-rated or reset items aren't resurrected.
    */
   async hydrateDurableState() {
     const snapshots = await readAllDurableStates();
     if (snapshots.length === 0) return false;
 
     const allStates = [this.state, ...snapshots.map((s) => normalizeState(s))];
-    const beforeCount = countUserSignals(this.state);
+    const latestResetAt = Math.max(...allStates.map((s) => s.resetAt || 0));
 
-    // Union-merge ratings (newest timestamp per item wins; seen beats unseen)
+    // Merge tombstones (newest deletion timestamp per item wins)
+    const mergedTombstones = {};
+    for (const st of allStates) {
+      for (const [id, ts] of Object.entries(st.tombstones || {})) {
+        const n = Number(ts) || 0;
+        if (n > (mergedTombstones[id] || 0)) mergedTombstones[id] = n;
+      }
+    }
+
+    // Union-merge ratings (newest timestamp per item wins; seen beats unseen; respects resetAt & tombstones)
     const mergedRatings = {};
     for (const st of allStates) {
       for (const [id, entry] of Object.entries(st.ratings || {})) {
         if (!entry?.rating) continue;
+        const ts = Number(entry.timestamp) || 0;
+        if (latestResetAt && ts < latestResetAt) continue;
+        const rTomb = mergedTombstones[`r:${id}`] || 0;
+        if (rTomb && ts < rTomb) continue;
+
         const prev = mergedRatings[id];
         if (!prev) {
           mergedRatings[id] = { ...entry };
         } else {
           const prevSeen = Boolean(RATING_META[prev.rating]?.seen);
           const curSeen = Boolean(RATING_META[entry.rating]?.seen);
-          if ((curSeen && !prevSeen) || ((curSeen === prevSeen) && (entry.timestamp || 0) > (prev.timestamp || 0))) {
+          if ((curSeen && !prevSeen) || (curSeen === prevSeen && ts > (Number(prev.timestamp) || 0))) {
             mergedRatings[id] = { ...entry };
           }
         }
       }
     }
 
-    // Union-merge global notInterested
+    // Union-merge global notInterested + metadata
     const mergedNi = {};
+    const mergedNiMeta = {};
     for (const st of allStates) {
       for (const prof of ['me', 'jess', 'parents']) {
-        for (const [id, ts] of Object.entries(st.notInterested?.[prof] || {})) {
+        for (const [id, rawTs] of Object.entries(st.notInterested?.[prof] || {})) {
+          const ts = Number(rawTs) || 1;
+          if (latestResetAt && ts < latestResetAt) continue;
+          const niTomb = mergedTombstones[`ni:${id}`] || 0;
+          if (niTomb && ts < niTomb) continue;
           if (!mergedNi[id] || ts > mergedNi[id]) mergedNi[id] = ts;
+        }
+      }
+      for (const [id, meta] of Object.entries(st.notInterestedMeta || {})) {
+        if (mergedNi[id] && meta && (!mergedNiMeta[id] || (meta.title && !mergedNiMeta[id].title))) {
+          mergedNiMeta[id] = { ...meta };
         }
       }
     }
@@ -433,45 +714,83 @@ export class RecommendationEngine {
     for (const st of allStates) {
       for (const entry of st.myList || []) {
         if (!entry?.id) continue;
+        const ts = Number(entry.addedAt) || 0;
+        if (latestResetAt && ts < latestResetAt) continue;
+        const mlTomb = mergedTombstones[`ml:${entry.id}`] || 0;
+        if (mlTomb && ts < mlTomb) continue;
         if (RATING_META[mergedRatings[entry.id]?.rating]?.seen) continue;
         if (mergedNi[entry.id]) continue;
         const prev = mlMap.get(entry.id);
-        if (!prev || (entry.addedAt || 0) > (prev.addedAt || 0)) {
+        if (!prev || ts > (Number(prev.addedAt) || 0)) {
           mlMap.set(entry.id, { ...entry });
         }
       }
     }
     const mergedMyList = [...mlMap.values()].sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
 
-    // Pick freshest state metadata & check if union recovered extra selections
+    // Detect if ANY rating, dismissal, or list entry changed compared to current state
+    const stateChanged = this._didSelectionStateChange(mergedRatings, mergedNi, mergedMyList);
     const latestTs = Math.max(...allStates.map((s) => s.updatedAt || 0));
-    const candidate = {
-      ...this.state,
-      version: 3,
-      updatedAt: latestTs,
-      ratings: mergedRatings,
-      notInterested: { me: { ...mergedNi }, jess: { ...mergedNi }, parents: { ...mergedNi } },
-      myList: mergedMyList
-    };
 
-    const afterCount = countUserSignals(candidate);
-    if (afterCount > beforeCount) {
-      this.state = candidate;
-      this._needsWeightRebuild = true;
+    if (stateChanged) {
+      this.state = {
+        ...this.state,
+        version: 4,
+        updatedAt: latestTs,
+        resetAt: latestResetAt,
+        ratings: mergedRatings,
+        notInterested: { me: { ...mergedNi }, jess: { ...mergedNi }, parents: { ...mergedNi } },
+        notInterestedMeta: mergedNiMeta,
+        tombstones: mergedTombstones,
+        myList: mergedMyList,
+        weightsBuiltWithFullCatalog: false
+      };
+      this._backfillMetadata();
       this._reconcileByImdb();
+      this._needsWeightRebuild = true;
       this._rebuildLearnedWeightsIfNeeded();
+      persistStateEverywhere(this.state);
       return true;
     }
 
-    // Also upgrade v1/v2 learned weights to include new genrePairs & eras on first v3 boot
-    if (afterCount > 0 && (!this.state.learned?.me?.genrePairs || Object.keys(this.state.learned.me.genrePairs).length === 0)) {
+    // Schedule clean weight rebuild once extended catalog finishes loading if needed
+    const hasSignals = countUserSignals(this.state) > 0;
+    if (
+      hasSignals &&
+      (!this.state.weightsBuiltWithFullCatalog ||
+        !this.state.learned?.me?.genrePairs ||
+        Object.keys(this.state.learned.me.genrePairs).length === 0)
+    ) {
       this._needsWeightRebuild = true;
       this._rebuildLearnedWeightsIfNeeded();
-      return false;
     }
 
-    if (afterCount > 0) {
+    if (hasSignals) {
+      this._backfillMetadata();
       persistStateEverywhere(this.state);
+    }
+    return false;
+  }
+
+  _didSelectionStateChange(mergedRatings, mergedNi, mergedMyList) {
+    const curR = this.state.ratings || {};
+    const rKeys = Object.keys(mergedRatings);
+    if (rKeys.length !== Object.keys(curR).length) return true;
+    for (const id of rKeys) {
+      const a = curR[id];
+      const b = mergedRatings[id];
+      if (!a || a.rating !== b.rating || (a.timestamp || 0) !== (b.timestamp || 0)) return true;
+    }
+    const curNi = this.state.notInterested?.me || {};
+    const niKeys = Object.keys(mergedNi);
+    if (niKeys.length !== Object.keys(curNi).length) return true;
+    for (const id of niKeys) {
+      if (!curNi[id]) return true;
+    }
+    const curMl = this.state.myList || [];
+    if (mergedMyList.length !== curMl.length) return true;
+    for (let i = 0; i < mergedMyList.length; i++) {
+      if (mergedMyList[i].id !== curMl[i]?.id) return true;
     }
     return false;
   }
@@ -498,36 +817,59 @@ export class RecommendationEngine {
       const [rating, ctx, imdb] = Array.isArray(tuple) ? tuple : [];
       if (!RATING_META[rating]) continue;
       const targetId = this.byId.has(id) ? id : imdb && this.byImdb.has(imdb) ? this.byImdb.get(imdb).id : id;
+      const item = this.byId.get(targetId);
       if (!this.state.ratings[targetId]) {
         this.state.ratings[targetId] = {
           rating,
           context: ctx || 'quiz',
-          imdb: imdb || this.byId.get(targetId)?.ids?.imdb || '',
+          imdb: imdb || item?.ids?.imdb || '',
+          title: item?.title || LEGACY_REMOVED_TITLES[targetId] || '',
+          year: item?.year || '',
+          type: item?.type || '',
           timestamp: Date.now()
         };
+        delete this.state.tombstones[`r:${targetId}`];
         merged++;
       }
     }
 
-    for (const prof of ['me', 'jess', 'parents']) {
-      for (const id of compact.ni?.[prof] || []) {
-        if (!this.state.notInterested[prof][id]) {
-          this.state.notInterested[prof][id] = Date.now();
-          merged++;
-        }
+    const importedNi = new Set([
+      ...(compact.ni?.me || []),
+      ...(compact.ni?.jess || []),
+      ...(compact.ni?.parents || [])
+    ]);
+    for (const id of importedNi) {
+      if (!this.state.notInterested.me[id]) {
+        const now = Date.now();
+        this.state.notInterested.me[id] = now;
+        this.state.notInterested.jess[id] = now;
+        this.state.notInterested.parents[id] = now;
+        const item = this.byId.get(id);
+        this.state.notInterestedMeta[id] = {
+          title: item?.title || LEGACY_REMOVED_TITLES[id] || '',
+          imdb: item?.ids?.imdb || '',
+          year: item?.year || '',
+          type: item?.type || (id.startsWith('t-') ? 'tv' : 'movie'),
+          timestamp: now
+        };
+        delete this.state.tombstones[`ni:${id}`];
+        merged++;
       }
     }
 
     for (const tuple of compact.ml || []) {
       const [id, ctx, imdb] = Array.isArray(tuple) ? tuple : [tuple, 'me', ''];
       const targetId = this.byId.has(id) ? id : imdb && this.byImdb.has(imdb) ? this.byImdb.get(imdb).id : id;
+      const item = this.byId.get(targetId);
       if (!this.isInMyList(targetId) && !RATING_META[this.state.ratings[targetId]?.rating]?.seen) {
         this.state.myList.push({
           id: targetId,
           addedAt: Date.now(),
           context: ctx || 'me',
-          imdb: imdb || this.byId.get(targetId)?.ids?.imdb || ''
+          imdb: imdb || item?.ids?.imdb || '',
+          title: item?.title || ''
         });
+        delete this.state.tombstones[`ml:${targetId}`];
         merged++;
       }
     }
@@ -535,7 +877,9 @@ export class RecommendationEngine {
     if (merged > 0) {
       this._syncedSinceBoot = true;
       this._needsWeightRebuild = true;
+      this._backfillMetadata();
       this._rebuildLearnedWeightsIfNeeded();
+      this.saveState();
     }
     return merged;
   }
@@ -553,28 +897,35 @@ export class RecommendationEngine {
     const item = this.byId.get(itemId);
     if (!item || this.isInMyList(itemId)) return null;
 
+    const now = Date.now();
     const snapshot = {
       action: 'mylist_add',
       itemId,
       context,
       prevRating: this.state.ratings[itemId] ? { ...this.state.ratings[itemId] } : null,
-      timestamp: Date.now()
+      timestamp: now
     };
 
+    delete this.state.tombstones[`ml:${itemId}`];
     this.state.myList.unshift({
       id: itemId,
-      addedAt: Date.now(),
+      addedAt: now,
       context,
-      imdb: item.ids?.imdb || ''
+      imdb: item.ids?.imdb || '',
+      title: item.title || ''
     });
     this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, context);
 
     if (context === 'quiz' && !this.state.ratings[itemId]) {
+      delete this.state.tombstones[`r:${itemId}`];
       this.state.ratings[itemId] = {
         rating: 'unseen',
         context: 'quiz',
         imdb: item.ids?.imdb || '',
-        timestamp: Date.now()
+        title: item.title || '',
+        year: item.year || '',
+        type: item.type || '',
+        timestamp: now
       };
     }
 
@@ -601,6 +952,7 @@ export class RecommendationEngine {
     };
 
     this.state.myList.splice(idx, 1);
+    this.state.tombstones[`ml:${itemId}`] = Date.now();
     this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, removed.context || 'me');
 
     this.state.history.push(snapshot);
@@ -612,7 +964,7 @@ export class RecommendationEngine {
 
   getMyList(filterType = 'all') {
     return this.state.myList
-      .map((entry) => this.byId.get(entry.id))
+      .map((entry) => this.byId.get(entry.id) || (entry.imdb ? this.byImdb.get(entry.imdb) : null))
       .filter((item) => item && (filterType === 'all' || item.type === filterType));
   }
 
@@ -626,10 +978,31 @@ export class RecommendationEngine {
       const item = this.byId.get(id) || (entry.imdb ? this.byImdb.get(entry.imdb) : null);
       if (!item) continue;
       out.push({
+        id,
         item,
         rating: entry.rating,
         label: RATING_META[entry.rating].label,
         timestamp: entry.timestamp || 0
+      });
+    }
+    out.sort((a, b) => b.timestamp - a.timestamp);
+    return out;
+  }
+
+  /**
+   * Returns all globally dismissed ("Not interested") titles ordered most recent first.
+   */
+  getNotInterestedHistory() {
+    const out = [];
+    const niMap = this.state.notInterested?.me || {};
+    for (const [id, ts] of Object.entries(niMap)) {
+      const meta = this.state.notInterestedMeta?.[id];
+      const item = this.byId.get(id) || (meta?.imdb ? this.byImdb.get(meta.imdb) : null);
+      if (!item) continue;
+      out.push({
+        id,
+        item,
+        timestamp: Number(ts) || meta?.timestamp || 0
       });
     }
     out.sort((a, b) => b.timestamp - a.timestamp);
@@ -642,11 +1015,32 @@ export class RecommendationEngine {
   removeRating(itemId) {
     const entry = this.state.ratings[itemId];
     if (!entry) return false;
-    const item = this.byId.get(itemId);
+    const item = this.byId.get(itemId) || (entry.imdb ? this.byImdb.get(entry.imdb) : null);
     if (item && RATING_META[entry.rating]?.seen) {
       this._applyWeightDelta(item, entry.rating, entry.context || 'quiz', -1);
     }
     delete this.state.ratings[itemId];
+    this.state.tombstones[`r:${itemId}`] = Date.now();
+    this.tasteEpoch++;
+    this.saveState();
+    return true;
+  }
+
+  /**
+   * Restores a single dismissed ("Not interested") title so it becomes eligible again.
+   */
+  removeNotInterested(itemId) {
+    if (!this.state.notInterested?.me?.[itemId]) return false;
+    const meta = this.state.notInterestedMeta?.[itemId];
+    const item = this.byId.get(itemId) || (meta?.imdb ? this.byImdb.get(meta.imdb) : null);
+    if (item) {
+      this._applyRawWeightDelta(item, -RATING_META.not_interested.weight, 'quiz');
+    }
+    delete this.state.notInterested.me[itemId];
+    delete this.state.notInterested.jess[itemId];
+    delete this.state.notInterested.parents[itemId];
+    delete this.state.notInterestedMeta[itemId];
+    this.state.tombstones[`ni:${itemId}`] = Date.now();
     this.tasteEpoch++;
     this.saveState();
     return true;
@@ -663,6 +1057,7 @@ export class RecommendationEngine {
 
     const myListIdx = this.state.myList.findIndex((e) => e.id === itemId);
     const myListEntry = myListIdx !== -1 ? { ...this.state.myList[myListIdx] } : null;
+    const now = Date.now();
 
     const snapshot = {
       action: 'rate',
@@ -675,31 +1070,46 @@ export class RecommendationEngine {
         jess: this.state.notInterested.jess?.[itemId] ?? null,
         parents: this.state.notInterested.parents?.[itemId] ?? null
       },
+      prevNotInterestedMeta: this.state.notInterestedMeta?.[itemId]
+        ? { ...this.state.notInterestedMeta[itemId] }
+        : null,
       prevMyListIdx: myListIdx,
       prevMyListEntry: myListEntry,
-      timestamp: Date.now()
+      timestamp: now
     };
 
     if (rating === 'unseen') {
-      // Quiz-only: haven't seen it, neutral signal, stays eligible for Recommendations
+      // Quiz-only: haven't seen it -> permanently excluded from Quiz & cooled down in Recommendations
+      delete this.state.tombstones[`r:${itemId}`];
       this.state.ratings[itemId] = {
         rating: 'unseen',
         context: 'quiz',
         imdb: item.ids?.imdb || '',
-        timestamp: Date.now()
+        title: item.title || '',
+        year: item.year || '',
+        type: item.type || '',
+        timestamp: now
       };
     } else if (rating === 'not_interested') {
       // Haven't seen it, not interested -> hide globally across ALL profiles & Quiz so it never repeats!
-      const now = Date.now();
+      delete this.state.tombstones[`ni:${itemId}`];
       this.state.notInterested.me[itemId] = now;
       this.state.notInterested.jess[itemId] = now;
       this.state.notInterested.parents[itemId] = now;
+      this.state.notInterestedMeta[itemId] = {
+        title: item.title || '',
+        imdb: item.ids?.imdb || '',
+        year: item.year || '',
+        type: item.type || '',
+        timestamp: now
+      };
       const weightCtx = context === 'mylist' ? 'quiz' : context;
       this._applyRawWeightDelta(item, RATING_META.not_interested.weight, weightCtx);
 
       // Also remove from My List if it was saved there, reversing provisional bookmark weight
       if (myListIdx !== -1) {
         this.state.myList.splice(myListIdx, 1);
+        this.state.tombstones[`ml:${itemId}`] = now;
         this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, myListEntry.context || 'me');
       }
     } else {
@@ -708,24 +1118,30 @@ export class RecommendationEngine {
       if (snapshot.prevRating && RATING_META[snapshot.prevRating.rating]?.seen) {
         this._applyWeightDelta(item, snapshot.prevRating.rating, snapshot.prevRating.context, -1);
       }
+      delete this.state.tombstones[`r:${itemId}`];
       this.state.ratings[itemId] = {
         rating,
         context: weightCtx,
         imdb: item.ids?.imdb || '',
-        timestamp: Date.now()
+        title: item.title || '',
+        year: item.year || '',
+        type: item.type || '',
+        timestamp: now
       };
       this._applyWeightDelta(item, rating, weightCtx, 1);
 
       // Once watched & rated, automatically clear from My List backlog and replace provisional bookmark weight
       if (myListIdx !== -1) {
         this.state.myList.splice(myListIdx, 1);
+        this.state.tombstones[`ml:${itemId}`] = now;
         this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, myListEntry.context || 'me');
       }
     }
 
     this.state.history.push(snapshot);
     if (this.state.history.length > 25) this.state.history.shift();
-    if (rating !== 'unseen') this.tasteEpoch++;
+    // Always increment tasteEpoch (including 'unseen') so switching from Quiz -> Movies immediately cools down skipped titles
+    this.tasteEpoch++;
     this.saveState();
     return snapshot;
   }
@@ -742,14 +1158,20 @@ export class RecommendationEngine {
 
     const item = this.byId.get(snap.itemId);
     if (!item) return null;
+    const now = Date.now();
 
     if (snap.action === 'mylist_add') {
       const idx = this.state.myList.findIndex((e) => e.id === snap.itemId);
       if (idx !== -1) this.state.myList.splice(idx, 1);
+      this.state.tombstones[`ml:${snap.itemId}`] = now;
       this._applyRawWeightDelta(item, -MYLIST_INTEREST_WEIGHT, snap.context);
       if (snap.context === 'quiz') {
-        if (snap.prevRating) this.state.ratings[snap.itemId] = snap.prevRating;
-        else delete this.state.ratings[snap.itemId];
+        if (snap.prevRating) {
+          this.state.ratings[snap.itemId] = snap.prevRating;
+        } else {
+          delete this.state.ratings[snap.itemId];
+          this.state.tombstones[`r:${snap.itemId}`] = now;
+        }
       }
       this.tasteEpoch++;
       this.saveState();
@@ -758,6 +1180,7 @@ export class RecommendationEngine {
 
     if (snap.action === 'mylist_remove') {
       if (!this.isInMyList(snap.itemId) && snap.prevEntry) {
+        delete this.state.tombstones[`ml:${snap.itemId}`];
         const pos = Math.min(snap.prevIndex ?? 0, this.state.myList.length);
         this.state.myList.splice(pos, 0, snap.prevEntry);
       }
@@ -769,9 +1192,14 @@ export class RecommendationEngine {
 
     // Standard rating undo
     if (snap.rating === 'unseen') {
-      if (snap.prevRating) this.state.ratings[snap.itemId] = snap.prevRating;
-      else delete this.state.ratings[snap.itemId];
+      if (snap.prevRating) {
+        this.state.ratings[snap.itemId] = snap.prevRating;
+      } else {
+        delete this.state.ratings[snap.itemId];
+        this.state.tombstones[`r:${snap.itemId}`] = now;
+      }
     } else if (snap.rating === 'not_interested') {
+      let anyRestored = false;
       for (const prof of ['me', 'jess', 'parents']) {
         const prevVal =
           snap.prevNotInterested && typeof snap.prevNotInterested === 'object'
@@ -779,8 +1207,18 @@ export class RecommendationEngine {
             : prof === snap.context
               ? snap.prevNotInterested
               : null;
-        if (prevVal != null) this.state.notInterested[prof][snap.itemId] = prevVal;
-        else delete this.state.notInterested[prof][snap.itemId];
+        if (prevVal != null) {
+          this.state.notInterested[prof][snap.itemId] = prevVal;
+          anyRestored = true;
+        } else {
+          delete this.state.notInterested[prof][snap.itemId];
+        }
+      }
+      if (!anyRestored) {
+        delete this.state.notInterestedMeta[snap.itemId];
+        this.state.tombstones[`ni:${snap.itemId}`] = now;
+      } else if (snap.prevNotInterestedMeta) {
+        this.state.notInterestedMeta[snap.itemId] = snap.prevNotInterestedMeta;
       }
       const weightCtx = snap.context === 'mylist' ? 'quiz' : snap.context;
       this._applyRawWeightDelta(item, -RATING_META.not_interested.weight, weightCtx);
@@ -794,11 +1232,13 @@ export class RecommendationEngine {
         }
       } else {
         delete this.state.ratings[snap.itemId];
+        this.state.tombstones[`r:${snap.itemId}`] = now;
       }
     }
 
     // Restore My List entry and provisional bookmark weight if rating removed it
     if (snap.prevMyListEntry && !this.isInMyList(snap.itemId)) {
+      delete this.state.tombstones[`ml:${snap.itemId}`];
       const pos = Math.min(snap.prevMyListIdx ?? 0, this.state.myList.length);
       this.state.myList.splice(pos, 0, snap.prevMyListEntry);
       this._applyRawWeightDelta(item, MYLIST_INTEREST_WEIGHT, snap.prevMyListEntry.context || 'me');
@@ -856,6 +1296,7 @@ export class RecommendationEngine {
 
   /**
    * Computes a personalized score for an item under a specific profile ('me'|'jess'|'parents').
+   * Uses mean-normalized vibes so 6-vibe curated items don't artificially crowd out the 3,374 extended titles.
    */
   scoreForProfile(item, profileId) {
     const baseAffinity = item.profiles?.[profileId];
@@ -866,26 +1307,32 @@ export class RecommendationEngine {
 
     let score = baseAffinity * 5.0;
 
-    // 1. Vibe priors + learned vibe weights
-    let vibeSum = 0;
+    // 1. Vibe priors + learned vibe weights (mean-normalized so vibe count doesn't skew base vs extended!)
+    let priorVibeSum = 0;
+    let learnedVibeSum = 0;
     const vibes = item.vibes || [];
     for (const v of vibes) {
-      vibeSum += (priors[v] || 0) * 0.45 + (learned.vibes[v] || 0) * 0.80;
+      priorVibeSum += priors[v] || 0;
+      learnedVibeSum += learned.vibes[v] || 0;
     }
-    if (vibes.length) score += vibeSum / Math.sqrt(vibes.length);
+    if (vibes.length) {
+      const confidence = Math.min(1.15, 0.78 + vibes.length * 0.14);
+      score += (priorVibeSum / vibes.length) * 0.65 * confidence;
+      score += (learnedVibeSum / Math.sqrt(vibes.length)) * 0.80;
+    }
 
-    // 2. Learned genre & genre-pair synergy weights (normalized so 3-genre items don't dominate unfairly)
+    // 2. Learned genre & genre-pair synergy weights
     const genres = item.genres || [];
     if (genres.length) {
       let gSum = 0;
       for (const g of genres) gSum += learned.genres[g] || 0;
-      score += (gSum / Math.sqrt(genres.length)) * 0.62;
+      score += (gSum / Math.sqrt(genres.length)) * 0.65;
     }
     const pairs = getGenrePairs(genres);
     if (pairs.length && learned.genrePairs) {
       let pSum = 0;
       for (const pair of pairs) pSum += learned.genrePairs[pair] || 0;
-      score += (pSum / Math.sqrt(pairs.length)) * 0.72;
+      score += (pSum / Math.sqrt(pairs.length)) * 0.74;
     }
 
     // 3. Seed favorite creators/actors + learned people weights
@@ -901,130 +1348,258 @@ export class RecommendationEngine {
     // 4. Learned era preference + subtle modern polish boost
     const era = getEraBucket(item.year);
     score += (learned.eras?.[era] || 0) * 0.45;
-    if (item.year >= 2022) score += 0.25;
-    else if (item.year >= 2010) score += 0.12;
+    if (item.year >= 2022) score += 0.20;
+    else if (item.year >= 2010) score += 0.10;
 
     // 5. Slight bonus if currently included free with a major subscription
     if (item.subscriptions && item.subscriptions.length > 0) {
-      score += 0.16;
+      score += 0.15;
     }
 
     return score;
   }
 
   /**
-   * Builds fast lookup sets of IMDb IDs and rejected franchise stems for already-rated,
-   * dismissed, and saved titles so no title or disliked franchise sequel can ever reappear.
+   * Builds 4-layer lookup sets (IDs, IMDb IDs, normalized titles, and franchise stems)
+   * across all ratings, global Not Interested dismissals, and My List entries — even before
+   * catalog-extended.json finishes loading or if a legacy remake ID was pruned.
    */
   _buildBlockedSets() {
+    const seenIds = new Set();
+    const quizBlockedIds = new Set();
     const seenImdbs = new Set();
     const quizBlockedImdbs = new Set();
+    const seenTitles = new Set();
+    const quizBlockedTitles = new Set();
     const rejectedStems = new Set();
+    const goodStems = new Set();
     const lovedStems = new Set();
+    const anyTouchedStems = new Set();
+    const unseenCooldownIds = new Set();
+    const unseenCooldownImdbs = new Set();
+
+    const addTitleBlock = (set, type, title) => {
+      const nt = normalizeTitle(title);
+      if (!nt) return;
+      if (type) set.add(`${type}|${nt}`);
+      set.add(`*|${nt}`);
+    };
 
     for (const [id, entry] of Object.entries(this.state.ratings)) {
-      const item = this.byId.get(id) || (entry?.imdb ? this.byImdb.get(entry.imdb) : null);
-      const imdb = entry?.imdb || item?.ids?.imdb;
-      if (imdb) {
-        quizBlockedImdbs.add(imdb);
-        if (RATING_META[entry.rating]?.seen) seenImdbs.add(imdb);
+      if (!entry?.rating) continue;
+      const item = this.byId.get(id) || (entry.imdb ? this.byImdb.get(entry.imdb) : null);
+      const imdb = entry.imdb || item?.ids?.imdb || '';
+      const title = item?.title || entry.title || LEGACY_REMOVED_TITLES[id] || '';
+      const type = item?.type || entry.type || '';
+      const isSeen = Boolean(RATING_META[entry.rating]?.seen);
+
+      quizBlockedIds.add(id);
+      if (item) quizBlockedIds.add(item.id);
+      if (imdb) quizBlockedImdbs.add(imdb);
+      if (title) addTitleBlock(quizBlockedTitles, type, title);
+
+      if (isSeen) {
+        seenIds.add(id);
+        if (item) seenIds.add(item.id);
+        if (imdb) seenImdbs.add(imdb);
+        if (title) addTitleBlock(seenTitles, type, title);
+      } else if (entry.rating === 'unseen') {
+        unseenCooldownIds.add(id);
+        if (item) unseenCooldownIds.add(item.id);
+        if (imdb) unseenCooldownImdbs.add(imdb);
       }
-      if (item) {
-        const stem = getFranchiseStem(item.title);
+
+      if (title) {
+        const stem = getFranchiseStem(title);
         if (stem) {
+          anyTouchedStems.add(stem);
           if (entry.rating === 'hate' || entry.rating === 'meh') rejectedStems.add(stem);
+          else if (entry.rating === 'good') goodStems.add(stem);
           else if (entry.rating === 'love') lovedStems.add(stem);
         }
       }
     }
+
     for (const prof of ['me', 'jess', 'parents']) {
       for (const id of Object.keys(this.state.notInterested?.[prof] || {})) {
-        const item = this.byId.get(id);
-        if (item?.ids?.imdb) {
-          seenImdbs.add(item.ids.imdb);
-          quizBlockedImdbs.add(item.ids.imdb);
-        }
+        const meta = this.state.notInterestedMeta?.[id];
+        const item = this.byId.get(id) || (meta?.imdb ? this.byImdb.get(meta.imdb) : null);
+        const imdb = item?.ids?.imdb || meta?.imdb || '';
+        const title = item?.title || meta?.title || LEGACY_REMOVED_TITLES[id] || '';
+        const type = item?.type || meta?.type || '';
+
+        seenIds.add(id);
+        quizBlockedIds.add(id);
         if (item) {
-          const stem = getFranchiseStem(item.title);
-          if (stem) rejectedStems.add(stem);
+          seenIds.add(item.id);
+          quizBlockedIds.add(item.id);
+        }
+        if (imdb) {
+          seenImdbs.add(imdb);
+          quizBlockedImdbs.add(imdb);
+        }
+        if (title) {
+          addTitleBlock(seenTitles, type, title);
+          addTitleBlock(quizBlockedTitles, type, title);
+          const stem = getFranchiseStem(title);
+          if (stem) {
+            rejectedStems.add(stem);
+            anyTouchedStems.add(stem);
+          }
         }
       }
     }
+
     for (const entry of this.state.myList) {
-      const item = this.byId.get(entry.id) || (entry?.imdb ? this.byImdb.get(entry.imdb) : null);
-      const imdb = entry?.imdb || item?.ids?.imdb;
+      if (!entry?.id) continue;
+      const item = this.byId.get(entry.id) || (entry.imdb ? this.byImdb.get(entry.imdb) : null);
+      const imdb = entry.imdb || item?.ids?.imdb || '';
+      const title = item?.title || entry.title || LEGACY_REMOVED_TITLES[entry.id] || '';
+      const type = item?.type || '';
+
+      seenIds.add(entry.id);
+      quizBlockedIds.add(entry.id);
+      if (item) {
+        seenIds.add(item.id);
+        quizBlockedIds.add(item.id);
+      }
       if (imdb) {
         seenImdbs.add(imdb);
         quizBlockedImdbs.add(imdb);
       }
+      if (title) {
+        addTitleBlock(seenTitles, type, title);
+        addTitleBlock(quizBlockedTitles, type, title);
+        const stem = getFranchiseStem(title);
+        if (stem) anyTouchedStems.add(stem);
+      }
     }
-    // If user explicitly loved an entry in a franchise, never accidentally suppress it
-    for (const s of lovedStems) rejectedStems.delete(s);
-    return { seenImdbs, quizBlockedImdbs, rejectedStems, lovedStems };
+
+    return {
+      seenIds,
+      quizBlockedIds,
+      seenImdbs,
+      quizBlockedImdbs,
+      seenTitles,
+      quizBlockedTitles,
+      rejectedStems,
+      goodStems,
+      lovedStems,
+      anyTouchedStems,
+      unseenCooldownIds,
+      unseenCooldownImdbs
+    };
   }
 
   _isSeededSeen(item) {
-    return SEEDED_SEEN_TITLES.has((item.title || '').toLowerCase().trim());
+    const raw = (item.title || '').toLowerCase().trim();
+    if (SEEDED_SEEN_TITLES.has(raw)) return true;
+    const nt = normalizeTitle(item.title);
+    return Boolean(nt && SEEDED_SEEN_NORMALIZED.has(nt));
+  }
+
+  _checkBlockedForRec(item, b) {
+    if (!item) return true;
+    if (this._isSeededSeen(item)) return true;
+    if (b.seenIds.has(item.id)) return true;
+    if (item.ids?.imdb && b.seenImdbs.has(item.ids.imdb)) return true;
+    const nt = normalizeTitle(item.title);
+    if (nt && (b.seenTitles.has(`${item.type}|${nt}`) || b.seenTitles.has(`*|${nt}`))) return true;
+    const stem = getFranchiseStem(item.title);
+    if (stem && b.rejectedStems.has(stem)) return true;
+    return false;
+  }
+
+  _checkBlockedForQuiz(item, b) {
+    if (!item) return true;
+    if (this._isSeededSeen(item)) return true;
+    if (b.quizBlockedIds.has(item.id)) return true;
+    if (item.ids?.imdb && b.quizBlockedImdbs.has(item.ids.imdb)) return true;
+    const nt = normalizeTitle(item.title);
+    if (nt && (b.quizBlockedTitles.has(`${item.type}|${nt}`) || b.quizBlockedTitles.has(`*|${nt}`))) return true;
+    const stem = getFranchiseStem(item.title);
+    if (stem && b.anyTouchedStems.has(stem)) return true;
+    return false;
+  }
+
+  isBlockedForRec(item) {
+    return this._checkBlockedForRec(item, this._buildBlockedSets());
+  }
+
+  isBlockedForQuiz(item) {
+    return this._checkBlockedForQuiz(item, this._buildBlockedSets());
   }
 
   /**
    * Returns ordered recommendations for type ('movie'|'tv') and profile ('me'|'jess'|'parents').
-   * Applies MMR-inspired diversity balancing so every set of 5 feels varied and exciting
-   * (e.g., never flooding Me & Jess with 4 reality competition shows in a row!).
+   * Enforces 4-layer zero-repeat blocking, cools down Quiz 'Never seen it' skips, avoids sequel
+   * flooding, and guarantees at most 1 entry per franchise across visible + newly selected cards.
    */
   getRecommendations(mediaType, profileId, count = 5, excludeIds = new Set()) {
     const candidates = [];
-    const ni = this.state.notInterested || {};
-    const myListSet = new Set(this.state.myList.map((e) => e.id));
-    const { seenImdbs, rejectedStems, lovedStems } = this._buildBlockedSets();
+    const blocked = this._buildBlockedSets();
+
+    // Also track franchise stems already visible on screen so replacements never duplicate a visible franchise
+    const activeStems = new Set();
+    for (const exId of excludeIds) {
+      const exItem = this.byId.get(exId);
+      if (exItem) {
+        const s = getFranchiseStem(exItem.title);
+        if (s) activeStems.add(s);
+      }
+    }
 
     for (const item of this.items) {
       if (item.type !== mediaType) continue;
       if (excludeIds.has(item.id)) continue;
-      if (this._isSeededSeen(item)) continue;
-
-      const r = this.state.ratings[item.id];
-      // Exclude items already watched/rated (love/good/meh/hate); KEEP 'unseen' from Quiz!
-      if (r && RATING_META[r.rating]?.seen) continue;
-
-      // Exclude items marked "Not interested" on ANY profile so dismissed picks never reappear
-      if (ni.me?.[item.id] || ni.jess?.[item.id] || ni.parents?.[item.id]) continue;
-
-      // Exclude items already saved in My List so Recommendations surface fresh discoveries
-      if (myListSet.has(item.id)) continue;
-
-      // Extra IMDb-level safety check
-      if (item.ids?.imdb && seenImdbs.has(item.ids.imdb)) continue;
-
-      // Suppress sequels/remakes of franchises the user already hated, disliked, or passed on
-      const stem = getFranchiseStem(item.title);
-      if (stem && rejectedStems.has(stem)) continue;
+      if (this._checkBlockedForRec(item, blocked)) continue;
 
       // Must be eligible for this profile (enforces With Parents & Jess & Me rules!)
       if (!item.profiles || !item.profiles[profileId]) continue;
 
       let rawScore = this.scoreForProfile(item, profileId);
-      if (stem && lovedStems.has(stem)) rawScore += 1.4;
+      const stem = getFranchiseStem(item.title);
+
+      // Strongly cool down items the user already tapped "Never seen it" on in Quiz (without saving to My List)
+      if (
+        blocked.unseenCooldownIds.has(item.id) ||
+        (item.ids?.imdb && blocked.unseenCooldownImdbs.has(item.ids.imdb))
+      ) {
+        rawScore -= 4.5;
+      }
+
+      // Avoid sequel fatigue: prefer fresh discoveries over sequels of franchises already rated
+      if (stem) {
+        if (blocked.goodStems.has(stem)) rawScore -= 1.5;
+        else if (blocked.lovedStems.has(stem)) rawScore -= 0.35;
+      }
+
       candidates.push({
         item,
+        stem,
         score: rawScore
       });
     }
 
-    // Sort descending once and run MMR diversity over top candidate window (fast even with 5,000+ titles!)
+    // Sort descending once and run MMR diversity over top candidate window
     candidates.sort((a, b) => b.score - a.score);
     const selected = [];
     const genreCounts = {};
     let competitionCount = 0;
-    const pool = candidates.slice(0, Math.max(120, count * 12));
+    const pool = candidates.slice(0, Math.max(150, count * 14));
 
     while (selected.length < count && pool.length > 0) {
-      let bestIdx = 0;
+      let bestIdx = -1;
       let bestAdjusted = -Infinity;
 
       for (let i = 0; i < pool.length; i++) {
         const cand = pool[i];
         let penalty = 0;
+
+        // Hard diversity: never place two entries from the same franchise in the same feed!
+        if (cand.stem && activeStems.has(cand.stem)) {
+          penalty += 8.0;
+        }
 
         // Dampen repeated primary genre so 5 picks feel curated and varied
         const primaryGenre = cand.item.genres?.[0];
@@ -1045,8 +1620,10 @@ export class RecommendationEngine {
         }
       }
 
+      if (bestIdx === -1) break;
       const chosen = pool.splice(bestIdx, 1)[0];
       selected.push(chosen.item);
+      if (chosen.stem) activeStems.add(chosen.stem);
       const pg = chosen.item.genres?.[0];
       if (pg) genreCounts[pg] = (genreCounts[pg] || 0) + 1;
       if ((chosen.item.vibes || []).includes('competition-elite')) competitionCount++;
@@ -1057,25 +1634,14 @@ export class RecommendationEngine {
 
   /**
    * Picks the next high-signal Quiz deck items (mix of movies & TV across all genres/profiles)
-   * that haven't been rated, saved to My List, dismissed as Not interested, or pre-stated as seen.
+   * that haven't been rated, saved, dismissed, or from any franchise already interacted with.
    */
   getQuizQueue(limit = 3) {
-    const myListSet = new Set(this.state.myList.map((e) => e.id));
-    const ni = this.state.notInterested || {};
-    const { quizBlockedImdbs, rejectedStems } = this._buildBlockedSets();
-    const unrated = this.items.filter((item) => {
-      if (this._isSeededSeen(item)) return false;
-      if (this.state.ratings[item.id]) return false;
-      if (myListSet.has(item.id)) return false;
-      if (ni.me?.[item.id] || ni.jess?.[item.id] || ni.parents?.[item.id]) return false;
-      if (item.ids?.imdb && quizBlockedImdbs.has(item.ids.imdb)) return false;
-      const stem = getFranchiseStem(item.title);
-      if (stem && rejectedStems.has(stem)) return false;
-      return true;
-    });
+    const blocked = this._buildBlockedSets();
+    const unrated = this.items.filter((item) => !this._checkBlockedForQuiz(item, blocked));
     if (unrated.length === 0) return [];
 
-    // Score by quizPriority + slight genre diversity relative to recently rated quiz items
+    // Score by balanced quizPriority (capped so curated & extended classics blend cleanly) + diversity
     const recentGenres = new Set();
     const recentTypes = [];
     const lastHist = this.state.history.filter((h) => h.context === 'quiz').slice(-3);
@@ -1088,24 +1654,27 @@ export class RecommendationEngine {
     }
     const lastType = recentTypes[recentTypes.length - 1];
 
-    // Keep top items fast without sorting 5,000 objects when only limit=3 are needed
-    const top = [];
+    const scored = [];
     for (let i = 0; i < unrated.length; i++) {
       const item = unrated[i];
-      let s = (item.quizPriority || 5) * 1.4;
+      const q = Math.min(item.quizPriority || 5, 9.2);
+      let s = q * 1.35;
       if (lastType && item.type !== lastType) s += 1.3;
       if (item.genres?.[0] && recentGenres.has(item.genres[0])) s -= 1.5;
-      s += hashFrac(item.id) * 0.9;
-
-      if (top.length < limit) {
-        top.push({ item, s });
-        top.sort((a, b) => b.s - a.s);
-      } else if (s > top[top.length - 1].s) {
-        top[top.length - 1] = { item, s };
-        top.sort((a, b) => b.s - a.s);
-      }
+      s += hashFrac(item.id) * 1.1;
+      scored.push({ item, stem: getFranchiseStem(item.title), s });
     }
-    return top.map((x) => x.item);
+    scored.sort((a, b) => b.s - a.s);
+
+    const out = [];
+    const usedStems = new Set();
+    for (const entry of scored) {
+      if (entry.stem && usedStems.has(entry.stem)) continue;
+      out.push(entry.item);
+      if (entry.stem) usedStems.add(entry.stem);
+      if (out.length >= limit) break;
+    }
+    return out;
   }
 
   getStats() {
@@ -1113,7 +1682,14 @@ export class RecommendationEngine {
     const ratedCount = allRatings.filter((r) => RATING_META[r.rating]?.seen).length;
     const lovedCount = allRatings.filter((r) => r.rating === 'love').length;
     const myListCount = this.state.myList.length;
-    return { ratedCount, lovedCount, myListCount, totalCatalog: this.items.length };
+    const notInterestedCount = Object.keys(this.state.notInterested?.me || {}).length;
+    return {
+      ratedCount,
+      lovedCount,
+      myListCount,
+      notInterestedCount,
+      totalCatalog: this.items.length
+    };
   }
 
   exportBackup() {
@@ -1126,13 +1702,16 @@ export class RecommendationEngine {
       throw new Error('Invalid backup file');
     }
     this.state = normalizeState(parsed);
+    this._backfillMetadata();
     this._reconcileByImdb();
     this._needsWeightRebuild = true;
     this._rebuildLearnedWeightsIfNeeded();
+    this.saveState();
   }
 
   resetAll() {
     this.state = defaultState();
+    this.state.resetAt = Date.now();
     this.tasteEpoch++;
     this.saveState();
   }

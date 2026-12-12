@@ -1,10 +1,12 @@
-import { RecommendationEngine, RATING_META } from './engine.js';
-import { loadExtendedCatalog } from './catalogLoader.js';
-import { QuizView } from './ui/quizView.js';
-import { RecsView } from './ui/recsView.js';
-import { MyListView } from './ui/myListView.js';
-import { DetailSheet } from './ui/detailSheet.js';
-import { escapeHtml } from './ui/card.js';
+import { RecommendationEngine, RATING_META } from './engine.js?v=9';
+import { loadExtendedCatalog } from './catalogLoader.js?v=9';
+import { QuizView } from './ui/quizView.js?v=9';
+import { RecsView } from './ui/recsView.js?v=9';
+import { MyListView } from './ui/myListView.js?v=9';
+import { DetailSheet } from './ui/detailSheet.js?v=9';
+import { escapeHtml } from './ui/card.js?v=9';
+
+const APP_VERSION = 'v9';
 
 class SlateApp {
   constructor() {
@@ -43,8 +45,11 @@ class SlateApp {
     this.bindNavigation();
     this.bindSettings();
 
+    // Kick off extended catalog download in parallel with base catalog so full 3,500+ library arrives ASAP
+    const extendedPromise = loadExtendedCatalog();
+
     try {
-      const res = await fetch('./data/catalog.json', { cache: 'no-cache' });
+      const res = await fetch('./data/catalog.json?v=9', { cache: 'no-cache' });
       if (!res.ok) throw new Error('Failed to load catalog');
       const data = await res.json();
       const validItems = (data.items || []).filter((it) => it && it.poster);
@@ -164,13 +169,28 @@ class SlateApp {
       this._pendingSyncBanner = 0;
     }
 
-    // Load the full extended vetted catalog asynchronously so first frame stays instantaneous
-    loadExtendedCatalog().then((extraItems) => {
-      if (!extraItems.length || !this.engine) return;
+    // Merge the extended vetted catalog as soon as it arrives & refresh cleanly
+    extendedPromise.then((extraItems) => {
+      if (!this.engine) return;
+      if (!extraItems.length) {
+        this.engine.markExtendedLoadFinished();
+        return;
+      }
       const added = this.engine.mergeExtendedItems(extraItems);
       if (added > 0) {
         if (this.activeTab === 'mylist') {
           this.myListView.render();
+        } else if (this.activeTab === 'quiz') {
+          const curItem = this.quizView.currentItemId ? this.engine.byId.get(this.quizView.currentItemId) : null;
+          if (!curItem || this.engine.isBlockedForQuiz(curItem)) {
+            this.quizView.render();
+          }
+        } else if (this.activeTab === 'movies') {
+          if (!this.moviesView.hasInteracted) this.moviesView.resetFeed();
+          else this.moviesView.syncAfterExternalChange();
+        } else if (this.activeTab === 'tv') {
+          if (!this.tvView.hasInteracted) this.tvView.resetFeed();
+          else this.tvView.syncAfterExternalChange();
         }
         this.updateChrome();
       }
@@ -256,7 +276,10 @@ class SlateApp {
       const stats = this.engine.getStats();
       sheet.innerHTML = `
         <div class="settings-head">
-          <h2>Taste Profile</h2>
+          <div class="settings-title-wrap">
+            <h2>Taste Profile</h2>
+            <span class="settings-version">${APP_VERSION}</span>
+          </div>
           <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"/>
@@ -281,6 +304,10 @@ class SlateApp {
         <div class="settings-actions">
           <button type="button" class="settings-row-btn" id="view-rated-history-btn">
             <span>Rated Titles (${stats.ratedCount})</span>
+            <span>›</span>
+          </button>
+          <button type="button" class="settings-row-btn" id="view-ni-history-btn">
+            <span>Not Interested (${stats.notInterestedCount})</span>
             <span>›</span>
           </button>
           <button type="button" class="settings-row-btn" id="copy-sync-link-btn">
@@ -309,6 +336,10 @@ class SlateApp {
 
       sheet.querySelector('#view-rated-history-btn').addEventListener('click', () => {
         renderRatedHistory();
+      });
+
+      sheet.querySelector('#view-ni-history-btn').addEventListener('click', () => {
+        renderNotInterestedHistory();
       });
 
       sheet.querySelector('#copy-sync-link-btn').addEventListener('click', async () => {
@@ -368,7 +399,7 @@ class SlateApp {
       const rowsHtml = history.length
         ? history
             .map(
-              ({ item, rating, label }) => `
+              ({ id, item, rating, label }) => `
               <div class="rated-row">
                 <img class="rated-thumb" src="${escapeHtml(item.poster)}" alt="" loading="lazy" />
                 <div class="rated-info">
@@ -376,7 +407,7 @@ class SlateApp {
                   <div class="rated-meta">${escapeHtml(item.year)} · ${item.type === 'tv' ? 'TV Show' : 'Movie'}</div>
                 </div>
                 <span class="rated-badge rated-badge--${escapeHtml(rating)}">${escapeHtml(label)}</span>
-                <button type="button" class="rated-del-btn" data-unrate-id="${escapeHtml(item.id)}" aria-label="Remove rating for ${escapeHtml(item.title)}">×</button>
+                <button type="button" class="rated-del-btn" data-unrate-id="${escapeHtml(id)}" aria-label="Remove rating for ${escapeHtml(item.title)}">×</button>
               </div>
             `
             )
@@ -407,6 +438,57 @@ class SlateApp {
           const id = btn.dataset.unrateId;
           if (id && this.engine.removeRating(id)) {
             renderRatedHistory();
+            this.renderActiveTab(false);
+            this.updateChrome();
+          }
+        });
+      });
+    };
+
+    const renderNotInterestedHistory = () => {
+      const history = this.engine.getNotInterestedHistory();
+      const rowsHtml = history.length
+        ? history
+            .map(
+              ({ id, item }) => `
+              <div class="rated-row">
+                <img class="rated-thumb" src="${escapeHtml(item.poster)}" alt="" loading="lazy" />
+                <div class="rated-info">
+                  <div class="rated-title">${escapeHtml(item.title)}</div>
+                  <div class="rated-meta">${escapeHtml(item.year)} · ${item.type === 'tv' ? 'TV Show' : 'Movie'}</div>
+                </div>
+                <span class="rated-badge">Hidden</span>
+                <button type="button" class="rated-del-btn" data-restore-ni-id="${escapeHtml(id)}" aria-label="Restore ${escapeHtml(item.title)}">×</button>
+              </div>
+            `
+            )
+            .join('')
+        : `<p class="rated-empty">No hidden titles yet. Tapping Not interested hides a title and its franchise everywhere.</p>`;
+
+      sheet.innerHTML = `
+        <div class="settings-head">
+          <button type="button" class="icon-btn" id="back-settings-btn" aria-label="Back">‹</button>
+          <h2>Not Interested (${history.length})</h2>
+          <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="rated-list">${rowsHtml}</div>
+      `;
+
+      sheet.querySelector('#back-settings-btn').addEventListener('click', renderSettingsMain);
+      sheet.querySelector('#close-settings-btn').addEventListener('click', () => {
+        backdrop.classList.remove('is-open');
+      });
+
+      sheet.querySelectorAll('[data-restore-ni-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.restoreNiId;
+          if (id && this.engine.removeNotInterested(id)) {
+            renderNotInterestedHistory();
             this.renderActiveTab(false);
             this.updateChrome();
           }
@@ -529,9 +611,28 @@ class SlateApp {
   }
 
   registerServiceWorker() {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
+    if (!('serviceWorker' in navigator)) return;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloaded = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) {
+        reloaded = true;
+        window.location.reload();
+      }
+    });
+
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            reg.update().catch(() => {});
+          }
+        });
+      })
+      .catch(() => {});
   }
 }
 

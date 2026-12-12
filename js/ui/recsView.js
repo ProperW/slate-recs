@@ -1,5 +1,4 @@
-import { createMediaCard } from './card.js';
-import { RATING_META } from '../engine.js';
+import { createMediaCard } from './card.js?v=9';
 
 export class RecsView {
   constructor(container, { engine, mediaType, onOpenDetail, onShowUndo, onStateChange }) {
@@ -14,6 +13,7 @@ export class RecsView {
     this.visibleIds = []; // Ordered ids currently shown on screen (starts at 5)
     this.pageSize = 5;
     this.lastTasteEpoch = -1;
+    this.hasInteracted = false;
   }
 
   setProfile(profileId) {
@@ -33,13 +33,14 @@ export class RecsView {
     const picks = this.engine.getRecommendations(this.mediaType, this.profileId, this.pageSize);
     this.visibleIds = picks.map((p) => p.id);
     this.lastTasteEpoch = this.engine.tasteEpoch;
+    this.hasInteracted = false;
     this.render();
   }
 
   /**
-   * Called when switching back to Movies/TV or after external changes (Quiz, My List, Detail Sheet).
-   * If tasteEpoch changed while away (user rated or saved items in Quiz/another tab), re-ranks
-   * the feed immediately so recommendations visibly get smarter after every selection!
+   * Called when switching back to Movies/TV or after external changes (Quiz, My List, Detail Sheet,
+   * or background extended-catalog merge). Re-ranks whenever tasteEpoch changed and defensively
+   * strips any visible item that is blocked across all 4 zero-repeat layers.
    */
   syncAfterExternalChange() {
     if (this.lastTasteEpoch !== this.engine.tasteEpoch) {
@@ -47,13 +48,10 @@ export class RecsView {
       return;
     }
 
-    const ni = this.engine.state.notInterested || {};
     const stillValid = [];
     for (const id of this.visibleIds) {
-      const r = this.engine.state.ratings[id];
-      const passed = ni.me?.[id] || ni.jess?.[id] || ni.parents?.[id];
-      const inList = this.engine.isInMyList(id);
-      if ((!r || !RATING_META[r.rating]?.seen) && !passed && !inList) {
+      const item = this.engine.byId.get(id);
+      if (item && !this.engine.isBlockedForRec(item)) {
         stillValid.push(id);
       }
     }
@@ -75,9 +73,29 @@ export class RecsView {
   render() {
     this.container.innerHTML = '';
 
-    const items = this.visibleIds
-      .map((id) => this.engine.byId.get(id))
-      .filter(Boolean);
+    // Final defensive filter: never render a card that is already rated, dismissed, saved, or franchise-blocked
+    const items = [];
+    const keptIds = [];
+    for (const id of this.visibleIds) {
+      const it = this.engine.byId.get(id);
+      if (it && !this.engine.isBlockedForRec(it)) {
+        items.push(it);
+        keptIds.push(id);
+      }
+    }
+    if (keptIds.length !== this.visibleIds.length) {
+      const extras = this.engine.getRecommendations(
+        this.mediaType,
+        this.profileId,
+        Math.max(0, this.pageSize - keptIds.length),
+        new Set(keptIds)
+      );
+      extras.forEach((it) => {
+        items.push(it);
+        keptIds.push(it.id);
+      });
+      this.visibleIds = keptIds;
+    }
 
     if (items.length === 0) {
       this.container.innerHTML = `
@@ -89,6 +107,7 @@ export class RecsView {
       `;
       this.container.querySelector('#recs-show-skipped-btn')?.addEventListener('click', () => {
         this.engine.state.notInterested = { me: {}, jess: {}, parents: {} };
+        this.engine.state.notInterestedMeta = {};
         this.engine.tasteEpoch++;
         this.engine.saveState();
         this.resetFeed();
@@ -163,6 +182,7 @@ export class RecsView {
 
   handleRate(item, rating, slotEl) {
     this.cancelPendingSwap();
+    this.hasInteracted = true;
     const prevVisible = [...this.visibleIds];
     const slotIdx = this.visibleIds.indexOf(item.id);
     if (slotIdx === -1) return;
@@ -212,6 +232,7 @@ export class RecsView {
 
   handleToggleMyList(item, slotEl) {
     this.cancelPendingSwap();
+    this.hasInteracted = true;
     const alreadySaved = this.engine.isInMyList(item.id);
 
     if (alreadySaved) {
@@ -275,6 +296,7 @@ export class RecsView {
 
   loadMore() {
     this.cancelPendingSwap();
+    this.hasInteracted = true;
     const exclude = new Set(this.visibleIds);
     const nextBatch = this.engine.getRecommendations(this.mediaType, this.profileId, this.pageSize, exclude);
     if (nextBatch.length === 0) return;

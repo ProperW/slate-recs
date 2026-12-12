@@ -36,11 +36,12 @@ export function countUserSignals(state) {
   const rCount = Object.keys(state.ratings || {}).length;
   const mlCount = Array.isArray(state.myList) ? state.myList.length : 0;
   const ni = state.notInterested || state.deferred || {};
-  const niCount =
-    Object.keys(ni.me || {}).length +
-    Object.keys(ni.jess || {}).length +
-    Object.keys(ni.parents || {}).length;
-  return rCount + mlCount + niCount;
+  const niSet = new Set([
+    ...Object.keys(ni.me || {}),
+    ...Object.keys(ni.jess || {}),
+    ...Object.keys(ni.parents || {})
+  ]);
+  return rCount + mlCount + niSet.size;
 }
 
 export function readLocalState() {
