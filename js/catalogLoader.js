@@ -61,7 +61,7 @@ export function expandCompactItem(r) {
 
 export async function loadExtendedCatalog() {
   try {
-    const res = await fetch('./data/catalog-extended.json?v=10', { cache: 'no-cache' });
+    const res = await fetch('./data/catalog-extended.json?v=11', { cache: 'no-cache' });
     if (!res.ok) return [];
     const data = await res.json();
     const out = [];

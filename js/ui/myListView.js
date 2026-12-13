@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js?v=10';
+import { createMediaCard } from './card.js?v=11';
 
 export class MyListView {
   constructor(container, { engine, onOpenDetail, onShowUndo, onStateChange }) {

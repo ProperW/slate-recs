@@ -1,12 +1,12 @@
-import { RecommendationEngine, RATING_META } from './engine.js?v=10';
-import { loadExtendedCatalog } from './catalogLoader.js?v=10';
-import { QuizView } from './ui/quizView.js?v=10';
-import { RecsView } from './ui/recsView.js?v=10';
-import { MyListView } from './ui/myListView.js?v=10';
-import { DetailSheet } from './ui/detailSheet.js?v=10';
-import { escapeHtml } from './ui/card.js?v=10';
+import { RecommendationEngine, RATING_META } from './engine.js?v=11';
+import { loadExtendedCatalog } from './catalogLoader.js?v=11';
+import { QuizView } from './ui/quizView.js?v=11';
+import { RecsView } from './ui/recsView.js?v=11';
+import { MyListView } from './ui/myListView.js?v=11';
+import { DetailSheet } from './ui/detailSheet.js?v=11';
+import { escapeHtml } from './ui/card.js?v=11';
 
-const APP_VERSION = 'v10';
+const APP_VERSION = 'v11';
 
 class SlateApp {
   constructor() {
@@ -49,7 +49,7 @@ class SlateApp {
     const extendedPromise = loadExtendedCatalog();
 
     try {
-      const res = await fetch('./data/catalog.json?v=10', { cache: 'no-cache' });
+      const res = await fetch('./data/catalog.json?v=11', { cache: 'no-cache' });
       if (!res.ok) throw new Error('Failed to load catalog');
       const data = await res.json();
       const validItems = (data.items || []).filter((it) => it && it.poster);

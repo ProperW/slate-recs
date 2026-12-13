@@ -4,10 +4,10 @@
  * - Anchored to user's initial taste seeds (Just Me, Me & Jess, With Parents)
  *   and strict global quality criteria baked into the vetted catalog.
  * - Ratings immediately update learned weights across genres, genre pairs, vibes, actors, directors, and eras.
- * - Strict 3-profile isolation:
- *     - Ratings & Not Interested inside Just Me, Me & Jess, or With Parents ONLY update
- *       that exact profile's taste weights (0% cross-profile bleed!).
- *     - Quiz ratings update general taste across profiles while strictly respecting each
+ * - Profile-aware isolation:
+ *     - Just Me and Me & Jess share a light 30% taste bleed with each other, and 0% with With Parents.
+ *     - With Parents is 100% isolated (0% bleed to or from Just Me / Me & Jess).
+ *     - Quiz ratings update general baseline taste across profiles while strictly respecting each
  *       profile's boundaries (e.g., With Parents: English-only, zero romance, zero gore/sex).
  * - Full undo support restores exact weights, ratings, and card position.
  */
@@ -19,7 +19,7 @@ import {
   countUserSignals,
   encodeSyncHash,
   decodeSyncHash
-} from './storage.js?v=10';
+} from './storage.js?v=11';
 
 export const PROFILES = [
   { id: 'me', label: 'Just Me' },
@@ -37,7 +37,7 @@ export const RATING_META = {
 };
 
 const MYLIST_INTEREST_WEIGHT = 0.65;
-const CURRENT_WEIGHTS_VERSION = 5;
+const CURRENT_WEIGHTS_VERSION = 6;
 
 /**
  * Initial taste prior vectors built directly from the user's explicit stated favorites:
@@ -1267,16 +1267,16 @@ export class RecommendationEngine {
   _applyRawWeightDelta(item, baseW, context) {
     if (!baseW) return;
 
-    // Strictly isolated taste profiles: rating or dismissing inside Just Me, Me & Jess,
-    // or With Parents ONLY updates that exact profile (0% bleed into the other two).
-    // Only the general Quiz / My List tabs update general baseline taste across profiles.
+    // Just Me and Me & Jess share a light 30% taste bleed with each other, while
+    // With Parents stays 100% isolated (0% bleed in either direction).
+    // Only the general Quiz / My List tabs update baseline taste across profiles.
     const propagation =
       context === 'quiz' || context === 'mylist'
         ? { me: 1.0, jess: 0.55, parents: 0.35 }
         : context === 'me'
-          ? { me: 1.0 }
+          ? { me: 1.0, jess: 0.30 }
           : context === 'jess'
-            ? { jess: 1.0 }
+            ? { me: 0.30, jess: 1.0 }
             : { parents: 1.0 };
 
     const pairs = getGenrePairs(item.genres);

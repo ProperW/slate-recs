@@ -1,25 +1,25 @@
-const CACHE_NAME = 'slate-shell-v10';
+const CACHE_NAME = 'slate-shell-v11';
 const USER_STATE_CACHE = 'slate-user-state-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles/tokens.css?v=10',
-  './styles/base.css?v=10',
-  './styles/components.css?v=10',
-  './styles/sheet.css?v=10',
-  './js/app.js?v=10',
-  './js/storage.js?v=10',
-  './js/catalogLoader.js?v=10',
-  './js/engine.js?v=10',
-  './js/platforms.js?v=10',
-  './js/liveLookup.js?v=10',
-  './js/ui/card.js?v=10',
-  './js/ui/quizView.js?v=10',
-  './js/ui/recsView.js?v=10',
-  './js/ui/myListView.js?v=10',
-  './js/ui/detailSheet.js?v=10',
-  './data/catalog.json?v=10'
+  './styles/tokens.css?v=11',
+  './styles/base.css?v=11',
+  './styles/components.css?v=11',
+  './styles/sheet.css?v=11',
+  './js/app.js?v=11',
+  './js/storage.js?v=11',
+  './js/catalogLoader.js?v=11',
+  './js/engine.js?v=11',
+  './js/platforms.js?v=11',
+  './js/liveLookup.js?v=11',
+  './js/ui/card.js?v=11',
+  './js/ui/quizView.js?v=11',
+  './js/ui/recsView.js?v=11',
+  './js/ui/myListView.js?v=11',
+  './js/ui/detailSheet.js?v=11',
+  './data/catalog.json?v=11'
 ];
 
 self.addEventListener('install', (event) => {
