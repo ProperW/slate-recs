@@ -1,4 +1,4 @@
-import { formatWatchPill } from '../platforms.js?v=11';
+import { formatWatchPill } from '../platforms.js?v=12';
 
 export function escapeHtml(str) {
   return String(str ?? '')

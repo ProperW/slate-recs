@@ -19,7 +19,7 @@ import {
   countUserSignals,
   encodeSyncHash,
   decodeSyncHash
-} from './storage.js?v=11';
+} from './storage.js?v=12';
 
 export const PROFILES = [
   { id: 'me', label: 'Just Me' },

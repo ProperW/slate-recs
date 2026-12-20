@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js?v=11';
+import { createMediaCard } from './card.js?v=12';
 
 export class RecsView {
   constructor(container, { engine, mediaType, onOpenDetail, onShowUndo, onStateChange }) {

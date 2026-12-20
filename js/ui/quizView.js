@@ -1,19 +1,25 @@
-import { createMediaCard } from './card.js?v=11';
+import { createMediaCard } from './card.js?v=12';
 
 export class QuizView {
-  constructor(container, { engine, onOpenDetail, onShowUndo, onStateChange }) {
+  constructor(container, { engine, onOpenDetail, onStateChange }) {
     this.container = container;
     this.engine = engine;
     this.onOpenDetail = onOpenDetail;
-    this.onShowUndo = onShowUndo;
     this.onStateChange = onStateChange;
     this.isAnimating = false;
     this.currentItemId = null;
   }
 
-  render() {
+  render(pinItemId = null) {
     this.container.innerHTML = '';
-    const queue = this.engine.getQuizQueue(3);
+    let queue = this.engine.getQuizQueue(3);
+
+    if (pinItemId) {
+      const pinned = this.engine.byId.get(pinItemId);
+      if (pinned && !this.engine.isBlockedForQuiz(pinned)) {
+        queue = [pinned, ...queue.filter((it) => it.id !== pinned.id)].slice(0, 3);
+      }
+    }
 
     if (queue.length === 0) {
       this.currentItemId = null;
@@ -81,7 +87,7 @@ export class QuizView {
     if (this.isAnimating) return;
     this.isAnimating = true;
 
-    const snapshot = this.engine.rateItem(item.id, rating, 'quiz');
+    this.engine.rateItem(item.id, rating, 'quiz');
 
     if (cardEl) {
       if (rating === 'love' || rating === 'good') {
@@ -93,15 +99,7 @@ export class QuizView {
       }
     }
 
-    if (this.onShowUndo && snapshot) {
-      this.onShowUndo(item, rating, () => {
-        this.cancelPending();
-        this.engine.undoLast(snapshot);
-        if (this.onStateChange) this.onStateChange('rerender');
-      });
-    }
-
-    if (this.onStateChange) this.onStateChange('updated');
+    if (this.onStateChange) this.onStateChange('quiz-acted');
 
     this._pendingTimer = setTimeout(() => {
       this._pendingTimer = null;
@@ -114,18 +112,10 @@ export class QuizView {
     if (this.isAnimating) return;
     this.isAnimating = true;
 
-    const snapshot = this.engine.addToMyList(item.id, 'quiz');
+    this.engine.addToMyList(item.id, 'quiz');
     if (cardEl) cardEl.classList.add('exit-up');
 
-    if (this.onShowUndo && snapshot) {
-      this.onShowUndo(item, 'Added to My List', () => {
-        this.cancelPending();
-        this.engine.undoLast(snapshot);
-        if (this.onStateChange) this.onStateChange('rerender');
-      });
-    }
-
-    if (this.onStateChange) this.onStateChange('updated');
+    if (this.onStateChange) this.onStateChange('quiz-acted');
 
     this._pendingTimer = setTimeout(() => {
       this._pendingTimer = null;

@@ -1,12 +1,12 @@
-import { RecommendationEngine, RATING_META } from './engine.js?v=11';
-import { loadExtendedCatalog } from './catalogLoader.js?v=11';
-import { QuizView } from './ui/quizView.js?v=11';
-import { RecsView } from './ui/recsView.js?v=11';
-import { MyListView } from './ui/myListView.js?v=11';
-import { DetailSheet } from './ui/detailSheet.js?v=11';
-import { escapeHtml } from './ui/card.js?v=11';
+import { RecommendationEngine, RATING_META } from './engine.js?v=12';
+import { loadExtendedCatalog } from './catalogLoader.js?v=12';
+import { QuizView } from './ui/quizView.js?v=12';
+import { RecsView } from './ui/recsView.js?v=12';
+import { MyListView } from './ui/myListView.js?v=12';
+import { DetailSheet } from './ui/detailSheet.js?v=12';
+import { escapeHtml } from './ui/card.js?v=12';
 
-const APP_VERSION = 'v11';
+const APP_VERSION = 'v12';
 
 class SlateApp {
   constructor() {
@@ -20,6 +20,7 @@ class SlateApp {
     this.myListView = null;
     this.detailSheet = null;
     this.undoTimer = null;
+    this._undoPulseTimer = null;
     this.currentUndoFn = null;
 
     this.els = {
@@ -49,7 +50,7 @@ class SlateApp {
     const extendedPromise = loadExtendedCatalog();
 
     try {
-      const res = await fetch('./data/catalog.json?v=11', { cache: 'no-cache' });
+      const res = await fetch('./data/catalog.json?v=12', { cache: 'no-cache' });
       if (!res.ok) throw new Error('Failed to load catalog');
       const data = await res.json();
       const validItems = (data.items || []).filter((it) => it && it.poster);
@@ -83,14 +84,11 @@ class SlateApp {
       engine: this.engine,
       onRateFromSheet: (item, rating) => {
         if (this.activeTab === 'quiz') {
-          const snap = this.engine.rateItem(item.id, rating, 'quiz');
-          this.showUndoToast(item, rating, () => {
-            this.engine.undoLast(snap);
-            this.quizView.render();
-            this.updateChrome();
-          });
+          this.quizView.cancelPending();
+          this.engine.rateItem(item.id, rating, 'quiz');
           this.quizView.render();
           this.updateChrome();
+          this.pulseHeaderUndo();
         } else if (this.activeTab === 'movies') {
           const slot = this.els.main.querySelector(`[data-item-id="${item.id}"]`);
           this.moviesView.handleRate(item, rating, slot);
@@ -128,12 +126,14 @@ class SlateApp {
         this.renderActiveTab(false);
       }
       this.updateChrome();
+      if (ev === 'quiz-acted') {
+        this.pulseHeaderUndo();
+      }
     };
 
     this.quizView = new QuizView(this.els.main, {
       engine: this.engine,
       onOpenDetail: (item, opts) => this.detailSheet.open(item, opts),
-      onShowUndo: (item, action, fn) => this.showUndoToast(item, action, fn),
       onStateChange: handleViewChange
     });
 
@@ -253,11 +253,30 @@ class SlateApp {
     });
 
     this.els.undoBtnHeader.addEventListener('click', () => {
+      if (!this.engine) return;
+      if (this.activeTab === 'quiz') {
+        this.quizView?.cancelPending();
+        const hist = this.engine.state.history;
+        let targetSnap = null;
+        for (let i = hist.length - 1; i >= 0; i--) {
+          if (hist[i]?.context === 'quiz') {
+            targetSnap = hist[i];
+            break;
+          }
+        }
+        if (!targetSnap) return;
+        const undone = this.engine.undoLast(targetSnap);
+        if (undone) {
+          this.quizView.render(undone.itemId);
+          this.updateChrome();
+        }
+        return;
+      }
       if (this.currentUndoFn) {
         const fn = this.currentUndoFn;
         this.hideUndoToast();
         fn();
-      } else if (this.engine) {
+      } else {
         const undone = this.engine.undoLast();
         if (undone) {
           this.renderActiveTab(true);
@@ -508,6 +527,7 @@ class SlateApp {
   }
 
   switchTab(tab) {
+    this.hideUndoToast();
     this.quizView?.cancelPending();
     this.moviesView?.cancelPendingSwap();
     this.tvView?.cancelPendingSwap();
@@ -573,7 +593,7 @@ class SlateApp {
 
     this.undoTimer = setTimeout(() => {
       this.hideUndoToast();
-    }, 6000);
+    }, 4200);
   }
 
   showInfoToast(message) {
@@ -585,7 +605,7 @@ class SlateApp {
 
     this.undoTimer = setTimeout(() => {
       this.hideUndoToast();
-    }, 4500);
+    }, 4200);
   }
 
   hideUndoToast() {
@@ -594,10 +614,22 @@ class SlateApp {
     this.currentUndoFn = null;
   }
 
+  pulseHeaderUndo() {
+    const btn = this.els.undoBtnHeader;
+    if (!btn || btn.hidden) return;
+    clearTimeout(this._undoPulseTimer);
+    btn.classList.remove('is-pulsing');
+    void btn.offsetWidth;
+    btn.classList.add('is-pulsing');
+    this._undoPulseTimer = setTimeout(() => {
+      btn.classList.remove('is-pulsing');
+    }, 450);
+  }
+
   updateChrome() {
     if (!this.engine) return;
-    const hasHist = this.engine.state.history.length > 0;
-    this.els.undoBtnHeader.hidden = !(this.activeTab === 'quiz' && hasHist);
+    const hasQuizHist = this.engine.state.history.some((h) => h?.context === 'quiz');
+    this.els.undoBtnHeader.hidden = !(this.activeTab === 'quiz' && hasQuizHist);
 
     const listCount = this.engine.state.myList.length;
     if (this.els.myListBadge) {

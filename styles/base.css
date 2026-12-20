@@ -138,6 +138,41 @@ img {
   display: none;
 }
 
+.header-undo-pill {
+  height: 36px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.18s var(--ease-spring), background 0.18s ease, border-color 0.24s ease, color 0.24s ease;
+}
+
+.header-undo-pill:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.header-undo-pill:active {
+  transform: scale(0.93);
+}
+
+.header-undo-pill.is-pulsing {
+  border-color: rgba(226, 185, 111, 0.58);
+  background: rgba(226, 185, 111, 0.16);
+  color: var(--accent);
+}
+
+.header-undo-pill[hidden] {
+  display: none;
+}
+
 /* Main Content Area */
 .app-main {
   flex: 1;
@@ -286,29 +321,31 @@ img {
   transform: scale(0.94);
 }
 
-/* Floating Undo Toast */
+/* Floating Top Undo Banner (Movies / TV Shows / My List & Info Toasts) */
 .undo-toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 14px);
-  transform: translate(-50%, 20px);
-  width: calc(100% - 32px);
-  max-width: calc(var(--app-max-width) - 32px);
+  top: calc(var(--safe-top) + 7px);
+  bottom: auto;
+  transform: translate(-50%, -18px);
+  width: calc(100% - 28px);
+  max-width: calc(var(--app-max-width) - 28px);
+  min-height: 44px;
   z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px 12px 16px;
-  border-radius: var(--radius-md);
-  background: rgba(28, 31, 39, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(24, 27, 34, 0.96);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--hairline-strong);
   box-shadow: var(--shadow-toast);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.24s ease, transform 0.34s var(--ease-spring);
+  transition: opacity 0.2s ease, transform 0.3s var(--ease-spring);
 }
 
 .undo-toast.is-visible {
@@ -323,7 +360,7 @@ img {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-primary);
   white-space: nowrap;
 }
@@ -347,11 +384,11 @@ img {
 
 .undo-toast-btn {
   flex-shrink: 0;
-  padding: 7px 14px;
+  padding: 6px 13px;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--ink-inverse);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   transition: transform 0.15s var(--ease-spring), background 0.15s ease;
