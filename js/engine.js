@@ -16,10 +16,11 @@ import {
   readLocalState,
   persistStateEverywhere,
   readAllDurableStates,
+  getStorageDiagnostics,
   countUserSignals,
   encodeSyncHash,
   decodeSyncHash
-} from './storage.js?v=12';
+} from './storage.js?v=13';
 
 export const PROFILES = [
   { id: 'me', label: 'Just Me' },
@@ -381,6 +382,7 @@ function defaultState() {
     version: 4,
     updatedAt: 0,
     resetAt: 0,
+    prefsUpdatedAt: 0,
     // id -> { rating: 'love'|'good'|'meh'|'hate'|'unseen', context, imdb, title, year, type, timestamp }
     ratings: {},
     // Dismissed unwatched titles ("Not interested"): synced globally across profiles
@@ -391,6 +393,10 @@ function defaultState() {
     tombstones: {},
     // Running backlog ("My List"): array of { id, addedAt, context, imdb, title }
     myList: [],
+    // User-toggled streaming services they no longer subscribe to (empty = all major subs active)
+    disabledPlatforms: [],
+    // Owner-managed blocklist of actors, directors, titles, or keywords hidden across all tabs
+    customBlocklist: [],
     // Learned preference deltas per profile across 5 dimensions
     learned: {
       me: createEmptyWeights(),
@@ -400,6 +406,20 @@ function defaultState() {
     // Recent history stack for Undo
     history: []
   };
+}
+
+function sanitizeStringList(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const raw of arr) {
+    const clean = String(raw || '').trim().toLowerCase();
+    if (clean.length >= 2 && !seen.has(clean)) {
+      seen.add(clean);
+      out.push(clean);
+    }
+  }
+  return out;
 }
 
 function normalizeState(parsed) {
@@ -438,6 +458,7 @@ function normalizeState(parsed) {
     version: 4,
     updatedAt: parsed.updatedAt || 0,
     resetAt: parsed.resetAt || 0,
+    prefsUpdatedAt: parsed.prefsUpdatedAt || 0,
     ratings: parsed.ratings && typeof parsed.ratings === 'object' ? { ...parsed.ratings } : {},
     notInterested: {
       me: { ...mergedNi },
@@ -451,6 +472,8 @@ function normalizeState(parsed) {
     tombstones:
       parsed.tombstones && typeof parsed.tombstones === 'object' ? { ...parsed.tombstones } : {},
     myList: Array.isArray(parsed.myList) ? parsed.myList.map((e) => ({ ...e })) : [],
+    disabledPlatforms: sanitizeStringList(parsed.disabledPlatforms),
+    customBlocklist: sanitizeStringList(parsed.customBlocklist),
     learned: {
       me: normBucket(parsed.learned?.me),
       jess: normBucket(parsed.learned?.jess),
@@ -736,8 +759,23 @@ export class RecommendationEngine {
     }
     const mergedMyList = [...mlMap.values()].sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
 
-    // Detect if ANY rating, dismissal, or list entry changed compared to current state
-    const stateChanged = this._didSelectionStateChange(mergedRatings, mergedNi, mergedMyList);
+    // Pick newest user preferences (My Subscriptions & Custom Blocklist) across all 3 stores
+    let newestPrefsState = this.state;
+    for (const st of allStates) {
+      if ((st.prefsUpdatedAt || 0) > (newestPrefsState.prefsUpdatedAt || 0)) {
+        newestPrefsState = st;
+      }
+    }
+    const mergedDisabledPlatforms = sanitizeStringList(newestPrefsState.disabledPlatforms);
+    const mergedCustomBlocklist = sanitizeStringList(newestPrefsState.customBlocklist);
+    const mergedPrefsTs = newestPrefsState.prefsUpdatedAt || 0;
+    const prefsChanged =
+      JSON.stringify(mergedDisabledPlatforms) !== JSON.stringify(this.state.disabledPlatforms || []) ||
+      JSON.stringify(mergedCustomBlocklist) !== JSON.stringify(this.state.customBlocklist || []);
+
+    // Detect if ANY rating, dismissal, list entry, or preference changed compared to current state
+    const stateChanged =
+      this._didSelectionStateChange(mergedRatings, mergedNi, mergedMyList) || prefsChanged;
     const latestTs = Math.max(...allStates.map((s) => s.updatedAt || 0));
 
     if (stateChanged) {
@@ -746,11 +784,14 @@ export class RecommendationEngine {
         version: 4,
         updatedAt: latestTs,
         resetAt: latestResetAt,
+        prefsUpdatedAt: mergedPrefsTs,
         ratings: mergedRatings,
         notInterested: { me: { ...mergedNi }, jess: { ...mergedNi }, parents: { ...mergedNi } },
         notInterestedMeta: mergedNiMeta,
         tombstones: mergedTombstones,
         myList: mergedMyList,
+        disabledPlatforms: mergedDisabledPlatforms,
+        customBlocklist: mergedCustomBlocklist,
         weightsBuiltWithFullCatalog: false
       };
       this._backfillMetadata();
@@ -773,7 +814,7 @@ export class RecommendationEngine {
       this._rebuildLearnedWeightsIfNeeded();
     }
 
-    if (hasSignals) {
+    if (hasSignals || mergedDisabledPlatforms.length > 0 || mergedCustomBlocklist.length > 0) {
       this._backfillMetadata();
       persistStateEverywhere(this.state);
     }
@@ -882,11 +923,44 @@ export class RecommendationEngine {
       }
     }
 
+    if (Array.isArray(compact.dp) && compact.dp.length > 0) {
+      const curDp = new Set(this.state.disabledPlatforms || []);
+      let dpAdded = 0;
+      for (const p of sanitizeStringList(compact.dp)) {
+        if (!curDp.has(p)) {
+          curDp.add(p);
+          dpAdded++;
+        }
+      }
+      if (dpAdded > 0) {
+        this.state.disabledPlatforms = [...curDp];
+        this.state.prefsUpdatedAt = Date.now();
+        merged += dpAdded;
+      }
+    }
+
+    if (Array.isArray(compact.cb) && compact.cb.length > 0) {
+      const curCb = new Set(this.state.customBlocklist || []);
+      let cbAdded = 0;
+      for (const term of sanitizeStringList(compact.cb)) {
+        if (!curCb.has(term)) {
+          curCb.add(term);
+          cbAdded++;
+        }
+      }
+      if (cbAdded > 0) {
+        this.state.customBlocklist = [...curCb];
+        this.state.prefsUpdatedAt = Date.now();
+        merged += cbAdded;
+      }
+    }
+
     if (merged > 0) {
       this._syncedSinceBoot = true;
       this._needsWeightRebuild = true;
       this._backfillMetadata();
       this._rebuildLearnedWeightsIfNeeded();
+      this.tasteEpoch++;
       this.saveState();
     }
     return merged;
@@ -1539,9 +1613,38 @@ export class RecommendationEngine {
     return Boolean(nt && SEEDED_SEEN_NORMALIZED.has(nt));
   }
 
+  _itemMatchesTerm(item, rawTerm) {
+    const term = String(rawTerm || '').trim().toLowerCase();
+    if (!item || term.length < 2) return false;
+    const haystack = [
+      item.title || '',
+      item.director || '',
+      ...(item.actors || []),
+      ...(item.genres || []),
+      item.synopsis || ''
+    ]
+      .join(' ')
+      .toLowerCase();
+    if (term.length <= 4 && !term.includes(' ')) {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`\\b${escaped}\\b`, 'i').test(haystack);
+    }
+    return haystack.includes(term);
+  }
+
+  _matchesCustomBlocklist(item) {
+    const list = this.state.customBlocklist;
+    if (!Array.isArray(list) || list.length === 0) return false;
+    for (let i = 0; i < list.length; i++) {
+      if (this._itemMatchesTerm(item, list[i])) return true;
+    }
+    return false;
+  }
+
   _checkBlockedForRec(item, b, profileId = null) {
     if (!item) return true;
     if (profileId && !this._isEligibleForProfile(item, profileId)) return true;
+    if (this._matchesCustomBlocklist(item)) return true;
     if (this._isSeededSeen(item)) return true;
     if (b.seenIds.has(item.id)) return true;
     if (item.ids?.imdb && b.seenImdbs.has(item.ids.imdb)) return true;
@@ -1557,6 +1660,7 @@ export class RecommendationEngine {
 
   _checkBlockedForQuiz(item, b) {
     if (!item) return true;
+    if (this._matchesCustomBlocklist(item)) return true;
     if (this._isSeededSeen(item)) return true;
     if (b.quizBlockedIds.has(item.id)) return true;
     if (item.ids?.imdb && b.quizBlockedImdbs.has(item.ids.imdb)) return true;
@@ -1744,6 +1848,83 @@ export class RecommendationEngine {
     return out;
   }
 
+  getDisabledPlatforms() {
+    return Array.isArray(this.state.disabledPlatforms) ? [...this.state.disabledPlatforms] : [];
+  }
+
+  setPlatformEnabled(platformId, enabled) {
+    const pid = String(platformId || '').trim().toLowerCase();
+    if (!pid) return false;
+    const set = new Set(this.state.disabledPlatforms || []);
+    const had = set.has(pid);
+    if (enabled) set.delete(pid);
+    else set.add(pid);
+    if (had === set.has(pid)) return false;
+    this.state.disabledPlatforms = [...set];
+    this.state.prefsUpdatedAt = Date.now();
+    this.tasteEpoch++;
+    this.saveState();
+    return true;
+  }
+
+  getCustomBlocklist() {
+    return Array.isArray(this.state.customBlocklist) ? [...this.state.customBlocklist] : [];
+  }
+
+  countCustomBlockMatches(rawTerm) {
+    const term = String(rawTerm || '').trim().toLowerCase();
+    if (term.length < 2) return 0;
+    let count = 0;
+    for (let i = 0; i < this.items.length; i++) {
+      if (this._itemMatchesTerm(this.items[i], term)) count++;
+    }
+    return count;
+  }
+
+  addCustomBlockTerm(rawTerm) {
+    const term = String(rawTerm || '').trim().toLowerCase();
+    if (term.length < 2) return { added: false, term, matches: 0 };
+    const list = Array.isArray(this.state.customBlocklist) ? [...this.state.customBlocklist] : [];
+    const matches = this.countCustomBlockMatches(term);
+    if (list.includes(term)) return { added: false, term, matches };
+    list.unshift(term);
+    this.state.customBlocklist = list;
+    this.state.prefsUpdatedAt = Date.now();
+    this.tasteEpoch++;
+    this.saveState();
+    return { added: true, term, matches };
+  }
+
+  removeCustomBlockTerm(rawTerm) {
+    const term = String(rawTerm || '').trim().toLowerCase();
+    const list = Array.isArray(this.state.customBlocklist) ? this.state.customBlocklist : [];
+    const next = list.filter((t) => t !== term);
+    if (next.length === list.length) return false;
+    this.state.customBlocklist = next;
+    this.state.prefsUpdatedAt = Date.now();
+    this.tasteEpoch++;
+    this.saveState();
+    return true;
+  }
+
+  rebuildTasteModelNow() {
+    this._needsWeightRebuild = true;
+    const wasExtended = this._extendedLoaded;
+    this._extendedLoaded = true;
+    this._rebuildLearnedWeightsIfNeeded();
+    this._extendedLoaded = wasExtended;
+    this.tasteEpoch++;
+    this.saveState();
+  }
+
+  repairStorageMirror() {
+    this.saveState();
+  }
+
+  async getStorageDiagnostics() {
+    return getStorageDiagnostics();
+  }
+
   getStats() {
     const allRatings = Object.values(this.state.ratings);
     const ratedCount = allRatings.filter((r) => RATING_META[r.rating]?.seen).length;
@@ -1755,6 +1936,8 @@ export class RecommendationEngine {
       lovedCount,
       myListCount,
       notInterestedCount,
+      customBlockCount: (this.state.customBlocklist || []).length,
+      disabledPlatformCount: (this.state.disabledPlatforms || []).length,
       totalCatalog: this.items.length
     };
   }
@@ -1763,17 +1946,95 @@ export class RecommendationEngine {
     return JSON.stringify(this.state, null, 2);
   }
 
-  importBackup(jsonText) {
-    const parsed = JSON.parse(jsonText);
+  /**
+   * Restores a JSON backup file OR a pasted #sync=... URL.
+   * Defaults to safe 'merge' mode so importing never wipes existing ratings unless explicitly requested.
+   */
+  importBackup(rawText, { mode = 'merge' } = {}) {
+    const text = String(rawText || '').trim();
+    if (!text) throw new Error('Backup is empty');
+
+    // Support pasting a #sync=... URL or raw sync hash directly
+    if (text.includes('#sync=')) {
+      const merged = this.importSyncHash(text);
+      if (merged === 0 && !decodeSyncHash(text)) {
+        throw new Error('Invalid sync link');
+      }
+      return { kind: 'sync', merged };
+    }
+
+    const parsed = JSON.parse(text);
     if (!parsed || typeof parsed !== 'object' || !parsed.ratings) {
       throw new Error('Invalid backup file');
     }
-    this.state = normalizeState(parsed);
+    const incoming = normalizeState(parsed);
+
+    if (mode === 'replace') {
+      this.state = incoming;
+      this._backfillMetadata();
+      this._reconcileByImdb();
+      this.rebuildTasteModelNow();
+      return { kind: 'replace', merged: countUserSignals(this.state) };
+    }
+
+    // Safe merge mode: combine incoming ratings, notInterested, myList, and preferences without losing existing work
+    let merged = 0;
+    for (const [id, entry] of Object.entries(incoming.ratings || {})) {
+      if (!entry?.rating || !RATING_META[entry.rating]) continue;
+      const prev = this.state.ratings[id];
+      const prevSeen = Boolean(RATING_META[prev?.rating]?.seen);
+      const curSeen = Boolean(RATING_META[entry.rating]?.seen);
+      if (!prev || (curSeen && !prevSeen) || (curSeen === prevSeen && (entry.timestamp || 0) > (prev.timestamp || 0))) {
+        this.state.ratings[id] = { ...entry };
+        delete this.state.tombstones[`r:${id}`];
+        merged++;
+      }
+    }
+
+    for (const [id, ts] of Object.entries(incoming.notInterested?.me || {})) {
+      if (!this.state.notInterested.me[id]) {
+        const stamp = Number(ts) || Date.now();
+        this.state.notInterested.me[id] = stamp;
+        this.state.notInterested.jess[id] = stamp;
+        this.state.notInterested.parents[id] = stamp;
+        if (incoming.notInterestedMeta?.[id]) {
+          this.state.notInterestedMeta[id] = { ...incoming.notInterestedMeta[id] };
+        }
+        delete this.state.tombstones[`ni:${id}`];
+        merged++;
+      }
+    }
+
+    for (const entry of incoming.myList || []) {
+      if (!entry?.id) continue;
+      if (!this.isInMyList(entry.id) && !RATING_META[this.state.ratings[entry.id]?.rating]?.seen && !this.state.notInterested.me[entry.id]) {
+        this.state.myList.push({ ...entry });
+        delete this.state.tombstones[`ml:${entry.id}`];
+        merged++;
+      }
+    }
+
+    if ((incoming.disabledPlatforms || []).length > 0) {
+      const dp = new Set([...(this.state.disabledPlatforms || []), ...incoming.disabledPlatforms]);
+      if (dp.size !== (this.state.disabledPlatforms || []).length) {
+        this.state.disabledPlatforms = [...dp];
+        this.state.prefsUpdatedAt = Date.now();
+        merged++;
+      }
+    }
+    if ((incoming.customBlocklist || []).length > 0) {
+      const cb = new Set([...(this.state.customBlocklist || []), ...incoming.customBlocklist]);
+      if (cb.size !== (this.state.customBlocklist || []).length) {
+        this.state.customBlocklist = [...cb];
+        this.state.prefsUpdatedAt = Date.now();
+        merged++;
+      }
+    }
+
     this._backfillMetadata();
     this._reconcileByImdb();
-    this._needsWeightRebuild = true;
-    this._rebuildLearnedWeightsIfNeeded();
-    this.saveState();
+    this.rebuildTasteModelNow();
+    return { kind: 'merge', merged };
   }
 
   resetAll() {

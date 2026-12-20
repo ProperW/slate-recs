@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js?v=12';
+import { createMediaCard } from './card.js?v=13';
 
 export class RecsView {
   constructor(container, { engine, mediaType, onOpenDetail, onShowUndo, onStateChange }) {
@@ -127,6 +127,7 @@ export class RecsView {
       const card = createMediaCard(item, {
         mode: 'rec',
         inMyList: this.engine.isInMyList(item.id),
+        disabledPlatforms: this.engine.getDisabledPlatforms(),
         onOpenDetail: (it) => this.onOpenDetail(it, { context: this.profileId }),
         onRate: (it, rating) => this.handleRate(it, rating, slot),
         onToggleMyList: (it) => this.handleToggleMyList(it, slot)

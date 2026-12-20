@@ -1,0 +1,33 @@
+name: Refresh Streaming Availability & New Releases (Monthly)
+
+on:
+  schedule:
+    - cron: '0 10 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh streaming platforms & ingest new vetted movies/shows
+        run: python3 scripts/build_universe.py
+      - name: Verify catalog integrity & engine invariants
+        run: |
+          python3 scripts/verify_catalog.py
+          node scripts/verify_app.mjs
+      - name: Commit updated catalogs if changed
+        run: |
+          if ! git diff --quiet data/catalog.json data/catalog-extended.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/catalog.json data/catalog-extended.json
+            git commit -m "chore: monthly streaming & new-release catalog refresh"
+            git push
+          fi

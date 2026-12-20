@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js?v=12';
+import { createMediaCard } from './card.js?v=13';
 
 export class MyListView {
   constructor(container, { engine, onOpenDetail, onShowUndo, onStateChange }) {
@@ -54,6 +54,7 @@ export class MyListView {
       const card = createMediaCard(item, {
         mode: 'mylist',
         inMyList: true,
+        disabledPlatforms: this.engine.getDisabledPlatforms(),
         onOpenDetail: (it) => this.onOpenDetail(it, { context: 'mylist' }),
         onRate: (it, rating) => this.handleRate(it, rating, slot),
         onToggleMyList: (it) => this.handleRemove(it, slot)

@@ -213,10 +213,28 @@ export function getPlatformUrl(platformId, item) {
   return def ? def.searchUrl(item.title) : `https://www.justwatch.com/us/search?q=${encodeURIComponent(item.title)}`;
 }
 
-export function formatWatchPill(item) {
-  if (item.subscriptions && item.subscriptions.length > 0) {
-    const first = PLATFORMS[item.subscriptions[0]];
-    const extra = item.subscriptions.length > 1 ? ` +${item.subscriptions.length - 1}` : '';
+export const SUBSCRIPTION_PLATFORM_IDS = [
+  'netflix',
+  'max',
+  'apple_tv_plus',
+  'prime',
+  'hulu',
+  'disney_plus',
+  'peacock',
+  'paramount_plus',
+  'tubi'
+];
+
+export function getEffectiveSubscriptions(item, disabledPlatforms = []) {
+  const disabled = disabledPlatforms instanceof Set ? disabledPlatforms : new Set(disabledPlatforms || []);
+  return (item?.subscriptions || []).filter((pid) => PLATFORMS[pid] && !disabled.has(pid));
+}
+
+export function formatWatchPill(item, disabledPlatforms = []) {
+  const activeSubs = getEffectiveSubscriptions(item, disabledPlatforms);
+  if (activeSubs.length > 0) {
+    const first = PLATFORMS[activeSubs[0]];
+    const extra = activeSubs.length > 1 ? ` +${activeSubs.length - 1}` : '';
     return {
       isFree: true,
       label: `${first ? first.name : 'Included'}${extra}`

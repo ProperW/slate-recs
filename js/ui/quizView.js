@@ -1,4 +1,4 @@
-import { createMediaCard } from './card.js?v=12';
+import { createMediaCard } from './card.js?v=13';
 
 export class QuizView {
   constructor(container, { engine, onOpenDetail, onStateChange }) {

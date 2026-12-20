@@ -1,4 +1,4 @@
-name: Refresh Live Rent & Buy Pricing
+name: Refresh Live Rent, Buy & Ratings (Weekly)
 
 on:
   schedule:
@@ -16,14 +16,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh US Apple TV pricing
+      - name: Refresh US Apple TV pricing and IMDb ratings
         run: python3 scripts/refresh_prices.py
-      - name: Commit updated catalog if changed
+      - name: Verify catalog integrity & engine invariants
         run: |
-          if ! git diff --quiet data/catalog.json; then
+          python3 scripts/verify_catalog.py
+          node scripts/verify_app.mjs
+      - name: Commit updated catalogs if changed
+        run: |
+          if ! git diff --quiet data/catalog.json data/catalog-extended.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/catalog.json
-            git commit -m "chore: refresh live US pricing in catalog"
+            git add data/catalog.json data/catalog-extended.json
+            git commit -m "chore: refresh live US pricing and IMDb ratings"
             git push
           fi

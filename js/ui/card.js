@@ -1,4 +1,4 @@
-import { formatWatchPill } from '../platforms.js?v=12';
+import { formatWatchPill } from '../platforms.js?v=13';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -7,6 +7,24 @@ export function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+/**
+ * Attaches a multi-stage fallback to poster/backdrop images so an unreachable or retired
+ * external CDN URL never renders a broken browser icon.
+ */
+export function attachImageFallback(imgEl, fallbackUrl, containerEl = null) {
+  if (!imgEl) return;
+  let triedFallback = false;
+  imgEl.addEventListener('error', () => {
+    if (!triedFallback && fallbackUrl && imgEl.src !== fallbackUrl) {
+      triedFallback = true;
+      imgEl.src = fallbackUrl;
+      return;
+    }
+    imgEl.classList.add('is-broken');
+    if (containerEl) containerEl.classList.add('is-poster-fallback');
+  });
 }
 
 const ICONS = {
@@ -86,7 +104,7 @@ export function renderRatingDockHtml(itemId, { mode = 'rec', inMyList = false } 
  */
 export function createMediaCard(
   item,
-  { mode = 'rec', inMyList = false, onRate, onToggleMyList, onOpenDetail } = {}
+  { mode = 'rec', inMyList = false, disabledPlatforms = [], onRate, onToggleMyList, onOpenDetail } = {}
 ) {
   const card = document.createElement('article');
   card.className = `media-card ${mode === 'quiz' ? 'media-card--quiz' : 'media-card--rec'}`;
@@ -94,7 +112,7 @@ export function createMediaCard(
 
   const genresStr = (item.genres || []).join(' · ');
   const actorsStr = (item.actors || []).slice(0, 4).join(', ');
-  const watchPill = mode !== 'quiz' ? formatWatchPill(item) : null;
+  const watchPill = mode !== 'quiz' ? formatWatchPill(item, disabledPlatforms) : null;
   const typeLabel = item.type === 'tv' ? 'TV Show' : 'Movie';
   const showTypePrefix = mode === 'quiz' || mode === 'mylist';
 
@@ -130,6 +148,9 @@ export function createMediaCard(
   `;
 
   const visual = card.querySelector('.media-card-visual');
+  const posterImg = card.querySelector('.media-card-poster');
+  attachImageFallback(posterImg, item.backdrop, visual);
+
   const open = () => onOpenDetail && onOpenDetail(item);
   visual.addEventListener('click', open);
   visual.addEventListener('keydown', (e) => {

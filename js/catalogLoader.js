@@ -61,7 +61,7 @@ export function expandCompactItem(r) {
 
 export async function loadExtendedCatalog() {
   try {
-    const res = await fetch('./data/catalog-extended.json?v=12', { cache: 'no-cache' });
+    const res = await fetch('./data/catalog-extended.json?v=13', { cache: 'no-cache' });
     if (!res.ok) return [];
     const data = await res.json();
     const out = [];
@@ -69,6 +69,7 @@ export async function loadExtendedCatalog() {
       const expanded = expandCompactItem(raw);
       if (expanded) out.push(expanded);
     }
+    out.updatedAt = data.updatedAt || null;
     return out;
   } catch {
     return [];

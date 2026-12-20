@@ -638,3 +638,303 @@
   color: var(--ink-muted);
   text-align: center;
 }
+
+.watch-verify-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.16s ease;
+}
+
+.watch-verify-link:hover {
+  color: var(--accent);
+}
+
+/* Grouped Settings Controls & Sub-Screens */
+.settings-section-label {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.settings-section-label:first-of-type {
+  margin-top: 2px;
+}
+
+.settings-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-row-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.settings-note {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+/* Search Input inside Rated Titles / Not Interested */
+.rated-search-input,
+.blocklist-input,
+.paste-restore-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.rated-search-input {
+  margin-bottom: 10px;
+}
+
+.rated-search-input:focus,
+.blocklist-input:focus,
+.paste-restore-textarea:focus {
+  border-color: var(--accent);
+}
+
+/* My Subscriptions Toggle List */
+.sub-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 58dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sub-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+}
+
+.sub-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.sub-toggle-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sub-toggle-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sub-toggle-name {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 27px;
+  flex-shrink: 0;
+}
+
+.ios-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.ios-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.ios-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s var(--ease-spring);
+}
+
+.ios-switch input:checked + .ios-switch-track {
+  background: var(--free-green);
+}
+
+.ios-switch input:checked + .ios-switch-track::after {
+  transform: translateX(19px);
+}
+
+/* Custom Blocklist */
+.blocklist-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.blocklist-add-btn {
+  flex-shrink: 0;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--ink-inverse);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.blocklist-add-btn:active {
+  transform: scale(0.95);
+}
+
+.blocklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 48dvh;
+  overflow-y: auto;
+}
+
+.blocklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+}
+
+.blocklist-term {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.blocklist-count {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* App Health & Diagnostics Panel */
+.health-card {
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.health-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.health-label {
+  color: var(--ink-secondary);
+}
+
+.health-val {
+  font-weight: 650;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.health-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.health-badge--ok {
+  background: var(--free-green-bg);
+  color: var(--free-green);
+}
+
+.health-badge--warn {
+  background: var(--rate-meh-bg);
+  color: var(--rate-meh);
+}
+
+/* Paste Restore Box */
+.paste-restore-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.paste-restore-textarea {
+  min-height: 92px;
+  resize: vertical;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.paste-restore-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.paste-restore-btns .primary-pill-btn,
+.paste-restore-btns .secondary-pill-btn {
+  flex: 1;
+  margin-top: 0;
+  text-align: center;
+}

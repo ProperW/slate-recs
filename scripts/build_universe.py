@@ -562,14 +562,12 @@ def extract_offers(offers):
                 store_links[STORE_PKG_MAP[short]] = url
 
     links = {}
-    if subs:
-        for s in subs:
-            if s in sub_links:
-                links[s] = sub_links[s]
-    else:
-        for k in ("apple_tv", "prime", "youtube"):
-            if k in store_links:
-                links[k] = store_links[k]
+    for k in ("apple_tv", "prime", "youtube"):
+        if k in store_links:
+            links[k] = store_links[k]
+    for s in subs:
+        if s in sub_links:
+            links[s] = sub_links[s]
 
     return subs, rent_price, buy_price, links
 
@@ -877,15 +875,16 @@ def passes_filters(node, existing_imdbs, existing_titles):
         "im": round(float(imdb), 1),
         "iv": int(votes),
     }
+    is_english_country = bool(countries) and any(cc in ENGLISH_COUNTRIES for cc in countries)
     if bd_path:
         rec["bd"] = bd_path
     if rt is not None:
         rec["rt"] = int(rt)
     if subs:
         rec["su"] = subs
-    if rent_price is not None and not subs:
+    if rent_price is not None:
         rec["rp"] = rent_price
-    if buy_price is not None and not subs:
+    if buy_price is not None:
         rec["bp"] = buy_price
     if links:
         rec["lk"] = links
@@ -893,23 +892,83 @@ def passes_filters(node, existing_imdbs, existing_titles):
         rec["iid"] = imdb_id
     if seasons:
         rec["sn"] = f"{seasons} season{'s' if seasons != 1 else ''}"
+    if not is_english_country:
+        rec["ne"] = 1
 
     return rec
 
 
+def _still_passes_safety(rec):
+    """Safety guard when preserving previously indexed extended items across future refreshes."""
+    title = rec.get("ti") or ""
+    synopsis = rec.get("s") or ""
+    imdb_id = rec.get("iid") or ""
+    if title.lower().strip() in BLOCKED_TITLES:
+        return False
+    if BLOCKED_SYNOPSIS_RE.search(title) or BLOCKED_SYNOPSIS_RE.search(synopsis):
+        return False
+    if imdb_id not in HOLLYWOOD_IN_COFINANCE_ALLOW:
+        blob = f"{title} {synopsis}"
+        if INDIC_SCRIPT_RE.search(blob) or INDIAN_HINDU_RE.search(blob):
+            return False
+    for person in list(rec.get("a") or []) + ([rec.get("d")] if rec.get("d") else []):
+        if person and person.lower().strip() in BLOCKED_PEOPLE:
+            return False
+    return True
+
+
+def _atomic_write_json(path, obj, compact=False):
+    import os
+    import tempfile
+
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp_path = tempfile.mkstemp(prefix=".slate_cat_", suffix=".json", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            if compact:
+                json.dump(obj, f, separators=(",", ":"), ensure_ascii=False)
+            else:
+                json.dump(obj, f, indent=2, ensure_ascii=False)
+                f.write("\n")
+        with open(tmp_path, "r", encoding="utf-8") as vf:
+            json.load(vf)
+        os.replace(tmp_path, path)
+    except Exception:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+        raise
+
+
 def main():
+    import os
+
     with open("data/catalog.json", "r", encoding="utf-8") as f:
         base_cat = json.load(f)
     base_items = base_cat["items"]
 
-    existing_imdbs = {it.get("ids", {}).get("imdb") for it in base_items if it.get("ids", {}).get("imdb")}
+    base_by_imdb = {it["ids"]["imdb"]: it for it in base_items if it.get("ids", {}).get("imdb")}
+    existing_imdbs = set(base_by_imdb.keys())
     existing_titles = {
         (it["type"], re.sub(r"[^a-z0-9]", "", it["title"].lower().split("(")[0]), int(it["year"]))
         for it in base_items
     }
 
+    # Load previous extended catalog so saved user items (My List / Rated) never vanish if a title slips down popularity
+    prev_extended = {}
+    if os.path.exists("data/catalog-extended.json"):
+        try:
+            with open("data/catalog-extended.json", "r", encoding="utf-8") as pf:
+                for old_rec in json.load(pf).get("items", []):
+                    if old_rec.get("id") and _still_passes_safety(old_rec):
+                        prev_extended[old_rec["id"]] = old_rec
+        except Exception as exc:
+            print(f"[WARN] Could not read previous catalog-extended.json: {exc}")
+
+    # Future-proof dynamic year ceiling so Slate ingests 2027, 2028, 2030+ releases automatically forever
+    max_year = datetime.now(timezone.utc).year + 1
+
     movie_slices = [
-        ({"objectTypes": ["MOVIE"], "imdbScore": {"min": 6.4}, "releaseYear": {"min": 2025, "max": 2027}}, 450),
+        ({"objectTypes": ["MOVIE"], "imdbScore": {"min": 6.4}, "releaseYear": {"min": 2025, "max": max_year}}, 550),
         ({"objectTypes": ["MOVIE"], "imdbScore": {"min": 6.5}, "releaseYear": {"min": 2022, "max": 2024}}, 550),
         ({"objectTypes": ["MOVIE"], "imdbScore": {"min": 6.6}, "releaseYear": {"min": 2018, "max": 2021}}, 550),
         ({"objectTypes": ["MOVIE"], "imdbScore": {"min": 6.6}, "releaseYear": {"min": 2014, "max": 2017}}, 550),
@@ -926,7 +985,7 @@ def main():
     ]
 
     tv_slices = [
-        ({"objectTypes": ["SHOW"], "imdbScore": {"min": 7.1}, "releaseYear": {"min": 2024, "max": 2027}}, 400),
+        ({"objectTypes": ["SHOW"], "imdbScore": {"min": 7.1}, "releaseYear": {"min": 2024, "max": max_year}}, 500),
         ({"objectTypes": ["SHOW"], "imdbScore": {"min": 7.2}, "releaseYear": {"min": 2021, "max": 2023}}, 450),
         ({"objectTypes": ["SHOW"], "imdbScore": {"min": 7.3}, "releaseYear": {"min": 2017, "max": 2020}}, 450),
         ({"objectTypes": ["SHOW"], "imdbScore": {"min": 7.4}, "releaseYear": {"min": 2012, "max": 2016}}, 400),
@@ -940,12 +999,51 @@ def main():
 
     seen_ids = set()
     extended = []
+    curated_refreshed = 0
+    seen_curated_imdbs = set()
 
-    print("Fetching & vetting Movies across all eras...")
+    def maybe_update_curated(node):
+        nonlocal curated_refreshed
+        c = node.get("content") or {}
+        imdb_id = (c.get("externalIds") or {}).get("imdbId")
+        if not imdb_id or imdb_id not in base_by_imdb or imdb_id in seen_curated_imdbs:
+            return
+        seen_curated_imdbs.add(imdb_id)
+        item = base_by_imdb[imdb_id]
+        subs, rent_price, buy_price, links = extract_offers(node.get("offers"))
+        changed = False
+        if item.get("subscriptions") != subs:
+            item["subscriptions"] = subs
+            changed = True
+        if rent_price is not None and item.get("rentPrice") != rent_price:
+            item["rentPrice"] = rent_price
+            changed = True
+        if buy_price is not None and item.get("buyPrice") != buy_price:
+            item["buyPrice"] = buy_price
+            changed = True
+        merged_links = dict(item.get("links") or {})
+        for k, v in links.items():
+            # Preserve direct iTunes Apple TV links when already present
+            if k == "apple_tv" and merged_links.get("apple_tv", "").startswith("https://tv.apple.com/us/"):
+                continue
+            if merged_links.get(k) != v:
+                merged_links[k] = v
+                changed = True
+        item["links"] = merged_links
+        scoring = c.get("scoring") or {}
+        rt = scoring.get("tomatoMeter")
+        if rt is not None and item.get("ratings", {}).get("rtCritics") != int(rt):
+            item.setdefault("ratings", {})["rtCritics"] = int(rt)
+            changed = True
+        if changed:
+            curated_refreshed += 1
+
+    print(f"Fetching & vetting Movies across all eras (through {max_year})...")
     for idx, (flt, limit) in enumerate(movie_slices, 1):
         raw = fetch_jw_slice(flt, limit)
         added = 0
         for node in raw:
+            maybe_update_curated(node)
             rec = passes_filters(node, existing_imdbs, existing_titles)
             if rec and rec["id"] not in seen_ids:
                 seen_ids.add(rec["id"])
@@ -955,11 +1053,12 @@ def main():
                 added += 1
         print(f"  Movie slice {idx}/{len(movie_slices)}: fetched {len(raw)} -> kept +{added} (total ext={len(extended)})")
 
-    print("\nFetching & vetting TV Shows across all eras...")
+    print(f"\nFetching & vetting TV Shows across all eras (through {max_year})...")
     for idx, (flt, limit) in enumerate(tv_slices, 1):
         raw = fetch_jw_slice(flt, limit)
         added = 0
         for node in raw:
+            maybe_update_curated(node)
             rec = passes_filters(node, existing_imdbs, existing_titles)
             if rec and rec["id"] not in seen_ids:
                 seen_ids.add(rec["id"])
@@ -968,6 +1067,27 @@ def main():
                 extended.append(rec)
                 added += 1
         print(f"  TV slice {idx}/{len(tv_slices)}: fetched {len(raw)} -> kept +{added} (total ext={len(extended)})")
+
+    # Circuit breaker: refuse to overwrite if JustWatch returned far fewer titles than expected
+    if len(extended) < 1800:
+        raise RuntimeError(
+            f"JustWatch returned only {len(extended)} fresh titles (< 1800 safety floor). "
+            "Preserving existing catalogs untouched."
+        )
+
+    # Preserve previously vetted extended items not returned in this month's top-N slices
+    preserved = 0
+    for old_id, old_rec in prev_extended.items():
+        if old_id in seen_ids:
+            continue
+        old_imdb = old_rec.get("iid")
+        if old_imdb and old_imdb in existing_imdbs:
+            continue
+        seen_ids.add(old_id)
+        if old_imdb:
+            existing_imdbs.add(old_imdb)
+        extended.append(old_rec)
+        preserved += 1
 
     # Sort by quality * popularity so top titles appear cleanly
     extended.sort(key=lambda r: (r["im"] * 2.0 + min(3.0, r["iv"] / 150000.0)), reverse=True)
@@ -982,21 +1102,26 @@ def main():
             sum(1 for x in lst if "parents" in x["p"]),
         )
 
-    print(f"\n=== EXTENDED CATALOG SUMMARY ===")
+    print("\n=== EXTENDED CATALOG SUMMARY ===")
     print(f"Extended Movies: {len(movies_ext)} | me/jess/parents = {prof_counts(movies_ext)}")
     print(f"Extended TV:     {len(tv_ext)} | me/jess/parents = {prof_counts(tv_ext)}")
-    print(f"COMBINED WITH 158 CURATED: {len(base_items) + len(extended)} total titles!")
+    print(f"Preserved legacy extended items: {preserved} | Curated streaming updates: {curated_refreshed}")
+    print(f"COMBINED WITH {len(base_items)} CURATED: {len(base_items) + len(extended)} total titles!")
+
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if curated_refreshed > 0:
+        base_cat["updatedAt"] = today
+        _atomic_write_json("data/catalog.json", base_cat, compact=False)
 
     out_obj = {
         "version": 1,
-        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "updatedAt": today,
         "count": len(extended),
         "items": extended,
     }
-    with open("data/catalog-extended.json", "w", encoding="utf-8") as f:
-        json.dump(out_obj, f, separators=(",", ":"), ensure_ascii=False)
+    _atomic_write_json("data/catalog-extended.json", out_obj, compact=True)
 
-    import gzip, os
+    import gzip
     raw_bytes = os.path.getsize("data/catalog-extended.json")
     with open("data/catalog-extended.json", "rb") as f:
         gz_bytes = len(gzip.compress(f.read(), compresslevel=6))

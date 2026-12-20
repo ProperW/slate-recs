@@ -156,12 +156,83 @@ export async function readAllDurableStates() {
 }
 
 /**
- * Encodes compact user selections (ratings, My List, Not Interested) into a shareable
- * URL hash payload (#sync=...) for moving/merging between Safari & Home Screen PWA.
+ * Probes each of the 3 durable storage layers independently for Settings -> App Health.
+ */
+export async function getStorageDiagnostics() {
+  let localAvailable = false;
+  let localState = null;
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localAvailable = true;
+      localState = readLocalState();
+    }
+  } catch {
+    localAvailable = false;
+  }
+
+  let idbAvailable = false;
+  let idbState = null;
+  try {
+    if (typeof indexedDB !== 'undefined') {
+      const db = await openIDB();
+      idbAvailable = Boolean(db);
+      idbState = await readIDBState();
+    }
+  } catch {
+    idbAvailable = false;
+  }
+
+  let cacheAvailable = false;
+  let cacheState = null;
+  try {
+    if (typeof caches !== 'undefined') {
+      await caches.open(USER_STATE_CACHE);
+      cacheAvailable = true;
+      cacheState = await readCacheBackup();
+    }
+  } catch {
+    cacheAvailable = false;
+  }
+
+  let persisted = null;
+  try {
+    if (navigator.storage && typeof navigator.storage.persisted === 'function') {
+      persisted = await navigator.storage.persisted();
+    }
+  } catch {
+    persisted = null;
+  }
+
+  return {
+    localStorage: {
+      ok: localAvailable,
+      hasData: Boolean(localState),
+      signals: countUserSignals(localState),
+      updatedAt: localState?.updatedAt || 0
+    },
+    indexedDB: {
+      ok: idbAvailable,
+      hasData: Boolean(idbState),
+      signals: countUserSignals(idbState),
+      updatedAt: idbState?.updatedAt || 0
+    },
+    cacheStorage: {
+      ok: cacheAvailable,
+      hasData: Boolean(cacheState),
+      signals: countUserSignals(cacheState),
+      updatedAt: cacheState?.updatedAt || 0
+    },
+    persisted
+  };
+}
+
+/**
+ * Encodes compact user selections (ratings, My List, Not Interested, preferences) into a
+ * shareable URL hash payload (#sync=...) for moving/merging between Safari & Home Screen PWA.
  */
 export function encodeSyncHash(state) {
   const compact = {
-    v: 2,
+    v: 3,
     r: {},
     ni: { me: [], jess: [], parents: [] },
     ml: []
@@ -176,6 +247,13 @@ export function encodeSyncHash(state) {
   }
   compact.ml = (state.myList || []).map((e) => [e.id, e.context || 'me', e.imdb || '']);
 
+  if (Array.isArray(state.disabledPlatforms) && state.disabledPlatforms.length > 0) {
+    compact.dp = [...state.disabledPlatforms];
+  }
+  if (Array.isArray(state.customBlocklist) && state.customBlocklist.length > 0) {
+    compact.cb = [...state.customBlocklist];
+  }
+
   const json = JSON.stringify(compact);
   const bytes = new TextEncoder().encode(json);
   let bin = '';
@@ -185,9 +263,11 @@ export function encodeSyncHash(state) {
 }
 
 export function decodeSyncHash(hashStr) {
-  if (!hashStr || !hashStr.startsWith('#sync=')) return null;
+  if (!hashStr || typeof hashStr !== 'string') return null;
+  const idx = hashStr.indexOf('#sync=');
+  if (idx === -1) return null;
   try {
-    let b64 = hashStr.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+    let b64 = hashStr.slice(idx + 6).trim().replace(/-/g, '+').replace(/_/g, '/');
     while (b64.length % 4) b64 += '=';
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);

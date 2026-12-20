@@ -1,6 +1,6 @@
-import { PLATFORMS, getPlatformUrl } from '../platforms.js?v=12';
-import { fetchLiveApplePricing } from '../liveLookup.js?v=12';
-import { escapeHtml, renderRatingDockHtml } from './card.js?v=12';
+import { PLATFORMS, getPlatformUrl, getEffectiveSubscriptions } from '../platforms.js?v=13';
+import { fetchLiveApplePricing } from '../liveLookup.js?v=13';
+import { escapeHtml, renderRatingDockHtml, attachImageFallback } from './card.js?v=13';
 
 const RATING_ICONS = {
   imdb: `<svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F5C518" d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>`,
@@ -40,9 +40,10 @@ export class DetailSheet {
     this.backdropEl.classList.add('is-open');
     document.body.style.overflow = 'hidden';
 
-    // Silently check live Apple TV US rent/buy prices if not included free on major subscriptions
-    const hasFreeSubs = item.subscriptions && item.subscriptions.length > 0;
-    if (!hasFreeSubs && item.ids?.itunes) {
+    // Silently check live Apple TV US rent/buy prices if not included free on user's active subscriptions
+    const disabled = this.engine ? this.engine.getDisabledPlatforms() : [];
+    const activeSubs = getEffectiveSubscriptions(item, disabled);
+    if (activeSubs.length === 0 && item.ids?.itunes) {
       fetchLiveApplePricing(item).then((live) => {
         if (live && this.isOpen() && this.currentItem?.id === item.id) {
           this.renderWatchSection(item, live);
@@ -201,6 +202,9 @@ export class DetailSheet {
       </div>
     `;
 
+    attachImageFallback(this.sheetEl.querySelector('.sheet-hero-bg'), item.poster);
+    attachImageFallback(this.sheetEl.querySelector('.sheet-poster-thumb'), item.backdrop);
+
     this.sheetEl.querySelector('.sheet-close-btn').addEventListener('click', () => this.close());
     this.renderWatchSection(item, liveData);
 
@@ -235,7 +239,15 @@ export class DetailSheet {
     const container = this.sheetEl.querySelector('#sheet-watch-section');
     if (!container) return;
 
-    const subs = (item.subscriptions || []).filter((pid) => PLATFORMS[pid]);
+    const disabled = this.engine ? this.engine.getDisabledPlatforms() : [];
+    const subs = getEffectiveSubscriptions(item, disabled);
+    const justWatchUrl = `https://www.justwatch.com/us/search?q=${encodeURIComponent(item.title)}`;
+
+    const verifyFooter = `
+      <a class="watch-verify-link" href="${escapeHtml(justWatchUrl)}" target="_blank" rel="noopener noreferrer">
+        Check live streaming on JustWatch ↗
+      </a>
+    `;
 
     if (subs.length > 0) {
       const tilesHtml = subs
@@ -268,6 +280,7 @@ export class DetailSheet {
           <span class="watch-badge-free">Free with Subscriptions</span>
         </div>
         <div class="platform-list">${tilesHtml}</div>
+        ${verifyFooter}
       `;
       return;
     }
@@ -314,9 +327,10 @@ export class DetailSheet {
     container.innerHTML = `
       <div class="watch-section-head">
         <h3 class="watch-section-label">Rent or Buy</h3>
-        <span class="watch-badge-rent">Not on Free Subs</span>
+        <span class="watch-badge-rent">Not on Your Subs</span>
       </div>
       <div class="platform-list">${tilesHtml}</div>
+      ${verifyFooter}
     `;
   }
 }
