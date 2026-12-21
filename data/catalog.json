@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-21",
   "count": 158,
   "items": [
     {
@@ -35,7 +35,7 @@
         "peacock"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70065114",
         "apple_tv": "https://itunes.apple.com/us/movie/3-10-to-yuma/id272813092?uo=4"
@@ -51,7 +51,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 355700,
+        "imdbVotes": 355822,
         "rtCritics": 90,
         "rtCertified": true,
         "rtAudience": 86,
@@ -108,7 +108,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 381259,
+        "imdbVotes": 381403,
         "rtCritics": 95,
         "rtCertified": true,
         "rtAudience": 85,
@@ -150,7 +150,7 @@
         "hulu"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 17.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60022287",
         "apple_tv": "https://itunes.apple.com/us/movie/tombstone/id188703703?uo=4"
@@ -166,7 +166,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 197529,
+        "imdbVotes": 197696,
         "rtCritics": 77,
         "rtCertified": true,
         "rtAudience": 93,
@@ -205,7 +205,7 @@
         "paramount_plus"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 6.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70071613",
         "apple_tv": "https://itunes.apple.com/us/movie/no-country-for-old-men/id1520280566?uo=4"
@@ -221,7 +221,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 1226497,
+        "imdbVotes": 1227590,
         "rtCritics": 93,
         "rtCertified": true,
         "rtAudience": 86,
@@ -273,7 +273,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 86130,
+        "imdbVotes": 86182,
         "rtCritics": 79,
         "rtCertified": true,
         "rtAudience": 84,
@@ -311,7 +311,7 @@
         "max"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/unforgiven/id273937379?uo=4"
       },
@@ -325,7 +325,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 476107,
+        "imdbVotes": 476369,
         "rtCritics": 96,
         "rtCertified": true,
         "rtAudience": 93,
@@ -377,7 +377,7 @@
       },
       "ratings": {
         "imdb": 7.2,
-        "imdbVotes": 110275,
+        "imdbVotes": 110334,
         "rtCritics": 71,
         "rtAudience": 77,
         "metacritic": 65
@@ -431,7 +431,7 @@
       },
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 971379,
+        "imdbVotes": 972037,
         "rtCritics": 78,
         "rtCertified": true,
         "rtAudience": 84,
@@ -469,7 +469,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/wind-river-2017/id1262612981?uo=4"
       },
@@ -483,7 +483,7 @@
       },
       "ratings": {
         "imdb": 7.7,
-        "imdbVotes": 324273,
+        "imdbVotes": 324602,
         "rtCritics": 87,
         "rtCertified": true,
         "rtAudience": 90,
@@ -538,7 +538,7 @@
       },
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 262033,
+        "imdbVotes": 262175,
         "rtCritics": 86,
         "rtCertified": true,
         "rtAudience": 80,
@@ -578,7 +578,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 12.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/1917/id1490807532?uo=4"
       },
@@ -592,7 +592,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 795100,
+        "imdbVotes": 795822,
         "rtCritics": 88,
         "rtCertified": true,
         "rtAudience": 88,
@@ -649,7 +649,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 835443,
+        "imdbVotes": 836060,
         "rtCritics": 92,
         "rtCertified": true,
         "rtAudience": 81,
@@ -702,7 +702,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 352105,
+        "imdbVotes": 352522,
         "rtCritics": 90,
         "rtCertified": true,
         "rtAudience": 90,
@@ -757,7 +757,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 292606,
+        "imdbVotes": 292930,
         "rtCritics": 93,
         "rtCertified": true,
         "rtAudience": 86,
@@ -798,7 +798,7 @@
         "paramount_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/the-big-short/id1061320456?uo=4"
       },
@@ -812,7 +812,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 553195,
+        "imdbVotes": 553620,
         "rtCritics": 89,
         "rtCertified": true,
         "rtAudience": 88,
@@ -850,7 +850,7 @@
         "paramount_plus"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70044686",
         "apple_tv": "https://itunes.apple.com/us/movie/zodiac/id268162808?uo=4"
@@ -866,7 +866,7 @@
       },
       "ratings": {
         "imdb": 7.7,
-        "imdbVotes": 700821,
+        "imdbVotes": 701588,
         "rtCritics": 90,
         "rtCertified": true,
         "rtAudience": 78,
@@ -904,7 +904,7 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/ZmtBhwgIEODW44yAruy2QA/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70253165",
         "apple_tv": "https://itunes.apple.com/us/movie/rush/id700911218?uo=4"
@@ -920,7 +920,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 571574,
+        "imdbVotes": 571983,
         "rtCritics": 89,
         "rtCertified": true,
         "rtAudience": 88,
@@ -962,7 +962,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 12.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/262866",
         "apple_tv": "https://itunes.apple.com/us/movie/apollo-13/id299468139?uo=4"
@@ -978,7 +978,7 @@
       },
       "ratings": {
         "imdb": 7.7,
-        "imdbVotes": 345466,
+        "imdbVotes": 345620,
         "rtCritics": 92,
         "rtCertified": true,
         "rtAudience": 87,
@@ -1020,7 +1020,7 @@
         "prime"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70135893",
         "apple_tv": "https://itunes.apple.com/us/movie/the-kings-speech/id1217954398?uo=4"
@@ -1036,7 +1036,7 @@
       },
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 739617,
+        "imdbVotes": 739823,
         "rtCritics": 94,
         "rtCertified": true,
         "rtAudience": 92,
@@ -1089,7 +1089,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 180696,
+        "imdbVotes": 180994,
         "rtCritics": 90,
         "rtCertified": true,
         "rtAudience": 88,
@@ -1130,7 +1130,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/dark-waters/id1488016650?uo=4"
       },
@@ -1144,7 +1144,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 124662,
+        "imdbVotes": 124728,
         "rtCritics": 89,
         "rtCertified": true,
         "rtAudience": 95,
@@ -1202,7 +1202,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 201574,
+        "imdbVotes": 201739,
         "rtCritics": 93,
         "rtCertified": true,
         "rtAudience": 97,
@@ -1240,7 +1240,7 @@
         "netflix"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81052553",
         "apple_tv": "https://itunes.apple.com/us/movie/official-secrets/id1477148444?uo=4"
@@ -1256,7 +1256,7 @@
       },
       "ratings": {
         "imdb": 7.3,
-        "imdbVotes": 62116,
+        "imdbVotes": 62151,
         "rtCritics": 82,
         "rtCertified": true,
         "rtAudience": 89,
@@ -1299,7 +1299,7 @@
         "prime"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 19.99,
+      "buyPrice": 9.99,
       "links": {
         "prime": "https://www.primevideo.com/detail/0J0SQMKFG51K9S3UTU9SDEMT7D",
         "apple_tv": "https://itunes.apple.com/us/movie/project-hail-mary/id1880810604?uo=4"
@@ -1313,7 +1313,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 624016,
+        "imdbVotes": 631480,
         "rtCritics": 95,
         "rtCertified": true,
         "rtAudience": 95,
@@ -1353,7 +1353,7 @@
         "paramount_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80117799",
         "apple_tv": "https://itunes.apple.com/us/movie/arrival/id1166395905?uo=4"
@@ -1369,7 +1369,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 890252,
+        "imdbVotes": 891232,
         "rtCritics": 94,
         "rtCertified": true,
         "rtAudience": 83,
@@ -1421,7 +1421,7 @@
       },
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 781559,
+        "imdbVotes": 782799,
         "rtCritics": 88,
         "rtCertified": true,
         "rtAudience": 88,
@@ -1479,7 +1479,7 @@
       },
       "ratings": {
         "imdb": 8.8,
-        "imdbVotes": 2897882,
+        "imdbVotes": 2900168,
         "rtCritics": 86,
         "rtCertified": true,
         "rtAudience": 91,
@@ -1517,7 +1517,7 @@
         "prime"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 19.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/memento/id1288857476?uo=4"
       },
@@ -1531,7 +1531,7 @@
       },
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 1470777,
+        "imdbVotes": 1471752,
         "rtCritics": 93,
         "rtCertified": true,
         "rtAudience": 94,
@@ -1587,7 +1587,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 823609,
+        "imdbVotes": 824245,
         "rtCritics": 91,
         "rtCertified": true,
         "rtAudience": 90,
@@ -1639,7 +1639,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 761338,
+        "imdbVotes": 761612,
         "rtCritics": 90,
         "rtCertified": true,
         "rtAudience": 82,
@@ -1678,7 +1678,7 @@
         "max"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80023689",
         "apple_tv": "https://itunes.apple.com/us/movie/ex-machina/id983488795?uo=4"
@@ -1694,7 +1694,7 @@
       },
       "ratings": {
         "imdb": 7.7,
-        "imdbVotes": 650251,
+        "imdbVotes": 650562,
         "rtCritics": 92,
         "rtCertified": true,
         "rtAudience": 86,
@@ -1731,7 +1731,7 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/3f/8d/c2/3f8dc2fc-8b94-8a20-d799-5f19d62dd0fd/299968409-WW-AMP_SF.lsr/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70044903",
         "apple_tv": "https://itunes.apple.com/us/movie/children-of-men/id299968409?uo=4"
@@ -1747,7 +1747,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 576749,
+        "imdbVotes": 577099,
         "rtCritics": 92,
         "rtCertified": true,
         "rtAudience": 85,
@@ -1804,7 +1804,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 1230318,
+        "imdbVotes": 1231217,
         "metacritic": 91,
         "rtCritics": 97,
         "rtCertified": true,
@@ -1842,7 +1842,7 @@
         "max"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 7.99,
+      "buyPrice": 14.99,
       "links": {
         "prime": "https://www.amazon.com/gp/video/detail/B0CVQGC8JC",
         "apple_tv": "https://itunes.apple.com/us/movie/furiosa-a-mad-max-saga/id1738751464?uo=4"
@@ -1858,7 +1858,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 332382,
+        "imdbVotes": 332894,
         "metacritic": 79,
         "rtCritics": 90,
         "rtCertified": true,
@@ -1913,7 +1913,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 962786,
+        "imdbVotes": 963993,
         "metacritic": 72,
         "rtCritics": 85,
         "rtCertified": true,
@@ -1972,7 +1972,7 @@
       },
       "ratings": {
         "imdb": 9.1,
-        "imdbVotes": 3259306,
+        "imdbVotes": 3262051,
         "metacritic": 85,
         "rtCritics": 94,
         "rtCertified": true,
@@ -2026,7 +2026,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 517906,
+        "imdbVotes": 518185,
         "metacritic": 79,
         "rtCritics": 91,
         "rtCertified": true,
@@ -2082,7 +2082,7 @@
       },
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 549472,
+        "imdbVotes": 551031,
         "metacritic": 84,
         "rtCritics": 97,
         "rtCertified": true,
@@ -2125,7 +2125,7 @@
         "paramount_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 4.99,
+      "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70054920",
         "apple_tv": "https://itunes.apple.com/us/movie/stardust/id273701540?uo=4",
@@ -2143,7 +2143,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 302415,
+        "imdbVotes": 302526,
         "metacritic": 66,
         "rtCritics": 77,
         "rtCertified": true,
@@ -2200,7 +2200,7 @@
       },
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 1594669,
+        "imdbVotes": 1595849,
         "metacritic": 85,
         "rtCritics": 91,
         "rtCertified": true,
@@ -2242,7 +2242,7 @@
         "netflix"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60003388",
         "apple_tv": "https://itunes.apple.com/us/movie/snatch/id284156786?uo=4"
@@ -2258,7 +2258,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 992603,
+        "imdbVotes": 993181,
         "metacritic": 55,
         "rtCritics": 73,
         "rtAudience": 93
@@ -2298,7 +2298,7 @@
         "netflix"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81178299",
         "apple_tv": "https://itunes.apple.com/us/movie/the-gentlemen/id1700430057?uo=4"
@@ -2314,7 +2314,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 474387,
+        "imdbVotes": 474808,
         "metacritic": 51,
         "rtCritics": 75,
         "rtCertified": true,
@@ -2354,7 +2354,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70044379",
         "apple_tv": "https://itunes.apple.com/us/movie/inside-man/id293882888?uo=4"
@@ -2370,7 +2370,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 432817,
+        "imdbVotes": 433120,
         "metacritic": 76,
         "rtCritics": 86,
         "rtCertified": true,
@@ -2410,7 +2410,7 @@
         "hulu"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/widows/id1440859424?uo=4"
       },
@@ -2424,7 +2424,7 @@
       },
       "ratings": {
         "imdb": 6.8,
-        "imdbVotes": 110340,
+        "imdbVotes": 110367,
         "metacritic": 84,
         "rtCritics": 91,
         "rtCertified": true,
@@ -2478,7 +2478,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 974008,
+        "imdbVotes": 975406,
         "metacritic": 70,
         "rtCritics": 82,
         "rtCertified": true,
@@ -2534,7 +2534,7 @@
       },
       "ratings": {
         "imdb": 7.7,
-        "imdbVotes": 557027,
+        "imdbVotes": 557629,
         "metacritic": 82,
         "rtCritics": 91,
         "rtCertified": true,
@@ -2572,7 +2572,7 @@
         "netflix"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70295182",
         "apple_tv": "https://itunes.apple.com/us/movie/nightcrawler/id1783189785?uo=4"
@@ -2588,7 +2588,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 689390,
+        "imdbVotes": 689960,
         "metacritic": 76,
         "rtCritics": 95,
         "rtCertified": true,
@@ -2630,7 +2630,7 @@
         "hulu"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81221938",
         "apple_tv": "https://itunes.apple.com/us/movie/parasite/id1822863346?uo=4"
@@ -2646,7 +2646,7 @@
       },
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 1213997,
+        "imdbVotes": 1215348,
         "metacritic": 97,
         "rtCritics": 99,
         "rtCertified": true,
@@ -2685,7 +2685,7 @@
         "hulu"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70035995",
         "apple_tv": "https://itunes.apple.com/us/movie/memories-of-murder-subtitled/id1822867399?uo=4"
@@ -2701,7 +2701,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 280418,
+        "imdbVotes": 280792,
         "metacritic": 82,
         "rtCritics": 95,
         "rtCertified": true,
@@ -2741,7 +2741,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60022985",
         "prime": "https://www.amazon.com/gp/video/detail/B09R8SDNP8",
@@ -2759,7 +2759,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 626025,
+        "imdbVotes": 626431,
         "metacritic": 68,
         "rtCritics": 84,
         "rtCertified": true,
@@ -2815,7 +2815,7 @@
       },
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 848573,
+        "imdbVotes": 849231,
         "metacritic": 68,
         "rtCritics": 87,
         "rtCertified": true,
@@ -2869,7 +2869,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 430528,
+        "imdbVotes": 431007,
         "metacritic": 70,
         "rtCritics": 91,
         "rtCertified": true,
@@ -2906,7 +2906,7 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/ab/0e/49/ab0e491f-a7ac-168b-a54f-7ffa1c0862db/INBRUGES_3840x2160_INTL_ENG_keyart_full_artwork_RGB_V1_sprk.png/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70083111",
         "apple_tv": "https://itunes.apple.com/us/movie/in-bruges/id281077778?uo=4"
@@ -2922,7 +2922,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 502543,
+        "imdbVotes": 502919,
         "metacritic": 67,
         "rtCritics": 84,
         "rtCertified": true,
@@ -2961,7 +2961,7 @@
         "hulu"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/the-banshees-of-inisherin/id1653760400?uo=4"
       },
@@ -2975,7 +2975,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 304724,
+        "imdbVotes": 305096,
         "metacritic": 87,
         "rtCritics": 96,
         "rtCertified": true,
@@ -3012,7 +3012,7 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/36/a7/6e/36a76e70-3a63-b2de-7084-af201ad309f2/pr_source.lsr/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 4.99,
-      "buyPrice": 7.99,
+      "buyPrice": 12.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70035178",
         "apple_tv": "https://itunes.apple.com/us/movie/kiss-kiss-bang-bang/id320594725?uo=4"
@@ -3028,7 +3028,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 252860,
+        "imdbVotes": 253060,
         "metacritic": 73,
         "rtCritics": 86,
         "rtCertified": true,
@@ -3072,7 +3072,7 @@
         "disney_plus"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70109889",
         "apple_tv": "https://itunes.apple.com/us/movie/fantastic-mr-fox/id336288777?uo=4"
@@ -3088,7 +3088,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 314829,
+        "imdbVotes": 315084,
         "metacritic": 83,
         "rtCritics": 93,
         "rtCertified": true,
@@ -3128,7 +3128,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70056431",
         "apple_tv": "https://itunes.apple.com/us/movie/hot-fuzz/id293787238?uo=4"
@@ -3144,7 +3144,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 576743,
+        "imdbVotes": 577041,
         "metacritic": 81,
         "rtCritics": 91,
         "rtCertified": true,
@@ -3197,7 +3197,7 @@
       },
       "ratings": {
         "imdb": 6.9,
-        "imdbVotes": 288297,
+        "imdbVotes": 288495,
         "metacritic": 66,
         "rtCritics": 85,
         "rtCertified": true,
@@ -3253,7 +3253,7 @@
       },
       "ratings": {
         "imdb": 6.8,
-        "imdbVotes": 278772,
+        "imdbVotes": 279095,
         "metacritic": 73,
         "rtCritics": 81,
         "rtCertified": true,
@@ -3310,7 +3310,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 635489,
+        "imdbVotes": 635878,
         "metacritic": 68,
         "rtCritics": 79,
         "rtCertified": true,
@@ -3366,7 +3366,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 448022,
+        "imdbVotes": 448474,
         "metacritic": 55,
         "rtCritics": 71,
         "rtAudience": 82
@@ -3421,7 +3421,7 @@
       },
       "ratings": {
         "imdb": 6.9,
-        "imdbVotes": 214452,
+        "imdbVotes": 214675,
         "metacritic": 74,
         "rtCritics": 91,
         "rtCertified": true,
@@ -3473,7 +3473,7 @@
       },
       "ratings": {
         "imdb": 7.2,
-        "imdbVotes": 17007,
+        "imdbVotes": 17022,
         "rtCritics": 98,
         "rtCertified": true,
         "rtAudience": 85,
@@ -3513,7 +3513,7 @@
         "hulu"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 17.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/21059770",
         "apple_tv": "https://itunes.apple.com/us/movie/10-things-i-hate-about-you/id188765138?uo=4"
@@ -3529,7 +3529,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 469392,
+        "imdbVotes": 469864,
         "metacritic": 70,
         "rtCritics": 73,
         "rtAudience": 69
@@ -3568,7 +3568,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 7.99,
       "links": {
         "netflix": "https://www.netflix.com/title/21304015",
         "prime": "https://www.amazon.com/gp/video/detail/B000I9WWCM",
@@ -3586,7 +3586,7 @@
       },
       "ratings": {
         "imdb": 7.2,
-        "imdbVotes": 394402,
+        "imdbVotes": 394773,
         "rtCritics": 84,
         "rtCertified": true,
         "rtAudience": 79,
@@ -3639,7 +3639,7 @@
       },
       "ratings": {
         "imdb": 6.5,
-        "imdbVotes": 79181,
+        "imdbVotes": 79273,
         "metacritic": 62,
         "rtCritics": 92,
         "rtCertified": true,
@@ -3677,7 +3677,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70032594",
         "apple_tv": "https://itunes.apple.com/us/movie/pride-prejudice-2005/id313929027?uo=4"
@@ -3693,7 +3693,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 388197,
+        "imdbVotes": 388872,
         "rtCritics": 87,
         "rtCertified": true,
         "rtAudience": 90,
@@ -3749,7 +3749,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 278671,
+        "imdbVotes": 279851,
         "rtCritics": 97,
         "rtCertified": true,
         "rtAudience": 92,
@@ -3790,7 +3790,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 9.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70232180",
         "apple_tv": "https://itunes.apple.com/us/movie/the-intouchables/id1675972178?uo=4"
@@ -3806,7 +3806,7 @@
       },
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 1051571,
+        "imdbVotes": 1052241,
         "metacritic": 57,
         "rtCritics": 75,
         "rtCertified": true,
@@ -3850,7 +3850,7 @@
         "netflix"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/the-wild-robot/id1768408493?uo=4"
       },
@@ -3864,7 +3864,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 244782,
+        "imdbVotes": 245282,
         "metacritic": 85,
         "rtCritics": 97,
         "rtCertified": true,
@@ -3906,7 +3906,7 @@
         "disney_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 19.99,
+      "buyPrice": 9.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70087540",
         "apple_tv": "https://itunes.apple.com/us/movie/wall-e/id286533539?uo=4"
@@ -3922,7 +3922,7 @@
       },
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 1353328,
+        "imdbVotes": 1354269,
         "metacritic": 95,
         "rtCritics": 95,
         "rtCertified": true,
@@ -3963,7 +3963,7 @@
         "disney_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 19.99,
+      "buyPrice": 9.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80189213",
         "apple_tv": "https://itunes.apple.com/us/movie/coco-2017/id1307301491?uo=4"
@@ -3979,7 +3979,7 @@
       },
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 738328,
+        "imdbVotes": 739133,
         "metacritic": 81,
         "rtCritics": 97,
         "rtCertified": true,
@@ -4039,7 +4039,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 977157,
+        "imdbVotes": 978051,
         "rtCritics": 96,
         "rtCertified": true,
         "rtAudience": 87,
@@ -4098,7 +4098,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 916837,
+        "imdbVotes": 917561,
         "rtCritics": 99,
         "rtCertified": true,
         "rtAudience": 91,
@@ -4156,7 +4156,7 @@
       },
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 996737,
+        "imdbVotes": 997528,
         "rtCritics": 96,
         "rtCertified": true,
         "rtAudience": 99,
@@ -4213,7 +4213,7 @@
       },
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 527581,
+        "imdbVotes": 528027,
         "rtCritics": 87,
         "rtCertified": true,
         "rtAudience": 93,
@@ -4258,7 +4258,7 @@
         "disney_plus"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 19.99,
+      "buyPrice": 9.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/the-incredibles/id188702939?uo=4"
       },
@@ -4272,7 +4272,7 @@
       },
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 925686,
+        "imdbVotes": 926436,
         "rtCritics": 97,
         "rtCertified": true,
         "rtAudience": 75,
@@ -4330,7 +4330,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 118015,
+        "imdbVotes": 118164,
         "metacritic": 88,
         "rtCritics": 99,
         "rtCertified": true,
@@ -4385,7 +4385,7 @@
       },
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 47000,
+        "imdbVotes": 47068,
         "rtCritics": 99,
         "rtCertified": true,
         "rtAudience": 98,
@@ -4426,7 +4426,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "prime": "https://www.amazon.com/gp/video/detail/B07W4KCGQP",
         "apple_tv": "https://itunes.apple.com/us/movie/the-peanut-butter-falcon/id1474424144?uo=4"
@@ -4442,7 +4442,7 @@
       },
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 122753,
+        "imdbVotes": 122851,
         "rtCritics": 95,
         "rtCertified": true,
         "rtAudience": 96,
@@ -4499,7 +4499,7 @@
       },
       "ratings": {
         "imdb": 7.3,
-        "imdbVotes": 109345,
+        "imdbVotes": 109404,
         "rtCritics": 82,
         "rtCertified": true,
         "rtAudience": 82,
@@ -4540,7 +4540,7 @@
         "max"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "buyPrice": 12.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70118779",
         "apple_tv": "https://itunes.apple.com/us/movie/invictus/id360406345?uo=4"
@@ -4556,7 +4556,7 @@
       },
       "ratings": {
         "imdb": 7.3,
-        "imdbVotes": 176389,
+        "imdbVotes": 176440,
         "rtCritics": 76,
         "rtCertified": true,
         "rtAudience": 75,
@@ -4597,7 +4597,7 @@
         "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/18957852",
         "prime": "https://www.amazon.com/gp/video/detail/amzn1.dv.gti.a6a9f74b-3dcb-8251-4869-4fd6203ba440",
@@ -4615,7 +4615,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 114180,
+        "imdbVotes": 114243,
         "rtCritics": 90,
         "rtCertified": true,
         "rtAudience": 88,
@@ -4669,7 +4669,7 @@
       },
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 235781,
+        "imdbVotes": 236032,
         "rtCritics": 94,
         "rtCertified": true,
         "rtAudience": 91,
@@ -4722,7 +4722,7 @@
       },
       "ratings": {
         "imdb": 7.3,
-        "imdbVotes": 27632,
+        "imdbVotes": 27657,
         "rtCritics": 89,
         "rtCertified": true,
         "rtAudience": 94,
@@ -4762,7 +4762,7 @@
         "prime"
       ],
       "rentPrice": 5.99,
-      "buyPrice": 19.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/the-boys-in-the-boat/id1718627081?uo=4"
       },
@@ -4776,7 +4776,7 @@
       },
       "ratings": {
         "imdb": 7.0,
-        "imdbVotes": 31393,
+        "imdbVotes": 31442,
         "rtCritics": 57,
         "rtAudience": 96,
         "metacritic": 54
@@ -4817,7 +4817,7 @@
         "hulu"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 19.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/free-solo/id1435961341?uo=4"
       },
@@ -4831,7 +4831,7 @@
       },
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 89659,
+        "imdbVotes": 89741,
         "rtCritics": 97,
         "rtCertified": true,
         "rtAudience": 93,
@@ -4885,7 +4885,7 @@
       },
       "ratings": {
         "imdb": 8.3,
-        "imdbVotes": 24317,
+        "imdbVotes": 24346,
         "rtCritics": 96,
         "rtCertified": true,
         "rtAudience": 99,
@@ -4940,7 +4940,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 41412,
+        "imdbVotes": 41436,
         "rtCritics": 82,
         "rtCertified": true,
         "rtAudience": 84,
@@ -4993,7 +4993,7 @@
       },
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 54433,
+        "imdbVotes": 54489,
         "rtCritics": 86,
         "rtCertified": true,
         "rtAudience": 88,
@@ -5052,7 +5052,7 @@
       },
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 64915,
+        "imdbVotes": 64955,
         "metacritic": 68,
         "rtCritics": 80,
         "rtCertified": true,
@@ -5090,7 +5090,7 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/8c/91/11/8c9111ee-8104-e4b0-7514-3c14e84da34d/1098886505-US-AMP_SF.lsr/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 9.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80096631",
         "apple_tv": "https://itunes.apple.com/us/movie/sing-street/id1217948393?uo=4"
@@ -5106,7 +5106,7 @@
       },
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 109889,
+        "imdbVotes": 109957,
         "rtCritics": 95,
         "rtCertified": true,
         "rtAudience": 92,
@@ -5160,7 +5160,7 @@
       },
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 67561,
+        "imdbVotes": 67634,
         "rtCritics": 59,
         "rtAudience": 84,
         "metacritic": 52
@@ -5214,7 +5214,7 @@
       },
       "ratings": {
         "imdb": 9.3,
-        "imdbVotes": 3273708,
+        "imdbVotes": 3276093,
         "rtCritics": 89,
         "rtCertified": true,
         "rtAudience": 98,
@@ -5253,7 +5253,7 @@
         "max"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 16.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/17405997",
         "apple_tv": "https://itunes.apple.com/us/movie/good-will-hunting/id1520266716?uo=4"
@@ -5269,7 +5269,7 @@
       },
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 1258174,
+        "imdbVotes": 1259386,
         "rtCritics": 97,
         "rtCertified": true,
         "rtAudience": 94,
@@ -5325,7 +5325,7 @@
       },
       "ratings": {
         "imdb": 7.4,
-        "imdbVotes": 20364,
+        "imdbVotes": 20380,
         "rtCritics": 94,
         "rtCertified": true,
         "rtAudience": 86,
@@ -5363,7 +5363,7 @@
         "paramount_plus"
       ],
       "rentPrice": 4.99,
-      "buyPrice": 19.99,
+      "buyPrice": 4.99,
       "links": {
         "apple_tv": "https://itunes.apple.com/us/movie/past-lives/id1697436787?uo=4"
       },
@@ -5377,7 +5377,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 181275,
+        "imdbVotes": 181564,
         "rtCritics": 95,
         "rtCertified": true,
         "rtAudience": 93,
@@ -5431,7 +5431,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 780587,
+        "imdbVotes": 781065,
         "rtCritics": 93,
         "rtCertified": true,
         "rtAudience": 79,
@@ -5482,7 +5482,7 @@
       "seasons": "2 seasons · Complete",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 292326,
+        "imdbVotes": 292770,
         "rtCritics": 96,
         "rtAudience": 89,
         "metacritic": 84
@@ -5532,7 +5532,7 @@
       "seasons": "1 season · 10 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 256719,
+        "imdbVotes": 257003,
         "rtCritics": 99,
         "rtAudience": 85,
         "metacritic": 85
@@ -5583,7 +5583,7 @@
       "seasons": "1 season · 6 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 298898,
+        "imdbVotes": 300417,
         "rtCritics": 94,
         "rtAudience": 79,
         "metacritic": 75
@@ -5631,7 +5631,7 @@
       "seasons": "3 seasons · Complete",
       "ratings": {
         "imdb": 8.7,
-        "imdbVotes": 571577,
+        "imdbVotes": 572312,
         "rtCritics": 95,
         "rtAudience": 94,
         "metacritic": 72
@@ -5683,7 +5683,7 @@
       "seasons": "1 season · 9 eps",
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 187532,
+        "imdbVotes": 188284,
         "rtCritics": 99,
         "rtAudience": 68,
         "metacritic": 87
@@ -5732,7 +5732,7 @@
       "seasons": "3 seasons · Planned 4-season arc",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 258234,
+        "imdbVotes": 259140,
         "rtCritics": 92,
         "rtAudience": 70,
         "metacritic": 77
@@ -5782,7 +5782,7 @@
       "seasons": "2 seasons",
       "ratings": {
         "imdb": 8.3,
-        "imdbVotes": 409516,
+        "imdbVotes": 409969,
         "rtCritics": 94,
         "rtAudience": 96,
         "metacritic": 73
@@ -5832,7 +5832,7 @@
       "seasons": "2 seasons · Complete",
       "ratings": {
         "imdb": 9.0,
-        "imdbVotes": 463990,
+        "imdbVotes": 464575,
         "rtCritics": 100,
         "rtAudience": 87,
         "metacritic": 86
@@ -5886,7 +5886,7 @@
       "seasons": "1 season · 8 eps",
       "ratings": {
         "imdb": 8.7,
-        "imdbVotes": 109481,
+        "imdbVotes": 109668,
         "rtCritics": 97,
         "rtAudience": 93,
         "metacritic": 88
@@ -5935,7 +5935,7 @@
       "seasons": "1 season · 12 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 38756,
+        "imdbVotes": 38834,
         "rtCritics": 100,
         "rtAudience": 96,
         "metacritic": 84
@@ -5984,7 +5984,7 @@
       "seasons": "Limited series · 10 eps",
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 45655,
+        "imdbVotes": 45755,
         "rtCritics": 98,
         "rtAudience": 75,
         "metacritic": 81
@@ -6032,7 +6032,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 60178,
+        "imdbVotes": 60289,
         "rtCritics": 82,
         "rtAudience": 78,
         "metacritic": 71
@@ -6083,7 +6083,7 @@
       "seasons": "5 seasons · Complete",
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 195276,
+        "imdbVotes": 195441,
         "rtCritics": 91,
         "rtAudience": 95,
         "metacritic": 78
@@ -6132,7 +6132,7 @@
       "seasons": "2 seasons · Complete",
       "ratings": {
         "imdb": 8.7,
-        "imdbVotes": 209295,
+        "imdbVotes": 209463,
         "rtCritics": 86,
         "rtAudience": 96,
         "metacritic": 70
@@ -6182,7 +6182,7 @@
       "seasons": "2 seasons · 12 eps",
       "ratings": {
         "imdb": 8.3,
-        "imdbVotes": 65972,
+        "imdbVotes": 66030,
         "rtCritics": 98,
         "rtAudience": 91,
         "metacritic": 72
@@ -6231,7 +6231,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 2037,
+        "imdbVotes": 2046,
         "rtCritics": 100,
         "rtAudience": 94,
         "metacritic": 86
@@ -6279,7 +6279,7 @@
       "seasons": "1 season · 20 eps",
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 17767,
+        "imdbVotes": 17794,
         "rtCritics": 100,
         "rtAudience": 97
       },
@@ -6332,7 +6332,7 @@
       "seasons": "Limited series · 7 eps",
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 93568,
+        "imdbVotes": 93656,
         "rtCritics": 83,
         "rtAudience": 85,
         "metacritic": 75
@@ -6382,7 +6382,7 @@
       "seasons": "Limited series · 10 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 174762,
+        "imdbVotes": 175031,
         "rtCritics": 89,
         "rtAudience": 78,
         "metacritic": 69
@@ -6430,7 +6430,7 @@
       "seasons": "3 seasons · Complete",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 131441,
+        "imdbVotes": 131531,
         "rtCritics": 92,
         "rtAudience": 95,
         "metacritic": 85
@@ -6478,7 +6478,7 @@
       },
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 31419,
+        "imdbVotes": 31454,
         "rtCritics": 98,
         "rtAudience": 93
       }
@@ -6523,7 +6523,7 @@
       },
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 34292,
+        "imdbVotes": 34328,
         "rtCritics": 84,
         "rtAudience": 84,
         "metacritic": 74
@@ -6577,7 +6577,7 @@
       "seasons": "6 seasons · Complete",
       "ratings": {
         "imdb": 9.0,
-        "imdbVotes": 882277,
+        "imdbVotes": 883564,
         "rtCritics": 98,
         "rtAudience": 96,
         "metacritic": 86
@@ -6625,7 +6625,7 @@
       "seasons": "Season 1 · Standalone 8 eps",
       "ratings": {
         "imdb": 8.8,
-        "imdbVotes": 781539,
+        "imdbVotes": 782157,
         "rtCritics": 78,
         "rtAudience": 60,
         "metacritic": 75
@@ -6673,7 +6673,7 @@
       "seasons": "Limited series · 7 eps",
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 83809,
+        "imdbVotes": 83988,
         "rtCritics": 96,
         "rtAudience": 78,
         "metacritic": 77
@@ -6723,7 +6723,7 @@
       "seasons": "Limited series · 7 eps",
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 231546,
+        "imdbVotes": 231852,
         "rtCritics": 95,
         "rtAudience": 94,
         "metacritic": 81
@@ -6772,7 +6772,7 @@
       "seasons": "Limited series · 6 eps",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 151619,
+        "imdbVotes": 151875,
         "rtCritics": 98,
         "rtAudience": 95,
         "metacritic": 80
@@ -6821,7 +6821,7 @@
       "seasons": "Season 1 · Standalone 10 eps",
       "ratings": {
         "imdb": 7.8,
-        "imdbVotes": 64602,
+        "imdbVotes": 64669,
         "rtCritics": 87,
         "rtAudience": 77,
         "metacritic": 74
@@ -6869,7 +6869,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 71127,
+        "imdbVotes": 71225,
         "rtCritics": 86,
         "rtAudience": 82,
         "metacritic": 76
@@ -6918,7 +6918,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 25883,
+        "imdbVotes": 25905,
         "rtAudience": 88,
         "metacritic": 72
       }
@@ -6965,7 +6965,7 @@
       "seasons": "Limited series · 4 eps",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 323483,
+        "imdbVotes": 323907,
         "rtCritics": 97,
         "rtAudience": 74,
         "metacritic": 91
@@ -7016,7 +7016,7 @@
       "seasons": "6-ep book arcs · Tight seasons",
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 174873,
+        "imdbVotes": 175764,
         "rtCritics": 97,
         "rtAudience": 86,
         "metacritic": 82
@@ -7068,7 +7068,7 @@
       "seasons": "3 seasons · Complete",
       "ratings": {
         "imdb": 8.7,
-        "imdbVotes": 541217,
+        "imdbVotes": 541573,
         "rtCritics": 89,
         "rtAudience": 94,
         "metacritic": 77
@@ -7120,7 +7120,7 @@
       "seasons": "6 seasons · Complete",
       "ratings": {
         "imdb": 8.7,
-        "imdbVotes": 801847,
+        "imdbVotes": 802526,
         "rtCritics": 93,
         "rtAudience": 93,
         "metacritic": 77
@@ -7171,7 +7171,7 @@
       "seasons": "4 seasons · Complete",
       "ratings": {
         "imdb": 8.8,
-        "imdbVotes": 375112,
+        "imdbVotes": 375615,
         "rtCritics": 95,
         "rtAudience": 88,
         "metacritic": 86
@@ -7226,7 +7226,7 @@
       "seasons": "4 seasons · Complete",
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 479085,
+        "imdbVotes": 479386,
         "rtCritics": 94,
         "rtAudience": 93,
         "metacritic": 80
@@ -7280,7 +7280,7 @@
       "seasons": "1 season · 8 eps",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 221449,
+        "imdbVotes": 222491,
         "metacritic": 67,
         "rtCritics": 81,
         "rtAudience": 86
@@ -7329,7 +7329,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 96327,
+        "imdbVotes": 96454,
         "rtCritics": 89,
         "rtAudience": 94,
         "metacritic": 68
@@ -7382,7 +7382,7 @@
       "seasons": "1 season · 9 eps",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 121927,
+        "imdbVotes": 122134,
         "rtCritics": 88,
         "rtAudience": 90,
         "metacritic": 69
@@ -7430,7 +7430,7 @@
       "seasons": "Limited series · 7 eps",
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 687050,
+        "imdbVotes": 687701,
         "rtCritics": 96,
         "rtAudience": 94,
         "metacritic": 79
@@ -7483,7 +7483,7 @@
       "seasons": "Standalone 10-ep anthology",
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 183365,
+        "imdbVotes": 183586,
         "rtCritics": 93,
         "rtAudience": 76,
         "metacritic": 82
@@ -7532,7 +7532,7 @@
       "seasons": "2 seasons · 16 eps",
       "ratings": {
         "imdb": 8.4,
-        "imdbVotes": 18946,
+        "imdbVotes": 18969,
         "rtCritics": 97,
         "rtAudience": 93,
         "metacritic": 87
@@ -7586,7 +7586,7 @@
       "seasons": "3 seasons · Complete",
       "ratings": {
         "imdb": 8.3,
-        "imdbVotes": 146171,
+        "imdbVotes": 146314,
         "rtCritics": 92,
         "rtAudience": 91,
         "metacritic": 84
@@ -7636,7 +7636,7 @@
       "seasons": "2 seasons · Tight spy arcs",
       "ratings": {
         "imdb": 8.0,
-        "imdbVotes": 145069,
+        "imdbVotes": 145235,
         "rtCritics": 88,
         "rtAudience": 75,
         "metacritic": 79
@@ -7684,7 +7684,7 @@
       "seasons": "3 seasons · Complete (19 eps)",
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 81508,
+        "imdbVotes": 81621,
         "rtCritics": 99,
         "rtAudience": 95,
         "metacritic": 87
@@ -7735,7 +7735,7 @@
       "seasons": "1 season · Self-contained",
       "ratings": {
         "imdb": 8.1,
-        "imdbVotes": 4242
+        "imdbVotes": 4253
       },
       "nonEnglish": true
     },
@@ -7784,7 +7784,7 @@
       "seasons": "1 season · 10 eps",
       "ratings": {
         "imdb": 7.9,
-        "imdbVotes": 3183,
+        "imdbVotes": 3185,
         "rtCritics": 100,
         "rtAudience": 94
       },
@@ -7835,7 +7835,7 @@
       "seasons": "Weekly episodes · Stand-alone duels",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 189
+        "imdbVotes": 190
       },
       "nonEnglish": true
     },
@@ -7885,7 +7885,7 @@
       "seasons": "1 season · 10 eps",
       "ratings": {
         "imdb": 7.6,
-        "imdbVotes": 5318,
+        "imdbVotes": 5322,
         "rtCritics": 38,
         "rtAudience": 59
       }
@@ -7933,7 +7933,7 @@
       "seasons": "Self-contained 10-ep seasons",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 16551,
+        "imdbVotes": 16574,
         "rtCritics": 87
       }
     },
@@ -7983,7 +7983,7 @@
       "seasons": "Standalone 50-min portraits",
       "ratings": {
         "imdb": 8.5,
-        "imdbVotes": 17828,
+        "imdbVotes": 17835,
         "rtAudience": 81
       }
     },
@@ -8042,7 +8042,7 @@
       "seasons": "3 seasons · Complete masterpiece",
       "ratings": {
         "imdb": 9.3,
-        "imdbVotes": 463209,
+        "imdbVotes": 463749,
         "rtCritics": 100,
         "rtAudience": 98
       }
@@ -8092,7 +8092,7 @@
       "seasons": "Limited series · 10 short eps",
       "ratings": {
         "imdb": 8.7,
-        "imdbVotes": 95366,
+        "imdbVotes": 95498,
         "rtAudience": 98
       }
     },
@@ -8141,7 +8141,7 @@
       "seasons": "Heartwarming seasonal stories",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 24169,
+        "imdbVotes": 24210,
         "rtCritics": 99,
         "rtAudience": 88,
         "metacritic": 84
@@ -8191,7 +8191,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 8.2,
-        "imdbVotes": 57385,
+        "imdbVotes": 57460,
         "rtCritics": 83,
         "rtAudience": 83,
         "metacritic": 68
@@ -8242,7 +8242,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 9.1,
-        "imdbVotes": 5358,
+        "imdbVotes": 5374,
         "rtCritics": 100,
         "metacritic": 88
       }
@@ -8294,7 +8294,7 @@
       "seasons": "2 seasons · 12 eps",
       "ratings": {
         "imdb": 9.2,
-        "imdbVotes": 64530,
+        "imdbVotes": 64570,
         "rtCritics": 96,
         "rtAudience": 91,
         "metacritic": 84
@@ -8347,7 +8347,7 @@
       "seasons": "3 seasons · 27 eps",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 84828,
+        "imdbVotes": 84937,
         "rtCritics": 63,
         "rtAudience": 91,
         "metacritic": 79
@@ -8400,7 +8400,7 @@
       "seasons": "3 seasons · Complete (19 eps)",
       "ratings": {
         "imdb": 8.6,
-        "imdbVotes": 27681,
+        "imdbVotes": 27736,
         "rtCritics": 100,
         "rtAudience": 95
       }
@@ -8449,7 +8449,7 @@
       "seasons": "Limited series · 8 eps",
       "ratings": {
         "imdb": 7.5,
-        "imdbVotes": 48752,
+        "imdbVotes": 49109,
         "rtCritics": 90,
         "rtAudience": 83,
         "metacritic": 75
