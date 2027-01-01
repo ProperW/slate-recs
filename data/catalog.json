@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-01",
   "count": 158,
   "items": [
     {
@@ -31,14 +31,13 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/2d/73/dd/2d73dd4b-555b-1e86-4ff0-6e595e55a8a8/8d3a1916-adad-46ed-9484-37d197700c4d_310ToYouma_ENG_2000x3000.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/3b/46/54/3b465404-75f0-b64d-b75a-c6edf1382367/310toYuma_en-US_3840x2160_Cover-Art_272813092.lsr/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
-      "rentPrice": 5.99,
-      "buyPrice": 4.99,
+      "subscriptions": [],
+      "rentPrice": 3.99,
+      "buyPrice": 3.81,
       "links": {
         "netflix": "https://www.netflix.com/title/70065114",
-        "apple_tv": "https://itunes.apple.com/us/movie/3-10-to-yuma/id272813092?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/310-to-yuma/umc.cmc.3kf3ekyubb4apqy71917ywcsk?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A272813092",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d4cb7949-ba7c-490e-88e6-a114a1beb9c9"
       },
       "ids": {
         "tmdb": "5176",
@@ -92,10 +91,12 @@
         "paramount_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 5.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70142543",
-        "apple_tv": "https://itunes.apple.com/us/movie/true-grit-2010/id417571722?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/true-grit/umc.cmc.6iofty74h5w8up7de2ei59kk7?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A417571722",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.8b820795-227f-4c3d-a22a-0443634e9abc",
+        "paramount_plus": "https://www.paramountplus.com/movies/true-grit/d3_qWtv1IZ6CKqEWYUyL96VdIuVx2FIf?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "44264",
@@ -146,14 +147,13 @@
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/62/f4/14/62f414b7-16f2-cae7-d985-2091f0199b08/DIS_TOMBSTONE_ITUNES_ARTWORK_WW_ARTWORK_EN_2000x3000_4RYE5S000008KY.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/e4/20/67/e42067aa-dc3d-3444-71c0-6764d4f6bdf7/DIS_TOMBSTONE_WW_ARTWORK_EN_3840x2160_1ZXF7V000000FI.lsr/1200x675.jpg",
-      "subscriptions": [
-        "hulu"
-      ],
-      "rentPrice": 4.99,
+      "subscriptions": [],
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60022287",
-        "apple_tv": "https://itunes.apple.com/us/movie/tombstone/id188703703?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/tombstone/umc.cmc.3ove75bj1gj5p07a2z7cgi6sp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A188703703",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.88a9f7b0-8c8d-3705-c387-56b671a66396"
       },
       "ids": {
         "tmdb": "11969",
@@ -204,11 +204,13 @@
       "subscriptions": [
         "paramount_plus"
       ],
-      "rentPrice": 4.99,
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70071613",
-        "apple_tv": "https://itunes.apple.com/us/movie/no-country-for-old-men/id1520280566?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/no-country-for-old-men/umc.cmc.1nrcu9h8nypvl4v3bxohft1j5?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1520280566",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.1ce39a7a-5b71-4242-a383-80df062f66b1",
+        "paramount_plus": "https://www.paramountplus.com/movies/no-country-for-old-men/qj0TF24D0De_IPBRn8Y9Xthpg1GG4Vsa?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "6977",
@@ -257,10 +259,11 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/bc/d1/87/bcd187d3-c4e6-1279-9f23-39a4db95afb7/DIS_OPEN_RANGE_3840X2160_WW_ARTWORK_EN_0x0_1VNQIG000000DR.lsr/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 17.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60029202",
-        "apple_tv": "https://itunes.apple.com/us/movie/open-range/id281827556?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/open-range/umc.cmc.1ofn7n5c6h4jgahodcga817sf?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A281827556",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.7aa9f720-5281-c093-a4a5-51087eac5061"
       },
       "ids": {
         "tmdb": "2055",
@@ -307,13 +310,12 @@
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video127/v4/09/34/2b/09342b1f-07e2-ebe4-c0d9-c3120c0d73aa/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/efblPVeaIeJ7V0oJturpOw/1200x675.jpg",
-      "subscriptions": [
-        "max"
-      ],
-      "rentPrice": 4.99,
+      "subscriptions": [],
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/unforgiven/id273937379?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/unforgiven/umc.cmc.50wa2f0amk2ursc5id57p80ji?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A273937379",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.0ab52926-a484-a406-5b97-fc8706e10ce5"
       },
       "ids": {
         "tmdb": "33",
@@ -359,13 +361,12 @@
       "quizPriority": 4,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/78/37/be/7837be3f-225c-c2a9-7899-1a6a918e4015/3341802232965.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/63/df/54/63df545d-bd6f-1c34-96e3-64b38dcb49e8/Hostiles_en-US_3840x2160_Cover-Art_1329965304.lsr/1200x675.jpg",
-      "subscriptions": [
-        "netflix"
-      ],
-      "rentPrice": 4.99,
-      "buyPrice": 12.99,
+      "subscriptions": [],
+      "rentPrice": 3.99,
+      "buyPrice": 7.31,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/hostiles/id1329965304?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/hostiles/umc.cmc.22kmcf9zuvsmw4fjzus3sn807?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1329965304",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.235c862d-9b8b-4ebf-b75f-74290996f65f"
       },
       "ids": {
         "tmdb": "384680",
@@ -411,14 +412,13 @@
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video49/v4/91/25/65/912565f1-69c2-4ab7-86c0-771fb0f7db93/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/12/5c/56/125c5698-4a5e-273f-f4ac-1358fe14be9d/Revenant_CoverArt_3840x2160.lsr/1200x675.jpg",
-      "subscriptions": [
-        "hulu"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 4.99,
+      "buyPrice": 5.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80064516",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-revenant/id1067140154?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-revenant/umc.cmc.qxc9i3vdi3e4ly16rh32raak?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1067140154",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.44a9f736-a18f-83c8-38ed-16842539359b"
       },
       "ids": {
         "tmdb": "281957",
@@ -466,12 +466,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/df/00/76/df0076f5-8bc5-8106-cfe2-b63ef898d5ac/contsched.nvktzmvq.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/3e/f1/73/3ef1730b-ffc0-4e8f-e1a0-61122bdc068a/Wind_River_2017_en-US_3840x2160_Cover-Art_1262612981.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "netflix"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/wind-river-2017/id1262612981?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/wind-river/umc.cmc.4dta3bgx0g3mym4ukzhjc95rp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1262612981",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.6abb56ca-9005-bed9-1a26-e1dc446d57c2",
+        "netflix": "https://www.netflix.com/title/80173524"
       },
       "ids": {
         "tmdb": "395834",
@@ -518,14 +520,12 @@
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video49/v4/9c/0e/fc/9c0efc8f-24f5-8af7-7588-de9b798d9ee6/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/oh5u63znox7zrRYTfpeFgQ/1200x675.jpg",
-      "subscriptions": [
-        "hulu"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.26,
       "links": {
         "netflix": "https://www.netflix.com/title/60031260",
-        "apple_tv": "https://itunes.apple.com/us/movie/master-and-commander-the-far-side-of-the-world/id273068930?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/master-and-commander-the-far-side-of-the-world/umc.cmc.2nmvx85jvka8bkq435m65obfz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A273068930"
       },
       "ids": {
         "tmdb": "8619",
@@ -575,12 +575,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/ce/4a/7e/ce4a7edb-6935-92e0-2561-12444cf79a85/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/a8/37/e3/a837e3dd-1ab6-07cc-6d68-15b0548da078/pr_source.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "netflix"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/1917/id1490807532?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/1917/umc.cmc.6obl95cblvxp3q916q1t66w66?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1490807532",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d4b77af3-b88f-1d33-46a2-671197806e21",
+        "netflix": "https://www.netflix.com/title/81140931"
       },
       "ids": {
         "tmdb": "530915",
@@ -630,13 +632,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video118/v4/88/69/12/886912bb-1970-1ba4-bde8-b5e154cc3a48/contsched.gbhbnroq.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/YT7xKWGAnqObL2IXVTqnKw/1200x675.jpg",
       "subscriptions": [
-        "max"
+        "paramount_plus"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 2.99,
+      "buyPrice": 3.96,
       "links": {
         "netflix": "https://www.netflix.com/title/80170278",
-        "apple_tv": "https://itunes.apple.com/us/movie/dunkirk-2017/id1300354540?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/dunkirk/umc.cmc.92rtp3fxthxcj84etmv1ymj5?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1300354540",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.e8afa84c-5903-3c19-7f53-a10540d1503c",
+        "paramount_plus": "https://www.paramountplus.com/movies/dunkirk/ALVE01KWJ2ACMGEVHTE99VMCEJGHQE?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "374720",
@@ -687,7 +691,7 @@
         "netflix"
       ],
       "rentPrice": null,
-      "buyPrice": null,
+      "buyPrice": 23.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81260280",
         "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.6dhlhfswpjp8cfx45cscx7jto"
@@ -738,14 +742,12 @@
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/50/97/34/509734ca-61c0-f53e-800e-7a00fc71c502/CONCLAVE_PVOD_LSR_WITH_CAST_2000x3000.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/54/0a/2f/540a2fd1-70ae-f9ed-e44c-e2b8f0ba785c/CONCLAVE_PVOD_LSR_WITH_CAST_3840x2160_CoverArt.lsr/1200x675.jpg",
-      "subscriptions": [
-        "peacock",
-        "prime"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 7.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/conclave/id1774578279?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/conclave/umc.cmc.1fqibjngeelsbc5tiwq1xzjv?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1774578279",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d997b66f-bf11-4c52-ade3-e465edfd4e0b"
       },
       "ids": {
         "tmdb": "974576",
@@ -800,7 +802,9 @@
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-big-short/id1061320456?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-big-short/umc.cmc.7bpp98k5o2jxx401fwfddi5zg?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1061320456",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.0b7e89ab-4c87-4eb2-a5ac-7a44547e610c",
+        "paramount_plus": "https://www.paramountplus.com/movies/big-short/rHINkquHH3jWaJhwj_KD8V9NpANVi_Yb?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "318846",
@@ -849,11 +853,13 @@
       "subscriptions": [
         "paramount_plus"
       ],
-      "rentPrice": 4.99,
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70044686",
-        "apple_tv": "https://itunes.apple.com/us/movie/zodiac/id268162808?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/zodiac/umc.cmc.72ndda4xnbbkiggs8mk8ndpfk?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A268162808",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.9b23c1bd-9b02-4555-947a-6832b5708f58",
+        "paramount_plus": "https://www.paramountplus.com/movies/zodiac/wjQ4RChi6BHHu4MVTncppVuCwu44uq2Q?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "1949",
@@ -907,7 +913,8 @@
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70253165",
-        "apple_tv": "https://itunes.apple.com/us/movie/rush/id700911218?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/rush/umc.cmc.2n3ko6yr05rnlyj0pybkrru24?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A700911218",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.2ca9f777-3bc3-99ab-dff5-b68ce2e6bf26"
       },
       "ids": {
         "tmdb": "96721",
@@ -958,14 +965,13 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/65/03/a1/6503a1f9-d0a1-fafd-0311-c2d4d66e8533/Apollo13_LSR_2000x3000.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/e5/0f/5f/e50f5f8a-a537-8f60-dc49-e9ca351f462b/299468139-WW-AMP_SF.lsr/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/262866",
-        "apple_tv": "https://itunes.apple.com/us/movie/apollo-13/id299468139?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/apollo-13/umc.cmc.5vgm2wvd7nt2eklpd7lk1arpz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A299468139",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.5ca9f787-7905-0121-c4cc-9d8593e589c9"
       },
       "ids": {
         "tmdb": "568",
@@ -1017,13 +1023,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/73/4c/0e/734c0e80-a03b-d6e3-07e9-463169f2fef8/KingsSpeechThe_2010_IT_2000x3000_EN.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/a2/b2/44/a2b2441b-ca56-fd21-beb3-be3f07c96df1/KingsSpeechThe_2010_IT_3840x2160_EN.jpg/1200x675.jpg",
       "subscriptions": [
-        "prime"
+        "paramount_plus"
       ],
-      "rentPrice": 5.99,
+      "rentPrice": 4.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70135893",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-kings-speech/id1217954398?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-kings-speech/umc.cmc.2zai2umf3u707ehtouwgu2wye?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1217954398",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.9155d0f6-09c9-409a-afe3-0a5e26eed471",
+        "paramount_plus": "https://www.paramountplus.com/movies/kings-speech/ALVE01KVX97GDVE1V9DKXJTEFEA8XB?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "45269",
@@ -1126,13 +1134,12 @@
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/1e/df/04/1edf0438-0d65-a76e-5966-6737bb3f1466/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/47/ad/c6/47adc690-78fe-116f-2990-fce4cc6fa5c5/08W80_MLNA_DarkWaters_3840x2160.lsr/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/dark-waters/id1488016650?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/dark-waters/umc.cmc.3topp2g12va4hj1i9v50f13g7?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1488016650",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.c6b73311-9e06-1b77-7872-e437b0923c68"
       },
       "ids": {
         "tmdb": "552178",
@@ -1190,7 +1197,8 @@
       "rentPrice": null,
       "buyPrice": 14.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/air/id1808110068?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/air/umc.cmc.3pebeyfhbrx7mt56rc16auzt5?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1808110068",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.2d56dc80-ba36-47d7-979e-50cd183431cd"
       },
       "ids": {
         "tmdb": "964980",
@@ -1236,14 +1244,13 @@
       "quizPriority": 4,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/55/a2/03/55a2035f-e609-b543-cfe3-5659bbd9b821/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/4d/08/41/4d084171-9375-2d04-838a-17304228affd/pr_source.lsr/1200x675.jpg",
-      "subscriptions": [
-        "netflix"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81052553",
-        "apple_tv": "https://itunes.apple.com/us/movie/official-secrets/id1477148444?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/official-secrets/umc.cmc.1w7ca7y1neai4dsqjnb9zd8dv?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1477148444",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.e5a3f9c5-6c76-488d-8ef4-4f670f09fce6"
       },
       "ids": {
         "tmdb": "393624",
@@ -1298,11 +1305,11 @@
       "subscriptions": [
         "prime"
       ],
-      "rentPrice": 5.99,
+      "rentPrice": 3.99,
       "buyPrice": 9.99,
       "links": {
-        "prime": "https://www.primevideo.com/detail/0J0SQMKFG51K9S3UTU9SDEMT7D",
-        "apple_tv": "https://itunes.apple.com/us/movie/project-hail-mary/id1880810604?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59",
+        "apple_tv": "https://tv.apple.com/us/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1880810604"
       },
       "ids": {
         "appleTv": "umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv",
@@ -1353,10 +1360,12 @@
         "paramount_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 6.99,
+      "buyPrice": 5.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80117799",
-        "apple_tv": "https://itunes.apple.com/us/movie/arrival/id1166395905?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/arrival/umc.cmc.20sgkdxqbvucopzt913joa0gr?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1166395905",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.715962a3-6d9a-4783-8bf1-845954fca1d7",
+        "paramount_plus": "https://www.paramountplus.com/movies/arrival/b252p_he2WOl_CT2pCO6vXWDXv1A5M9F?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "329865",
@@ -1403,12 +1412,15 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video128/v4/47/5f/eb/475feb12-9a15-aa1b-c19f-65b2b18bb03b/contsched.qhfucrbz.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/K_eocWIGYMIAREa8wP3NbQ/1200x675.jpg",
-      "subscriptions": [],
-      "rentPrice": 5.99,
+      "subscriptions": [
+        "prime"
+      ],
+      "rentPrice": 2.99,
       "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80185760",
-        "apple_tv": "https://itunes.apple.com/us/movie/blade-runner-2049/id1288813671?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/blade-runner-2049/umc.cmc.6i5xn1k0lcpoj80xsfmqmthy1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1288813671",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.c5d0912f-4e6c-46f0-9f52-bdf1f17e2841"
       },
       "ids": {
         "tmdb": "335984",
@@ -1422,7 +1434,7 @@
       "ratings": {
         "imdb": 8.0,
         "imdbVotes": 784286,
-        "rtCritics": 88,
+        "rtCritics": 85,
         "rtCertified": true,
         "rtAudience": 88,
         "metacritic": 81
@@ -1459,14 +1471,13 @@
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video4/v4/86/ac/14/86ac14f2-8c9b-2a5a-80be-49b8ee402228/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/e7/82/10/e78210ee-606a-14f2-8a04-d568c4e6368e/pr_source.lsr/1200x675.jpg",
-      "subscriptions": [
-        "max"
-      ],
-      "rentPrice": 4.99,
-      "buyPrice": 7.99,
+      "subscriptions": [],
+      "rentPrice": 2.99,
+      "buyPrice": 5.0,
       "links": {
         "netflix": "https://www.netflix.com/title/70131314",
-        "apple_tv": "https://itunes.apple.com/us/movie/inception/id400763833?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/inception/umc.cmc.6loas01ow0w4lkatxxloz7a6e?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A400763833",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.04a9f72c-f9c8-c4d1-f97b-6d7ad986a51f"
       },
       "ids": {
         "tmdb": "27205",
@@ -1513,13 +1524,17 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video122/v4/b6/fe/e3/b6fee306-60e5-7583-372d-81251a8a5bd5/contsched.dnecormb.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/38/64/1e/38641ec5-aec2-bf29-fbcb-98531b7028cf/Memento_en_US_3840x2160_Cover_Art_414758578.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock",
-        "prime"
+        "prime",
+        "hulu",
+        "peacock"
       ],
-      "rentPrice": 3.99,
+      "rentPrice": 2.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/memento/id1288857476?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/memento/umc.cmc.331ztpz088uyhmqcxvkh0d9uy?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1288857476",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.096901e2-eea9-42c9-9c61-53165a65fd54",
+        "hulu": "https://www.hulu.com/watch/a37446c6-eb54-4ded-97fd-7ae2c5488fd3",
+        "peacock": "https://www.peacocktv.com/watch/asset/movies/memento/c375a0e4-f17e-330b-bf4f-0dcd16dfe670"
       },
       "ids": {
         "tmdb": "77",
@@ -1568,13 +1583,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video122/v4/1e/85/a7/1e85a70f-cba3-8eec-9608-fc61ead8600f/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video122/v4/98/f3/86/98f38630-5cc3-21cf-6171-a037cdaa7d9e/pr_source.lsr/1200x675.jpg",
       "subscriptions": [
-        "max"
+        "paramount_plus"
       ],
-      "rentPrice": 4.99,
-      "buyPrice": 7.99,
+      "rentPrice": 2.99,
+      "buyPrice": 5.0,
       "links": {
         "netflix": "https://www.netflix.com/title/70298735",
-        "apple_tv": "https://itunes.apple.com/us/movie/edge-of-tomorrow/id878770824?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/edge-of-tomorrow/umc.cmc.b5i2nkyck3kyifzh7d72atnd?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A878770824",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.9cba5c02-910e-368c-0c9b-8505ea0c7b09",
+        "paramount_plus": "https://www.paramountplus.com/movies/edge-of-tomorrow/I5QPe_ZWvcVpTMpKIMjYG392hXknGtsM?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "137113",
@@ -1623,10 +1640,11 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/85/97/fb/8597fbd3-9630-1caa-9171-06dc4419ab72/331251689-WW-AMP_SF.lsr/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 7.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70113005",
-        "apple_tv": "https://itunes.apple.com/us/movie/district-9/id331251689?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/district-9/umc.cmc.3usb8g6i8utbtkm4j3hy70x8c?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A331251689",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.da9220ee-b6d6-423a-96ab-646ed4c76aed"
       },
       "ids": {
         "tmdb": "17654",
@@ -1677,11 +1695,13 @@
       "subscriptions": [
         "max"
       ],
-      "rentPrice": 3.99,
+      "rentPrice": 2.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80023689",
-        "apple_tv": "https://itunes.apple.com/us/movie/ex-machina/id983488795?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/ex-machina/umc.cmc.3px5tjkllmjkrluv2ui9m6hbw?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A983488795",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.e7333a78-cc38-42ae-8207-8b1543df34fc",
+        "max": "https://play.hbomax.com/show/837c49a2-a8de-4621-b9f3-7eb412986ead?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "264660",
@@ -1734,7 +1754,8 @@
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70044903",
-        "apple_tv": "https://itunes.apple.com/us/movie/children-of-men/id299968409?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/children-of-men/umc.cmc.29nj4u6tuaexxtdi0ofkv58rp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A299968409",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.02a9f756-65f3-0fc7-3603-ab1a664620ce"
       },
       "ids": {
         "tmdb": "9693",
@@ -1782,15 +1803,13 @@
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/a8/ad/01/a8ad01b8-6c39-a527-f4b6-de42ee561eaa/6c6d8116-ed99-48cc-aa78-4b22f4f075ea_Mad_Max_Fury_Road_2024_V_DD_KA_TT_2000x3000_300dpi_EN-p3.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/c8/0f/d8/c80fd89f-14db-73be-c188-7bf4a1e409f4/pr_source.lsr/1200x675.jpg",
-      "subscriptions": [
-        "max"
-      ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "subscriptions": [],
+      "rentPrice": 2.99,
+      "buyPrice": 5.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80025919",
-        "apple_tv": "https://itunes.apple.com/us/movie/mad-max-fury-road/id990549112?uo=4",
-        "prime": "https://www.amazon.com/gp/video/detail/B0F7GBXVGP"
+        "apple_tv": "https://tv.apple.com/us/movie/mad-max-fury-road/umc.cmc.6xerenwn1999cjd2y6421r2ex?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A990549112",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.0c9da1a1-af0f-41d7-be82-0bb2fd6e7f32"
       },
       "ids": {
         "tmdb": "76341",
@@ -1841,11 +1860,12 @@
       "subscriptions": [
         "max"
       ],
-      "rentPrice": 4.99,
-      "buyPrice": 14.99,
+      "rentPrice": 3.99,
+      "buyPrice": 4.99,
       "links": {
-        "prime": "https://www.amazon.com/gp/video/detail/B0CVQGC8JC",
-        "apple_tv": "https://itunes.apple.com/us/movie/furiosa-a-mad-max-saga/id1738751464?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.3f53de6b-4d3f-42c2-8f21-dbf813fffa66",
+        "apple_tv": "https://tv.apple.com/us/movie/furiosa-a-mad-max-saga/umc.cmc.6em8z429sjm17eipt3izxc5of?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1738751464",
+        "max": "https://play.hbomax.com/show/3df7a4bb-6253-44ba-8cc5-c917622ba810?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "786892",
@@ -1896,11 +1916,12 @@
       "subscriptions": [
         "max"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 2.99,
+      "buyPrice": 5.0,
       "links": {
-        "prime": "https://www.amazon.com/gp/video/detail/B0BZMFTYPH",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-batman/id1606824145?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.f50f8c44-66ba-4e83-94bb-82fb40c52159",
+        "apple_tv": "https://tv.apple.com/us/movie/the-batman/umc.cmc.75o96q32hcm2kzx4ilop1ylmx?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1606824145",
+        "max": "https://play.hbomax.com/show/dfa50804-e6f6-4fa2-a732-693dbc50527b?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "414906",
@@ -1957,8 +1978,9 @@
       "buyPrice": 7.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70079583",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-dark-knight/id764632601?uo=4",
-        "prime": "https://www.amazon.com/gp/video/detail/B0BR1P5KD7"
+        "apple_tv": "https://tv.apple.com/us/movie/the-dark-knight/umc.cmc.1uf4c3neuc9yxhnjv7t4rd5wa?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A764632601",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.4aa9f68b-5e9d-1955-a451-d4d0087ef56c",
+        "max": "https://play.hbomax.com/show/52217243-a137-45d6-9c6a-0dfab4633034?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "155",
@@ -2007,13 +2029,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video127/v4/05/30/ef/0530ef75-144e-e36d-38cf-381d756f4be8/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/ec/3d/a3/ec3da301-721b-39d2-e6aa-a0ad0c440204/888194597-WW-AMP_SF.lsr/1200x675.jpg",
       "subscriptions": [
-        "hulu"
+        "max"
       ],
-      "rentPrice": 4.99,
-      "buyPrice": 14.99,
+      "rentPrice": 3.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70300076",
-        "apple_tv": "https://itunes.apple.com/us/movie/dawn-of-the-planet-of-the-apes/id888194597?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/dawn-of-the-planet-of-the-apes/umc.cmc.3dy1jl53vywuuiuh6i8c6cvia?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A888194597",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.c4b61ae3-a5c4-e0ab-1246-74232a38f8b2",
+        "max": "https://play.hbomax.com/show/80f06502-40c1-4dd3-9150-20908f383073?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "119450",
@@ -2063,15 +2087,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/b2/28/62/b2286226-73a1-2eb5-da9e-eb8c59075ac5/SINNERS_TommyGun_STD_PEST_V_DD_KA_TT_2000x3000_300dpi_EN.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/bf/52/e7/bf52e7d9-78da-3069-fa6f-cbb64ae93b5e/SINNERS_TommyGun_STD_PEST_H_DD_KA_TT_3840x2160_300dpi_EN.jpg/1200x675.jpg",
       "subscriptions": [
-        "max",
-        "prime"
+        "max"
       ],
-      "rentPrice": 5.99,
+      "rentPrice": 4.99,
       "buyPrice": 7.99,
       "links": {
-        "prime": "https://www.primevideo.com/detail/0J21M9AM4CY8XJ74W902BIHZYM",
-        "max": "https://www.hbomax.com/movie/2a072173-2bac-43ba-9933-10eba021ed96",
-        "apple_tv": "https://itunes.apple.com/us/movie/sinners/id1803920888?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.342b6296-deee-4f90-8fc3-3dfd9699773d",
+        "max": "https://play.hbomax.com/show/2a072173-2bac-43ba-9933-10eba021ed96?utm_source=universal_search",
+        "apple_tv": "https://tv.apple.com/us/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1803920888"
       },
       "ids": {
         "appleTv": "umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9",
@@ -2128,8 +2151,9 @@
       "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70054920",
-        "apple_tv": "https://itunes.apple.com/us/movie/stardust/id273701540?uo=4",
-        "prime": "https://www.amazon.com/gp/video/detail/B0010Z32OA"
+        "apple_tv": "https://tv.apple.com/us/movie/stardust/umc.cmc.535568gf8g1wriibl03pf1vqo?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A273701540",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d9717b88-9bf9-40c7-8ce9-5a2321c78993",
+        "paramount_plus": "https://www.paramountplus.com/movies/stardust/QObtyJgmlcikIBjS8AF0_SCyocTM0S_Y?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "2270",
@@ -2180,14 +2204,13 @@
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/61/6a/64/616a642f-ff1c-57ed-515b-c169b6f20fad/07686fee-34db-4247-9dc2-33b19deaf9e8_DEPARTED_4K_V_DD_KA_TT_2000x3000_300dpi_EN-p3.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/28/48/1d/28481da6-02c4-443f-1fa2-7d7212f45463/9affb6f9-975e-4420-85dd-070a7bb7e04b_DEPARTED_4K_H_DD_KA_TT_CVRART_3840x2160_300dpi_EN-p3.lsr/1200x675.jpg",
-      "subscriptions": [
-        "max"
-      ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "subscriptions": [],
+      "rentPrice": 3.99,
+      "buyPrice": 5.0,
       "links": {
         "netflix": "https://www.netflix.com/title/70044689",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-departed/id526044199?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-departed/umc.cmc.6795ameca08rcfnqch2u5vmj8?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A526044199",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.8befa417-816c-4303-9895-4120a1bb9e7a"
       },
       "ids": {
         "tmdb": "1422",
@@ -2238,14 +2261,13 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video2/v4/82/8a/e3/828ae315-1fce-d4d4-3f0e-b174c793a508/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/XgUoVgAeLJdx9kZC6ex2xA/1200x675.jpg",
-      "subscriptions": [
-        "netflix"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60003388",
-        "apple_tv": "https://itunes.apple.com/us/movie/snatch/id284156786?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/snatch/umc.cmc.52ds3rgwysa2qq3f1ve5vsed5?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A284156786",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.33f671bf-c752-469b-8409-b2485928d245"
       },
       "ids": {
         "tmdb": "107",
@@ -2297,11 +2319,12 @@
       "subscriptions": [
         "netflix"
       ],
-      "rentPrice": 5.99,
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81178299",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-gentlemen/id1700430057?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-gentlemen/umc.cmc.2ve60m4mljxeqsf05crvohm9e?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1700430057",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.18199bb8-2241-429b-a734-7227989d3fc6"
       },
       "ids": {
         "tmdb": "522627",
@@ -2350,14 +2373,13 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/6f/97/d4/6f97d433-2ba0-1089-2cad-581592f1b80b/5f656e70-d17d-445f-a60c-a50a006518fa_InsideMan_2000x3000.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/3f/6f/6c/3f6f6c4e-fe73-76b0-061b-52be14ef673f/dbe3540a-ff1d-4db1-9f83-dba80c1e27bb_InsideMan_3840x2160.jpg/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70044379",
-        "apple_tv": "https://itunes.apple.com/us/movie/inside-man/id293882888?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/inside-man/umc.cmc.5vuo0k1iyj1lic6tc9jnfdzm2?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A293882888",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.10a9f744-d4e7-17f4-9ae0-17de9e5c236e"
       },
       "ids": {
         "tmdb": "388",
@@ -2407,12 +2429,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/60/d5/e9/60d5e913-a2db-3dc4-ef02-933d871b318d/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/50/a3/c3/50a3c31b-bac1-cf71-5864-0737f7eb4658/1440859424-US-AMP_SF.lsr/1200x675.jpg",
       "subscriptions": [
-        "hulu"
+        "max"
       ],
-      "rentPrice": 4.99,
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/widows/id1440859424?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/widows/umc.cmc.79a85lbnj8em0arwkgt1kfadl?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1440859424",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.66b38ce8-a378-1979-bf8d-7adb25c2b65c",
+        "max": "https://play.hbomax.com/show/62690c39-cfea-4c66-a58e-2a143f601a0c?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "401469",
@@ -2459,13 +2483,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video18/v4/b0/10/bb/b010bb01-8089-e2a7-5002-1ac6811385cd/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/7a/3b/be/7a3bbe6c-da38-9b4e-9315-f3f2f54b76e6/pr_source.lsr/1200x675.jpg",
       "subscriptions": [
-        "max"
+        "peacock"
       ],
       "rentPrice": 5.99,
       "buyPrice": 7.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70273235",
-        "apple_tv": "https://itunes.apple.com/us/movie/prisoners-2013/id705064576?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/prisoners/umc.cmc.7fxny3aaxgkm020pguu5gmxaw?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A705064576",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.52a9f70a-7728-b7a8-075e-7f9b3629c861",
+        "peacock": "https://www.peacocktv.com/watch/asset/movies/prisoners/8072b6a1-345a-32c6-8348-d0e8829a1e27"
       },
       "ids": {
         "tmdb": "146233",
@@ -2513,14 +2539,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video125/v4/17/30/09/173009de-a02b-6184-d7c9-e4c3801d52ec/pr_source.png/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video112/v4/79/45/9e/79459e79-9012-c8d2-3146-2a4a5ed6ce7b/pr_source.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "max"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80046311",
-        "prime": "https://www.amazon.com/gp/video/detail/B07VMHCC5R",
-        "apple_tv": "https://itunes.apple.com/us/movie/sicario/id1040631578?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.a6b886eb-47c1-90f9-7508-d37c218381bb",
+        "apple_tv": "https://tv.apple.com/us/movie/sicario/umc.cmc.2hmfcfgt55co8borra1prueqx?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1040631578",
+        "max": "https://play.hbomax.com/show/825604ff-c3aa-49d1-a47f-55bb6f1535af?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "273481",
@@ -2568,14 +2595,13 @@
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/aa/0a/33/aa0a339b-31e9-745d-2a82-41ddc0a3a59c/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/ICffh4VF2Jse2WR1w7BzoQ/1200x675.jpg",
-      "subscriptions": [
-        "netflix"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70295182",
-        "apple_tv": "https://itunes.apple.com/us/movie/nightcrawler/id1783189785?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/nightcrawler/umc.cmc.1h8fjzqshxpg22pa0bm7iho27?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1783189785",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.2bb34771-7956-4370-877a-08d190dea93a"
       },
       "ids": {
         "tmdb": "242582",
@@ -2625,15 +2651,13 @@
       "quizPriority": 10,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/f3/8a/69/f38a6974-c125-e368-eaee-afc342fafbf6/parasite_APPLE_2000x3000.png/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/c8/81/da/c881dab1-375d-58bc-c852-78133f5b55da/parasite_APPLE_3840x2160_KEYART.png/1200x675.jpg",
-      "subscriptions": [
-        "max",
-        "hulu"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/81221938",
-        "apple_tv": "https://itunes.apple.com/us/movie/parasite/id1822863346?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/parasite/umc.cmc.5j8t2blurpxgpnxeqtm15n8i1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1822863346",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.6f79c5d7-4dc1-4d3e-9314-70d772dcca9b"
       },
       "ids": {
         "tmdb": "496243",
@@ -2681,14 +2705,13 @@
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/e7/7a/1f/e77a1fa1-e424-7620-71bb-56d0d52488ff/MOM_APPLE_2000x3000.png/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/dc/1f/53/dc1f53a7-fcb6-de42-dca5-0847c6b9d15e/MOM_APPLE_3840x2160_KEYART.png/1200x675.jpg",
-      "subscriptions": [
-        "hulu"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70035995",
-        "apple_tv": "https://itunes.apple.com/us/movie/memories-of-murder-subtitled/id1822867399?uo=4"
+        "apple_tv": "https://itunes.apple.com/us/movie/memories-of-murder-subtitled/id1822867399?uo=4",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.dcbab41f-ddca-3e24-58b2-7631cf653ac1"
       },
       "ids": {
         "tmdb": "11423",
@@ -2738,14 +2761,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Features/4e/ab/28/dj.tqrjyguj.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/0b/49/62/0b49622c-5556-d184-bc98-893a33560d50/Bourne_Identity_3840x2160_CoverArt.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "netflix"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60022985",
-        "prime": "https://www.amazon.com/gp/video/detail/B09R8SDNP8",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-bourne-identity/id274225325?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d8a9f682-6eee-ebba-2ed8-6f520068c709",
+        "apple_tv": "https://tv.apple.com/us/movie/the-bourne-identity/umc.cmc.6zfr90m4ghv0pt4l4nsfrm40d?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A274225325"
       },
       "ids": {
         "tmdb": "2501",
@@ -2794,14 +2817,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/d2/7c/b9/d27cb93f-1027-5ae1-4445-0a90a1bbf1e4/JohnWick_2000x3000.png/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/f0/97/94/f09794ef-2592-f7c4-d6d0-2ec3fbddb1c1/John_Wick_en-US_3840x2160_Cover-Art_928911988.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "paramount_plus"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 3.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80013762",
-        "prime": "https://www.amazon.com/gp/video/detail/B018H3E0AW",
-        "apple_tv": "https://itunes.apple.com/us/movie/john-wick/id928911988?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.70bafe48-2763-b121-46e7-83e5fa6581c9",
+        "apple_tv": "https://tv.apple.com/us/movie/john-wick/umc.cmc.7bztxfm8c2y0g5888tox6ed3u?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A928911988",
+        "paramount_plus": "https://www.paramountplus.com/movies/john-wick/ALVE01M7K5SY79ED1VNGKRC2N3WBGB?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "245891",
@@ -2851,12 +2875,16 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video20/v4/0d/c6/5a/0dc65a85-bfba-3596-dda4-9193797a7789/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/71/fb/b7/71fbb7a1-697e-523e-3a32-3fd079cf32aa/1111725885-WW-AMP_SF.lsr/1200x675.jpg",
-      "subscriptions": [],
-      "rentPrice": 5.99,
+      "subscriptions": [
+        "paramount_plus"
+      ],
+      "rentPrice": 3.99,
       "buyPrice": 7.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80049284",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-nice-guys/id1114158810?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-nice-guys/umc.cmc.3d7jpq67ivm8he8ndug7lmr63?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1114158810",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.eaaa62a6-a2b6-4251-229c-7ace9542ae09",
+        "paramount_plus": "https://www.paramountplus.com/movies/nice-guys/rwCCPjs07cibnprVEvx7e9iHOB5jbvNu?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "290250",
@@ -2909,7 +2937,8 @@
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70083111",
-        "apple_tv": "https://itunes.apple.com/us/movie/in-bruges/id281077778?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/in-bruges/umc.cmc.3hfzzmfjj39s02vwynx3b91ih?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A281077778",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.6ca9f68b-5ed0-faf0-e58d-b33f36297be3"
       },
       "ids": {
         "tmdb": "8321",
@@ -2963,7 +2992,9 @@
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-banshees-of-inisherin/id1653760400?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-banshees-of-inisherin/umc.cmc.1t34y7y40m382avdbrvj28q85?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1653760400",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d666eba5-b098-4c55-ab55-d899e3d3dc99",
+        "hulu": "https://www.hulu.com/watch/ced3aa7d-18c2-4adb-b906-d23c29c6a8ac"
       },
       "ids": {
         "tmdb": "674324",
@@ -3012,10 +3043,11 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/36/a7/6e/36a76e70-3a63-b2de-7084-af201ad309f2/pr_source.lsr/1200x675.jpg",
       "subscriptions": [],
       "rentPrice": 4.99,
-      "buyPrice": 12.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70035178",
-        "apple_tv": "https://itunes.apple.com/us/movie/kiss-kiss-bang-bang/id320594725?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/kiss-kiss-bang-bang/umc.cmc.71ivbnyuksm7yjufs8zor7am?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A320594725",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.0ca9f7c0-e8dc-77d6-e714-a7ee2e3da0ab"
       },
       "ids": {
         "tmdb": "5236",
@@ -3068,14 +3100,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video128/v4/81/cb/97/81cb9711-d122-9f9a-6c21-84bf64ce62e3/contsched.mklrrrvf.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/02/f0/89/02f08947-69b2-8c73-0b77-d162ddce3a63/FanMrFox_CoverArt_3840x2160.lsr/1200x675.jpg",
       "subscriptions": [
-        "hulu",
         "disney_plus"
       ],
-      "rentPrice": 4.99,
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70109889",
-        "apple_tv": "https://itunes.apple.com/us/movie/fantastic-mr-fox/id336288777?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/fantastic-mr-fox/umc.cmc.rjm5r8m9xnog8o1rzzl2mxc3?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A336288777",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.7ea9f740-7904-95f6-0a30-770a752ee427",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-02170710-4dc7-4d5a-967d-9b5bae73a25b"
       },
       "ids": {
         "tmdb": "10315",
@@ -3124,14 +3157,13 @@
       "quizPriority": 9,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/56/a4/6e/56a46e85-3978-b8cf-0a0d-56293b648b56/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/beOJcSH-fbQvC8D2Eo2b4g/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70056431",
-        "apple_tv": "https://itunes.apple.com/us/movie/hot-fuzz/id293787238?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/hot-fuzz/umc.cmc.fk3ttypsf32pasfqvy42f64p?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A293787238",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.c8a9f738-0388-1f9d-1405-712098b175f5"
       },
       "ids": {
         "tmdb": "4638",
@@ -3179,13 +3211,12 @@
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video62/v4/30/c8/40/30c8401b-d53b-946b-950b-24fb1a794c13/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/69/3e/46/693e462b-34a6-a7de-b39a-cf3deb05438f/pr_source.lsr/1200x675.jpg",
-      "subscriptions": [
-        "max"
-      ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "subscriptions": [],
+      "rentPrice": 2.99,
+      "buyPrice": 5.0,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/game-night-2018/id1348407955?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/game-night/umc.cmc.2x439clrd8njxzadnukr2j4th?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1348407955",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.48b0d84d-80e1-e9c8-9a77-8f37aa100635"
       },
       "ids": {
         "tmdb": "445571",
@@ -3234,14 +3265,12 @@
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/4d/28/e8/4d28e813-bdd2-fdb9-1236-9dbeac186178/111b1076-aabf-40fd-99ff-d9bccd2900ac_TheFallGuy_LSR_2000x3000.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/9c/90/75/9c907502-6c0e-d939-0ed5-9c20a1ab4b4b/90c26123-ac24-411b-bdbf-d49e2f6894ca_TheFallGuy_3840x2160_CoverArt.lsr/1200x675.jpg",
-      "subscriptions": [
-        "prime",
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 7.99,
+      "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-fall-guy-2024/id1742648242?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-fall-guy/umc.cmc.3v89poxe7wkwe0tn5catc7rc1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1742648242",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.a66c1ff4-34df-4952-87c9-386cd76ec104"
       },
       "ids": {
         "tmdb": "746036",
@@ -3293,11 +3322,13 @@
       "subscriptions": [
         "max"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 3.99,
+      "buyPrice": 5.0,
       "links": {
         "netflix": "https://www.netflix.com/title/70167068",
-        "apple_tv": "https://itunes.apple.com/us/movie/crazy-stupid-love/id457658502?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/crazy-stupid-love/umc.cmc.3vej6ly9q94lncie8z6saklrp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A457658502",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.4ea9f775-af88-5a4e-3c54-396f711e1640",
+        "max": "https://play.hbomax.com/show/4580b5c4-1439-4fbd-9d82-dc370dbf7f11?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "50646",
@@ -3347,13 +3378,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video4/v4/c8/14/25/c8142537-7722-c50a-2826-2050f474633b/mza_6650942485853558696.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/wWIcOfE84wgHEgrCFojFzQ/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "netflix",
+        "prime"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70261674",
-        "apple_tv": "https://itunes.apple.com/us/movie/about-time/id723664694?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/about-time/umc.cmc.2vfd635fg0hxxlsqcetlzw8mp?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A723664694",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.58a9f6d4-b7ef-9f4b-6af4-c958c37aa228"
       },
       "ids": {
         "tmdb": "122906",
@@ -3404,11 +3437,13 @@
       "subscriptions": [
         "max"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 2.99,
+      "buyPrice": 2.16,
       "links": {
         "netflix": "https://www.netflix.com/title/80239019",
-        "apple_tv": "https://itunes.apple.com/us/movie/crazy-rich-asians/id1420298262?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/crazy-rich-asians/umc.cmc.6gjq3xvonledd0135dx4fqxqi?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1420298262",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.4cb4f0eb-e4c0-2e85-9edc-6f535e763eee",
+        "max": "https://play.hbomax.com/show/c0f0e603-1a84-423d-a56c-3bebe5754f56?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "455207",
@@ -3510,13 +3545,16 @@
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/6c/a6/87/6ca687cd-1235-b98f-9d97-7d66c575e101/DIS_10_THINGS_I_HATE_ABOUT_YOU_WW_ARTWORK_EN_3840x2160_1V6QLS000000DO.lsr/1200x675.jpg",
       "subscriptions": [
         "disney_plus",
-        "hulu"
+        "paramount_plus"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/21059770",
-        "apple_tv": "https://itunes.apple.com/us/movie/10-things-i-hate-about-you/id188765138?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/10-things-i-hate-about-you/umc.cmc.167m6we5mayqs83d00rxkeolt?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A188765138",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.6ab7e7d4-f9ed-7973-fa86-61c1c235e657",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-46af23cb-79bc-4e57-90c0-1fc9661f8afe",
+        "paramount_plus": "https://www.paramountplus.com/movies/10-things-i-hate-about-you/I_1oteNDqNeopviRTTT67XSpCghMDjgc?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "4951",
@@ -3564,15 +3602,13 @@
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/b8/11/e2/b811e27c-06b7-1b92-3221-bc92cfb9cfa5/0e781592-98d5-4a64-89b7-f1dd1ff75008_NottingHill_LSR_2000x3000.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Features123/v4/fa/c5/68/fac568a8-cf0c-8f48-d8a4-f484fef3be00/mza_444927240571439994.jpg/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
-      "buyPrice": 7.99,
+      "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/21304015",
-        "prime": "https://www.amazon.com/gp/video/detail/B000I9WWCM",
-        "apple_tv": "https://itunes.apple.com/us/movie/notting-hill/id299460725?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.34a9f741-a748-63b1-1f54-fec118de2a23",
+        "apple_tv": "https://tv.apple.com/us/movie/notting-hill/umc.cmc.3qn8yq9tq2vm3zizigtmls0ou?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A299460725"
       },
       "ids": {
         "tmdb": "509",
@@ -3673,14 +3709,13 @@
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video/ea/d8/f7/mzi.rjdleiwz.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/nIcqrxL6lA8uk-kFEgLAHQ/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70032594",
-        "apple_tv": "https://itunes.apple.com/us/movie/pride-prejudice-2005/id313929027?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/pride--prejudice/umc.cmc.2recf8dyiecffam3er4u8a2mh?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A313929027",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.44a9f72e-7a3a-41c3-0a9b-75522df7a68f"
       },
       "ids": {
         "tmdb": "4348",
@@ -3731,13 +3766,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/d5/5a/f7/d55af7e6-6051-5c17-d7ac-e3ed5c1c5215/TheHoldovers_LSR_2000x3000.png/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/7d/5c/a1/7d5ca136-9de2-13c8-9918-0e9d827b6240/TheHoldovers_3840x2160_CoverArt.png/1200x675.jpg",
       "subscriptions": [
-        "peacock",
-        "prime"
+        "peacock"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 7.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-holdovers/id1713434224?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-holdovers/umc.cmc.3fppeehnnl7du06td7t1k1o6v?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1713434224",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.05419aca-6c4d-4035-a9d6-adf6c9239882",
+        "peacock": "https://www.peacocktv.com/watch/asset/movies/the-holdovers/8da8aad6-9309-3b84-bb5f-d5745f490e62"
       },
       "ids": {
         "tmdb": "840430",
@@ -3786,14 +3822,13 @@
       "quizPriority": 8,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/28/16/30/28163061-d676-2dd6-480d-4bcc43ae8d1e/3370163236570_.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video122/v4/6e/21/03/6e21032f-eff5-17b7-1849-015b3f999674/pr_source.png/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70232180",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-intouchables/id1675972178?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-intouchables/umc.cmc.al89m4jlt4byjspgrh3c8rvr?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1675972178",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d8a9f753-0e1d-3e63-3632-2025dafcd570"
       },
       "ids": {
         "tmdb": "77338",
@@ -3846,13 +3881,13 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/4b/18/ae/4b18aedd-e798-4b35-5fdf-2cb92fe4c33c/UNI_WILD_ROBOT_THE_TH_ITUNES_EPO_WW_ARTWORK_EN_2000x3000_4IZFY80000034K.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/de/c3/55/dec3555c-4b29-4574-bf00-5baf3e816d85/UNI_WILD_ROBOT_THE_TH_ITUNES_EPO_WW_ARTWORK_EN_3840x2160_4IZFY80000034L.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock",
-        "netflix"
+        "prime"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-wild-robot/id1768408493?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-wild-robot/umc.cmc.3vk9rngh0rrmpnyhv2qwzm582?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1768408493",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.21ee1ac6-e382-43f4-8939-0e76f98b6664"
       },
       "ids": {
         "tmdb": "1184918",
@@ -3966,7 +4001,9 @@
       "buyPrice": 9.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80189213",
-        "apple_tv": "https://itunes.apple.com/us/movie/coco-2017/id1307301491?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/coco/umc.cmc.5y1554je00oslx5xtkxv9uk7s?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1307301491",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.56b8356b-4efb-83ff-d498-86bc3d616491",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-ce1ccdca-f468-4960-b67c-026b01ba42ab"
       },
       "ids": {
         "tmdb": "354912",
@@ -4020,12 +4057,13 @@
       "subscriptions": [
         "disney_plus"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 19.99,
+      "rentPrice": 3.99,
+      "buyPrice": 9.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70045269",
-        "prime": "https://www.amazon.com/gp/video/detail/B0060D16VI",
-        "apple_tv": "https://itunes.apple.com/us/movie/ratatouille/id265250067?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.50b83f8e-d205-5090-6ae3-2db1bf13ed5a",
+        "apple_tv": "https://tv.apple.com/us/movie/ratatouille/umc.cmc.2i8p6l6cpu6zxmcpqao7bs147?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A265250067",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-ab7c4e29-04f1-46dd-931a-d43be1ce0f8c"
       },
       "ids": {
         "tmdb": "2062",
@@ -4079,13 +4117,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/69/53/29/69532915-3e2e-81ad-094d-9d670fc75517/HTTYD_EST_Update_LSR_2000x3000_ApplePoster.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/68/ff/d4/68ffd484-dd22-1498-2c7d-fdc5bc2dca5c/HTTYD_EST_Update_3840x2160_AppleCoverArt.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "paramount_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 4.73,
       "links": {
         "netflix": "https://www.netflix.com/title/70109893",
-        "apple_tv": "https://itunes.apple.com/us/movie/how-to-train-your-dragon/id1335415272?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/how-to-train-your-dragon/umc.cmc.3028ht7u7qx3a077kxhreuadn?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1335415272",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.76a9f6df-ba74-693c-4b43-07067f71094d",
+        "paramount_plus": "https://www.paramountplus.com/movies/how-to-train-your-dragon/ALVE01M0H0MZ2DE2PBBH90M3GBW1ZA?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "10191",
@@ -4138,11 +4178,12 @@
         "max"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 7.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60023642",
-        "apple_tv": "https://itunes.apple.com/us/movie/spirited-away-subtitled/id1485485466?uo=4",
-        "prime": "https://www.amazon.com/gp/video/detail/B081GJPV9P"
+        "apple_tv": "https://tv.apple.com/us/movie/spirited-away/umc.cmc.20eiqqikjqp0aibugjcx9s41p?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1485479968",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.bcb73748-c729-f638-60b7-8f7279b92698",
+        "max": "https://play.hbomax.com/show/00ad6746-f3f0-4f6b-b8ea-0997f5880aa5?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "129",
@@ -4197,10 +4238,12 @@
         "max"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 14.99,
+      "buyPrice": 11.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70028883",
-        "apple_tv": "https://itunes.apple.com/us/movie/howls-moving-castle-subtitled/id1485285881?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/howls-moving-castle/umc.cmc.5iztg97thy2l82qn0euzqjjza?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1485285881",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.6cb744ea-7a67-ffeb-2560-64442fe5e3a7",
+        "max": "https://play.hbomax.com/show/a95fecb0-ad4f-4849-a5cb-5e192ca92f03?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "4935",
@@ -4257,10 +4300,12 @@
       "subscriptions": [
         "disney_plus"
       ],
-      "rentPrice": 5.99,
+      "rentPrice": 3.99,
       "buyPrice": 9.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-incredibles/id188702939?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-incredibles/umc.cmc.3l02o7h3trocpynaslpu6epsv?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A188702939",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d2baef47-30e0-7138-13e3-8d21da121a28",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-850b6e92-07ea-4211-b3c3-cbbf1de045fa"
       },
       "ids": {
         "tmdb": "9806",
@@ -4311,13 +4356,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video128/v4/cb/a3/4c/cba34c58-a3a9-e865-8daa-ea8076e44f0a/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/da/44/dd/da44ddeb-a23b-41db-be6d-e41925393ae2/pr_source.lsr/1200x675.jpg",
       "subscriptions": [
-        "netflix"
+        "max"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 3.99,
+      "buyPrice": 2.12,
       "links": {
         "netflix": "https://www.netflix.com/title/80195897",
-        "apple_tv": "https://itunes.apple.com/us/movie/paddington-2/id1330715390?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/paddington-2/umc.cmc.6uanyirozllokd56zsopx7no1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1330715390",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.4c691b6e-f209-46d5-b5b1-c9801a4c3905",
+        "max": "https://play.hbomax.com/show/2f105508-af55-40fa-a2ce-59b021ce19bf?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "346648",
@@ -4374,7 +4421,7 @@
       "buyPrice": null,
       "links": {
         "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.amuoq00hqelfi98j0gvg641x",
-        "apple_tv_plus": "https://tv.apple.com/us/movie/umc.cmc.amuoq00hqelfi98j0gvg641x"
+        "apple_tv_plus": "https://tv.apple.com/us/movie/wolfwalkers/umc.cmc.amuoq00hqelfi98j0gvg641x?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv"
       },
       "ids": {
         "tmdb": "441130",
@@ -4422,14 +4469,12 @@
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/47/92/51/47925133-5986-15ad-9ea0-1cdddf4eaf2c/pr_source.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/9b/80/f3/9b80f3c5-b7bc-1a00-f510-f0e8dd1be967/1660092235489_169.png/1200x675.jpg",
-      "subscriptions": [
-        "peacock"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "prime": "https://www.amazon.com/gp/video/detail/B07W4KCGQP",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-peanut-butter-falcon/id1474424144?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.6daa6a2f-380b-42c0-8040-c515f0957dc2",
+        "apple_tv": "https://tv.apple.com/us/movie/the-peanut-butter-falcon/umc.cmc.20j8bv407mchrifikzyhir4a1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1474424144"
       },
       "ids": {
         "tmdb": "463257",
@@ -4479,14 +4524,13 @@
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video60/v4/51/2c/d2/512cd292-ee10-72a6-091c-827fe8dd6641/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/af/82/86/af8286bc-6dfa-e370-13de-95ba0e89d644/EddieTheEagle_CoverArt_3840x2160.lsr/1200x675.jpg",
-      "subscriptions": [
-        "hulu"
-      ],
+      "subscriptions": [],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80084130",
-        "apple_tv": "https://itunes.apple.com/us/movie/eddie-the-eagle/id1080487524?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/eddie-the-eagle/umc.cmc.1vw7n5plos8zucnh6yz4s77sh?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1080487524",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.d6b8e542-9711-c7fd-712b-e59caa59829e"
       },
       "ids": {
         "tmdb": "319888",
@@ -4536,14 +4580,13 @@
       "quizPriority": 7,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video49/v4/cb/48/84/cb48845d-2b1e-1cc8-31cd-8a461e0914c6/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/d6/b6/f8/d6b6f848-ecd6-30a6-a29b-f0eb59b78357/Invictus_H_DD_KA_TT_3840x2160_300dpi_US.lsr/1200x675.jpg",
-      "subscriptions": [
-        "max"
-      ],
+      "subscriptions": [],
       "rentPrice": 5.99,
-      "buyPrice": 12.99,
+      "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70118779",
-        "apple_tv": "https://itunes.apple.com/us/movie/invictus/id360406345?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/invictus/umc.cmc.6qat11g24b3u3sa4zwuh3uga1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A360406345",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.14a9f6f9-d30d-300f-5876-c3554e8b3b62"
       },
       "ids": {
         "tmdb": "22954",
@@ -4594,14 +4637,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video/e8/ba/f7/dj.bsiahnch.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/52/38/ee/5238ee1f-eec1-d3ca-d1fe-b0601ce40112/309255589-WW-AMP_SF.lsr/1200x675.jpg",
       "subscriptions": [
-        "peacock"
+        "max"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/18957852",
-        "prime": "https://www.amazon.com/gp/video/detail/amzn1.dv.gti.a6a9f74b-3dcb-8251-4869-4fd6203ba440",
-        "apple_tv": "https://itunes.apple.com/us/movie/october-sky/id309255589?uo=4"
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.a6a9f74b-3dcb-8251-4869-4fd6203ba440",
+        "apple_tv": "https://tv.apple.com/us/movie/october-sky/umc.cmc.4cb8q2937e379kvres3hwd9sx?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A309255589",
+        "max": "https://play.hbomax.com/show/6fa36d51-be05-4ff9-a0cb-8c4380dea847?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "13466",
@@ -4654,11 +4698,12 @@
       "subscriptions": [
         "apple_tv_plus"
       ],
-      "rentPrice": null,
-      "buyPrice": null,
+      "rentPrice": 3.99,
+      "buyPrice": 7.99,
       "links": {
         "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.3eh9r5iz32ggdm4ccvw5igiir",
-        "apple_tv_plus": "https://tv.apple.com/us/movie/umc.cmc.3eh9r5iz32ggdm4ccvw5igiir"
+        "apple_tv_plus": "https://tv.apple.com/us/movie/coda/umc.cmc.3eh9r5iz32ggdm4ccvw5igiir?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.48661e61-45df-43f4-b503-fd7ab192f75d"
       },
       "ids": {
         "tmdb": "776503",
@@ -4711,7 +4756,8 @@
       "rentPrice": null,
       "buyPrice": null,
       "links": {
-        "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.57ie0ceaq2vowmf6k26eu8eqj"
+        "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.57ie0ceaq2vowmf6k26eu8eqj",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.20a64ffb-a216-40ac-9294-8cc16f209dfc"
       },
       "ids": {
         "tmdb": "1002185",
@@ -4758,13 +4804,12 @@
       "quizPriority": 5,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video116/v4/1d/1c/51/1d1c5133-fa4d-6c8a-f652-79e035fb52b4/53109d20-5f76-4344-a001-c30015f2692a_2000x3000_BoysInTheBoat_CoverArt_LSR-srgb.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video116/v4/28/94/08/28940806-f955-feae-e75b-5746e8605dba/3c19d141-20f2-49ac-86cc-d37ff92e03f8_3840x2160_BoysInTheBoat_CoverArt_LSR-p3.lsr/1200x675.jpg",
-      "subscriptions": [
-        "prime"
-      ],
-      "rentPrice": 5.99,
+      "subscriptions": [],
+      "rentPrice": 4.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/the-boys-in-the-boat/id1718627081?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-boys-in-the-boat/umc.cmc.5r2hybjjqoxxtfai6l39t9sc1?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1718627081",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.a2acd664-99cb-423a-af39-587c4b60b743"
       },
       "ids": {
         "tmdb": "823452",
@@ -4813,13 +4858,14 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/86/7f/3d/867f3df6-c0cd-8253-b28b-1598e622779b/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/XQaOnMCJxS4vMOjQgEINPQ/1200x675.jpg",
       "subscriptions": [
-        "disney_plus",
         "hulu"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/free-solo/id1435961341?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/free-solo/umc.cmc.5qihxgav718gwxcja7fl9ll2p?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1435961341",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.84b306b0-f5c7-86bf-142f-86b677e733bd",
+        "hulu": "https://www.hulu.com/watch/5bc87ba3-cda0-4f46-b81c-4c3ea170e9d1"
       },
       "ids": {
         "tmdb": "515042",
@@ -4868,13 +4914,13 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/3YLzm_7fLhx28RW2fOCfRQ/1200x2133nr.webp",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Af9jKM9vjiDxu2yfoKMtBw/1200x675.jpg",
       "subscriptions": [
-        "disney_plus",
-        "hulu"
+        "disney_plus"
       ],
       "rentPrice": 3.99,
-      "buyPrice": 17.99,
+      "buyPrice": 13.81,
       "links": {
-        "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.hhgdxpzseg33zb3k53a8zof8"
+        "apple_tv": "https://tv.apple.com/us/movie/umc.cmc.hhgdxpzseg33zb3k53a8zof8",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-1b136cb2-58f7-4bb1-b15f-e33908201352"
       },
       "ids": {
         "tmdb": "680058",
@@ -5037,8 +5083,9 @@
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/60033300",
-        "apple_tv": "https://itunes.apple.com/us/movie/miracle/id205692552?uo=4",
-        "prime": "https://www.amazon.com/gp/video/detail/B003V5G8GG"
+        "apple_tv": "https://tv.apple.com/us/movie/miracle/umc.cmc.3hyj4v7fbysb1617kjdkexusc?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A205692552",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.48b78102-30ed-dee3-ae15-aa39a20bf292",
+        "disney_plus": "https://www.disneyplus.com/browse/entity-4933fbbb-ece1-4b6c-a2cc-ac03dfa1a2b2"
       },
       "ids": {
         "tmdb": "14292",
@@ -5088,12 +5135,16 @@
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/c2/97/7a/c2977ac1-1c68-e9b9-5184-047480ca6964/1160757226614.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/8c/91/11/8c9111ee-8104-e4b0-7514-3c14e84da34d/1098886505-US-AMP_SF.lsr/1200x675.jpg",
-      "subscriptions": [],
+      "subscriptions": [
+        "max"
+      ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/80096631",
-        "apple_tv": "https://itunes.apple.com/us/movie/sing-street/id1217948393?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/sing-street/umc.cmc.1jk37m6b0jhoiiegdqd75cvuz?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1217948393",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.94b95d01-db6a-e527-01d5-fa4fe858a570",
+        "max": "https://play.hbomax.com/show/6fc0d51e-e4f6-42d9-bde1-c18c6dd56231?utm_source=universal_search"
       },
       "ids": {
         "tmdb": "369557",
@@ -5143,11 +5194,12 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video/v4/8d/11/3e/8d113e3b-8145-dd4f-b3b8-800c99006a1a/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/4d/86/f6/4d86f678-7dca-dc95-cc14-bc6222c83176/pr_source.lsr/1200x675.jpg",
       "subscriptions": [],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 2.99,
+      "buyPrice": 5.0,
       "links": {
         "netflix": "https://www.netflix.com/title/60031209",
-        "apple_tv": "https://itunes.apple.com/us/movie/secondhand-lions/id665678025?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/secondhand-lions/umc.cmc.74n9qu5zawn5kv1yp65d4gz6p?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A665678025",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.12a9f75a-2559-4808-2afa-d484429a30df"
       },
       "ids": {
         "tmdb": "13156",
@@ -5195,13 +5247,15 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video125/v4/21/ca/f4/21caf418-3386-7fdd-acae-b9a8dc4c5824/pr_source.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video115/v4/2b/ef/af/2befaf1d-c2e7-1002-1792-68e70498f2be/pr_source.lsr/1200x675.jpg",
       "subscriptions": [
-        "max"
+        "peacock"
       ],
-      "rentPrice": 5.99,
-      "buyPrice": 7.99,
+      "rentPrice": 2.99,
+      "buyPrice": 5.0,
       "links": {
         "netflix": "https://www.netflix.com/title/70005379",
-        "apple_tv": "https://itunes.apple.com/us/movie/the-shawshank-redemption/id282875479?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/the-shawshank-redemption/umc.cmc.459n4f98t82t8ommdoa7ebnny?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A282875479",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.20b4c3cf-b703-aebb-41bd-0dc683f8c0c8",
+        "peacock": "https://www.peacocktv.com/watch/asset/movies/the-shawshank-redemption/f322088d-ac24-31a8-be27-4c6f38675b51"
       },
       "ids": {
         "tmdb": "278",
@@ -5250,13 +5304,16 @@
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video125/v4/58/de/48/58de48a4-a5e8-dcc4-2fc5-0b65474801b9/pr_source.jpg/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video114/v4/e6/d3/1a/e6d31ae7-92b8-9a86-dea2-3c41cd3d145b/Good_Will_Hunting_en-US_3840x2160_Cover_Art_432503534.lsr/1200x675.jpg",
       "subscriptions": [
-        "max"
+        "prime",
+        "paramount_plus"
       ],
       "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
         "netflix": "https://www.netflix.com/title/17405997",
-        "apple_tv": "https://itunes.apple.com/us/movie/good-will-hunting/id1520266716?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/good-will-hunting/umc.cmc.ljmzio5szpnhca4ydns8f99q?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1520266716",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.412fa607-dde3-4bd7-91c2-c3fe10af9de4",
+        "paramount_plus": "https://www.paramountplus.com/movies/good-will-hunting/wRw3w8BmmuyJ4WIIOaNv_1WqdGEKi6lp?searchReferral=publisher&source=search-feeds"
       },
       "ids": {
         "tmdb": "489",
@@ -5359,13 +5416,12 @@
       "quizPriority": 6,
       "poster": "https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/f0/86/8c/f0868cfc-ded1-e238-15a3-a89e9c7b5394/4723be15-8b4a-4d38-b6e1-10b1a807c086_A24-PastLives-ATV-2000x3000-PosterArt-p3.lsr/1000x1500bb.jpg",
       "backdrop": "https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/54/20/55/54205539-dc55-9267-dc7c-c881f8c3f945/15661606-5485-4867-9120-71ce5bb3e19c_A24-PastLives-3840x2160-CoverArt-p3.lsr/1200x675.jpg",
-      "subscriptions": [
-        "paramount_plus"
-      ],
-      "rentPrice": 4.99,
+      "subscriptions": [],
+      "rentPrice": 3.99,
       "buyPrice": 4.99,
       "links": {
-        "apple_tv": "https://itunes.apple.com/us/movie/past-lives/id1697436787?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/past-lives/umc.cmc.tzz5x8oih45dccm7djuquugl?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A1697436787",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.33278892-b325-4e22-926d-81be76bc6795"
       },
       "ids": {
         "tmdb": "666277",
@@ -5418,7 +5474,8 @@
       "buyPrice": 6.99,
       "links": {
         "netflix": "https://www.netflix.com/title/70189289",
-        "apple_tv": "https://itunes.apple.com/us/movie/drive/id492170756?uo=4"
+        "apple_tv": "https://tv.apple.com/us/movie/drive/umc.cmc.5puemyiaugatt1kjvxzkea57f?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A492170756",
+        "prime": "https://watch.amazon.com/detail?gti=amzn1.dv.gti.a2a9f73b-b849-bf2e-e971-43b3b4410167"
       },
       "ids": {
         "tmdb": "64690",
